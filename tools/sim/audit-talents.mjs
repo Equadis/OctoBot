@@ -45,6 +45,7 @@ export const VERIFIED_COMBAT_HOOKS={
  '255':'tests/sim/talent-hook-verification.test.mjs (Stable Shields: charges and cooldown between activations at every rank for every shield)',
  '276':'tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)',
  '280':'tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)',
+ '283':'tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)',
  '286':'tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)',
  '308':'tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)',
  '272':'tests/sim/talent-hook-verification.test.mjs (Open Wounds: compiled Rip damage multiplier and Claw per-owned-bleed bonus at every rank equal the published percentages)',

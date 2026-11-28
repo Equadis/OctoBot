@@ -27,8 +27,8 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Classification | Talents |
 |---|---|
 | Conflicting or disputed | 0 |
-| Verified and functioning | 91 |
-| Implemented but unverified | 163 |
+| Verified and functioning | 92 |
+| Implemented but unverified | 162 |
 | Partially implemented | 61 |
 | Missing implementation | 161 |
 | Total | 476 |
@@ -47,7 +47,7 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | shaman | 49 | 13 | 15 | 7 | 14 | 27 | 10 | 16 |
 | mage | 55 | 9 | 22 | 3 | 21 | 31 | 13 | 28 |
 | warlock | 52 | 11 | 17 | 6 | 18 | 25 | 9 | 20 |
-| druid | 54 | 14 | 15 | 9 | 16 | 32 | 10 | 21 |
+| druid | 54 | 15 | 14 | 9 | 16 | 32 | 10 | 20 |
 
 ## DPS scope view
 
@@ -61,13 +61,13 @@ A second view of the same 476 talents. It never changes the classification above
 | Outside DPS scope, deferred role | 39 |
 | Total | 476 |
 
-DPS-scope implementation view over 413 talents: 91 verified, 180 implemented but unverified, 43 partial, 99 missing. Validated against OctoWoW: 0.
+DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but unverified, 43 partial, 99 missing. Validated against OctoWoW: 0.
 
 ## Integrity flags (talents affected)
 
 | Flag | Talents | Meaning |
 |---|---|---|
-| pending-rule | 203 | A rule is declared pending in the audit data: the mechanic is not implemented |
+| pending-rule | 202 | A rule is declared pending in the audit data: the mechanic is not implemented |
 | unattached-scope | 45 | The rule's scope matches no ability profile, so it can never be applied |
 | recorded-not-computed | 47 | The stat is recorded but never read by the ability calculator |
 | rule-effect-not-observed | 0 | A sheet-type rule produced no observable change |
@@ -136,6 +136,7 @@ DPS-scope implementation view over 413 talents: 91 verified, 180 implemented but
 - Talent 272: tests/sim/talent-hook-verification.test.mjs (Open Wounds: compiled Rip damage multiplier and Claw per-owned-bleed bonus at every rank equal the published percentages)
 - Talent 276: tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)
 - Talent 280: tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)
+- Talent 283: tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)
 - Talent 286: tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)
 - Talent 308: tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)
 - Talent 381: tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)
@@ -752,7 +753,7 @@ DPS-scope implementation view over 413 talents: 91 verified, 180 implemented but
 | Ancient Brutality (280, 2) | T4 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled, custom-id-range |
 | Berserk (281, 1) | T4 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
 | Heart of the Wild (282, 5) | T5, needs Predatory Strikes 3 | sheet | snapshot, sheet | Implemented but unverified | no-combat-hook |
-| Carnage (283, 2) | T5 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Carnage (283, 2) | T5 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 | Leader of the Pack (284, 1) | T6 | partial | snapshot, sheet | Partially implemented | pending-rule, unattached-scope, no-combat-hook |
 
 ### Restoration
