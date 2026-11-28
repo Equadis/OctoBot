@@ -27,8 +27,8 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Classification | Talents |
 |---|---|
 | Conflicting or disputed | 0 |
-| Verified and functioning | 90 |
-| Implemented but unverified | 164 |
+| Verified and functioning | 91 |
+| Implemented but unverified | 163 |
 | Partially implemented | 61 |
 | Missing implementation | 161 |
 | Total | 476 |
@@ -47,13 +47,27 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | shaman | 49 | 13 | 15 | 7 | 14 | 27 | 10 | 16 |
 | mage | 55 | 9 | 22 | 3 | 21 | 31 | 13 | 28 |
 | warlock | 52 | 11 | 17 | 6 | 18 | 25 | 9 | 20 |
-| druid | 54 | 13 | 16 | 9 | 16 | 32 | 10 | 22 |
+| druid | 54 | 14 | 15 | 9 | 16 | 32 | 10 | 21 |
+
+## DPS scope view
+
+A second view of the same 476 talents. It never changes the classification above and never removes a talent from the count. `utility` effects (crowd control, slows, silences, immunities, movement) do not change damage dealt to a stationary target. `deferred-role` effects (survivability, healing received, threat, pushback) are kept for future tanking and healing simulations. Indirect DPS effects (buff provider strength, resource generation, pet damage, enemy damage debuffs, area geometry) stay in scope. A talent with any DPS-relevant effect still unimplemented stays in scope as partial or missing. The decisions are in `tools/sim/talent-findings.mjs` (`PENDING_SCOPE`, `findingScope`).
+
+| Scope | Talents |
+|---|---|
+| In DPS scope (every effect DPS-relevant) | 386 |
+| Mixed (some effects outside DPS scope) | 27 (18 with every DPS effect implemented) |
+| Outside DPS scope, utility | 24 |
+| Outside DPS scope, deferred role | 39 |
+| Total | 476 |
+
+DPS-scope implementation view over 413 talents: 91 verified, 180 implemented but unverified, 43 partial, 99 missing. Validated against OctoWoW: 0.
 
 ## Integrity flags (talents affected)
 
 | Flag | Talents | Meaning |
 |---|---|---|
-| pending-rule | 204 | A rule is declared pending in the audit data: the mechanic is not implemented |
+| pending-rule | 203 | A rule is declared pending in the audit data: the mechanic is not implemented |
 | unattached-scope | 45 | The rule's scope matches no ability profile, so it can never be applied |
 | recorded-not-computed | 47 | The stat is recorded but never read by the ability calculator |
 | rule-effect-not-observed | 0 | A sheet-type rule produced no observable change |
@@ -122,7 +136,8 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 - Talent 272: tests/sim/talent-hook-verification.test.mjs (Open Wounds: compiled Rip damage multiplier and Claw per-owned-bleed bonus at every rank equal the published percentages)
 - Talent 276: tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)
 - Talent 280: tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)
-- Talent 308: tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: Powershift mana cost reduction at every rank; Powershift is the only shapeshift the engine casts)
+- Talent 286: tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)
+- Talent 308: tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)
 - Talent 381: tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)
 - Talent 382: tests/sim/talent-hook-verification.test.mjs (Bestial Discipline: pet focus per tick and special cooldown at every rank equal the published values)
 - Talent 384: tests/sim/talent-hook-verification.test.mjs (Ferocity: pet critical chance on eligible normal hits at every rank equals the published percentage)
@@ -745,7 +760,7 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Talent (ID, ranks) | Tier / prerequisite | Planner | Channels observed | Classification | Flags |
 |---|---|---|---|---|---|
 | Improved Mark of the Wild (285, 5) | T0 | partial | sheet | Partially implemented | unattached-scope, sheet-only, no-combat-hook |
-| Furor (286, 5) | T0 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Furor (286, 5) | T0 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 | Improved Healing Touch (287, 5) | T1 | partial | sheet, ability x1 | Verified and functioning | no-combat-hook |
 | Nature's Focus (288, 5) | T1 | partial | sheet | Missing implementation | recorded-not-computed, no-combat-hook |
 | Subtlety (289, 5) | T1 | partial | sheet, ability x8 | Implemented but unverified | no-combat-hook |
