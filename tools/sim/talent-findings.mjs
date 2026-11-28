@@ -45,7 +45,6 @@ export const STAT_DISPOSITIONS={
  buffEffectivenessPct:D('unsupported-dimension','buff provider strength',BUFF_PROVIDER),
  effectivenessPct:D('unsupported-dimension','buff provider strength',BUFF_PROVIDER),
  attackPowerBonusPct:D('unsupported-dimension','buff provider strength',BUFF_PROVIDER),
- armourReductionPct:D('needs-debuff-model','enemy debuff','Enemy armour reduction by Expose Armor is not modelled; target armour is a fixed input.'),
  damageBonusPct:D('needs-debuff-model','enemy debuff','Physical-damage vulnerability on the target is not modelled.'),
  holyDamageIncreasePct:D('needs-debuff-model','enemy debuff','Judgement of the Crusader is a target debuff the engine does not apply.'),
  coefficientBonusPct:D('disputed-identity','disputed ability','Holy Strike identity (10333/10332) is disputed; nothing is changed until authoritative evidence resolves it.'),

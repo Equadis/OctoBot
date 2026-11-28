@@ -96,9 +96,9 @@
     "Subtlety"
    ],
    "byClassification": {
-    "verified-functioning": 9,
+    "verified-functioning": 10,
     "missing": 22,
-    "implemented-unverified": 14,
+    "implemented-unverified": 13,
     "partial": 11
    },
    "byFlag": {
@@ -109,7 +109,7 @@
     "unattached-scope": 3,
     "sheet-only": 3,
     "custom-id-range": 15,
-    "recorded-not-computed": 3,
+    "recorded-not-computed": 2,
     "disputed-hint": 1
    },
    "reachesCombat": 21,
@@ -124,14 +124,14 @@
     "Shadow"
    ],
    "byClassification": {
-    "implemented-unverified": 15,
+    "implemented-unverified": 17,
     "verified-functioning": 11,
-    "missing": 21,
+    "missing": 19,
     "partial": 5
    },
    "byFlag": {
     "planner-estimate-only": 3,
-    "no-combat-hook": 44,
+    "no-combat-hook": 42,
     "custom-id-range": 11,
     "unattached-scope": 7,
     "pending-rule": 21,
@@ -139,8 +139,8 @@
     "recorded-not-computed": 3,
     "prerequisite-in-same-or-higher-tier": 1
    },
-   "reachesCombat": 28,
-   "withHook": 8,
+   "reachesCombat": 30,
+   "withHook": 10,
    "pendingTalents": 21
   },
   "shaman": {
@@ -178,24 +178,24 @@
     "Frost"
    ],
    "byClassification": {
-    "implemented-unverified": 22,
-    "missing": 21,
-    "verified-functioning": 9,
+    "implemented-unverified": 21,
+    "missing": 20,
+    "verified-functioning": 11,
     "partial": 3
    },
    "byFlag": {
     "sheet-only": 2,
-    "no-combat-hook": 42,
+    "no-combat-hook": 41,
     "recorded-not-computed": 6,
     "planner-estimate-only": 1,
-    "pending-rule": 28,
+    "pending-rule": 26,
     "conditional-not-modelled": 23,
     "unattached-scope": 3,
     "custom-id-range": 8
    },
-   "reachesCombat": 31,
-   "withHook": 13,
-   "pendingTalents": 28
+   "reachesCombat": 32,
+   "withHook": 14,
+   "pendingTalents": 26
   },
   "warlock": {
    "talents": 52,
@@ -205,8 +205,8 @@
     "Destruction"
    ],
    "byClassification": {
-    "implemented-unverified": 17,
-    "verified-functioning": 11,
+    "implemented-unverified": 15,
+    "verified-functioning": 13,
     "missing": 18,
     "partial": 6
    },
@@ -216,14 +216,14 @@
     "unattached-scope": 6,
     "custom-id-range": 16,
     "planner-estimate-only": 2,
-    "pending-rule": 20,
+    "pending-rule": 18,
     "conditional-not-modelled": 14,
     "prerequisite-in-same-or-higher-tier": 1,
     "sheet-only": 7
    },
    "reachesCombat": 25,
    "withHook": 9,
-   "pendingTalents": 20
+   "pendingTalents": 18
   },
   "druid": {
    "talents": 54,
@@ -268,26 +268,26 @@
   "inDpsScope": 386,
   "dpsDenominator": 413,
   "dpsView": {
-   "verified": 92,
-   "unverified": 179,
+   "verified": 97,
+   "unverified": 177,
    "partial": 43,
-   "missing": 99,
+   "missing": 96,
    "conflicting": 0
   },
   "validatedAgainstOctoWoW": 0
  },
  "findingSummary": {
-  "total": 106,
+  "total": 105,
   "byState": {
-   "recorded-not-computed": 54,
+   "recorded-not-computed": 53,
    "unattached-scope": 52
   },
   "byDisposition": {
    "unsupported-dimension": 82,
    "needs-event-model": 11,
    "needs-resource-model": 4,
-   "needs-debuff-model": 3,
    "covered-by-another-rule": 2,
+   "needs-debuff-model": 2,
    "needs-pet-model": 2,
    "disputed-identity": 1,
    "needs-ability-model": 1
@@ -303,7 +303,7 @@
    "threat": 6,
    "mana regeneration while casting": 4,
    "movement": 4,
-   "enemy debuff": 3,
+   "enemy debuff": 2,
    "party aura": 2,
    "pet ability timing": 2,
    "aura stacks": 1,
@@ -22867,7 +22867,7 @@
      "scope": [
       "Expose Armor"
      ],
-     "state": "recorded-not-computed"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -22925,41 +22925,29 @@
     "docs/sim/core/combat-rogue-cooldowns.mjs"
    ],
    "existingTestFiles": [
-    "tests/sim/combat-rogue-cooldowns.test.mjs"
+    "tests/sim/combat-rogue-cooldowns.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)",
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: armourReductionPct",
     "fieldsChecked": [],
     "abilitiesChecked": []
    },
-   "findings": [
-    {
-     "stat": "armourReductionPct",
-     "scope": [
-      "Expose Armor"
-     ],
-     "state": "recorded-not-computed",
-     "disposition": "needs-debuff-model",
-     "dimension": "enemy debuff",
-     "why": "Enemy armour reduction by Expose Armor is not modelled; target armour is a fixed input."
-    }
-   ],
+   "findings": [],
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
-   "flags": [
-    "recorded-not-computed"
-   ]
+   "flags": []
   },
   {
    "classId": "rogue",
@@ -26699,7 +26687,9 @@
      "option outdoors=Unspecified"
     ]
    },
-   "combatHookFiles": [],
+   "combatHookFiles": [
+    "docs/sim/core/combat-cast-procs.mjs"
+   ],
    "existingTestFiles": [
     "tests/sim/combat-cast-procs.test.mjs"
    ],
@@ -26716,16 +26706,15 @@
     "kinds": [],
     "dpsRemainingRules": 1,
     "outOfScopeRules": 0,
-    "dpsClassification": "missing",
+    "dpsClassification": "implemented-unverified",
     "reasons": []
    },
-   "reachesCombatInput": false,
-   "classification": "missing",
+   "reachesCombatInput": true,
+   "classification": "implemented-unverified",
    "disputedHint": false,
    "flags": [
     "pending-rule",
     "conditional-not-modelled",
-    "no-combat-hook",
     "custom-id-range"
    ]
   },
@@ -26794,7 +26783,9 @@
      "option outdoors=Unspecified"
     ]
    },
-   "combatHookFiles": [],
+   "combatHookFiles": [
+    "docs/sim/core/combat-cast-procs.mjs"
+   ],
    "existingTestFiles": [
     "tests/sim/combat-cast-procs.test.mjs"
    ],
@@ -26811,16 +26802,15 @@
     "kinds": [],
     "dpsRemainingRules": 1,
     "outOfScopeRules": 0,
-    "dpsClassification": "missing",
+    "dpsClassification": "implemented-unverified",
     "reasons": []
    },
-   "reachesCombatInput": false,
-   "classification": "missing",
+   "reachesCombatInput": true,
+   "classification": "implemented-unverified",
    "disputedHint": false,
    "flags": [
     "pending-rule",
     "conditional-not-modelled",
-    "no-combat-hook",
     "custom-id-range"
    ]
   },
@@ -40484,7 +40474,8 @@
     "tests/sim/combat-rank-compiler.test.mjs",
     "tests/sim/combat-rogue-cooldowns.test.mjs",
     "tests/sim/combat-systems.test.mjs",
-    "tests/sim/reference-parity.test.mjs"
+    "tests/sim/reference-parity.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
    "combatVerification": {
@@ -40942,7 +40933,8 @@
    "combatHookFiles": [],
    "existingTestFiles": [
     "tests/sim/combat-cast-procs.test.mjs",
-    "tests/sim/reference-parity.test.mjs"
+    "tests/sim/reference-parity.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
    "combatVerification": {
@@ -41763,7 +41755,7 @@
      "stat": null,
      "scope": null,
      "note": "Hot Streak generates temporary stacked Pyroblast cast-time reduction after Fireball/Fire Blast crits",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -41805,14 +41797,17 @@
      "option outdoors=Unspecified"
     ]
    },
-   "combatHookFiles": [],
+   "combatHookFiles": [
+    "docs/sim/core/combat-cast-procs.mjs"
+   ],
    "existingTestFiles": [
     "tests/sim/class-audit.test.mjs",
     "tests/sim/combat-cast-procs.test.mjs",
     "tests/sim/reference-parity.test.mjs",
-    "tests/sim/rotation-expansion.test.mjs"
+    "tests/sim/rotation-expansion.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Hot Streak: cast proc plan per rank and runtime stacking, 1 s per stack, five stacks, with the chance forced to 1)",
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41823,18 +41818,16 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "missing",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
-   "reachesCombatInput": false,
-   "classification": "missing",
+   "reachesCombatInput": true,
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled",
-    "no-combat-hook",
     "custom-id-range"
    ]
   },
@@ -42781,7 +42774,7 @@
      "stat": null,
      "scope": null,
      "note": "Frostbite freezes targets probabilistically when Chill effects apply",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -42826,8 +42819,10 @@
    "combatHookFiles": [
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
-   "existingTestFiles": [],
-   "verifiedCombatTest": null,
+   "existingTestFiles": [
+    "tests/sim/talent-hook-verification.test.mjs"
+   ],
+   "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)",
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -42838,16 +42833,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled"
    ]
   },
@@ -45793,7 +45787,7 @@
      "stat": null,
      "scope": null,
      "note": "Nightfall is a chance-on-periodic-affliction-damage Shadow Trance affecting next Shadow Bolt",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -45839,12 +45833,14 @@
     ]
    },
    "combatHookFiles": [
+    "docs/sim/core/combat-cast-procs.mjs",
     "docs/sim/core/combat-rotation-lab.mjs"
    ],
    "existingTestFiles": [
-    "tests/sim/combat-cast-procs.test.mjs"
+    "tests/sim/combat-cast-procs.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Nightfall: cast proc plan per rank and runtime instant guaranteed Shadow Bolt, with the chance forced to 1; the duration is an explicit policy input)",
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -45855,16 +45851,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled"
    ]
   },
@@ -46788,7 +46783,8 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
-    "tests/sim/combat-rank-compiler.test.mjs"
+    "tests/sim/combat-rank-compiler.test.mjs",
+    "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
    "combatVerification": {
@@ -50739,7 +50735,7 @@
      "stat": null,
      "scope": null,
      "note": "Improved Soul Fire refunds a Soul Shard and applies temporary Fire bonus after Soul Fire resolves",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -50787,8 +50783,10 @@
    "combatHookFiles": [
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
-   "existingTestFiles": [],
-   "verifiedCombatTest": null,
+   "existingTestFiles": [
+    "tests/sim/talent-hook-verification.test.mjs"
+   ],
+   "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Improved Soul Fire: Soul Shard refund chance at every rank, +10% Fire damage for 30 s, Soul Fire only)",
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -50799,16 +50797,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled",
     "custom-id-range"
    ]

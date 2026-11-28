@@ -45,6 +45,11 @@ export const VERIFIED_COMBAT_HOOKS={
  '255':'tests/sim/talent-hook-verification.test.mjs (Stable Shields: charges and cooldown between activations at every rank for every shield)',
  '276':'tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)',
  '280':'tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)',
+ '15':'tests/sim/talent-hook-verification.test.mjs (Hot Streak: cast proc plan per rank and runtime stacking, 1 s per stack, five stacks, with the chance forced to 1)',
+ '347':'tests/sim/talent-hook-verification.test.mjs (Nightfall: cast proc plan per rank and runtime instant guaranteed Shadow Bolt, with the chance forced to 1; the duration is an explicit policy input)',
+ '22':'tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)',
+ '147':'tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)',
+ '332':'tests/sim/talent-hook-verification.test.mjs (Improved Soul Fire: Soul Shard refund chance at every rank, +10% Fire damage for 30 s, Soul Fire only)',
  '283':'tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)',
  '286':'tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)',
  '308':'tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)',
@@ -105,7 +110,9 @@ function scanHooks(id){
  const a=new RegExp(`talents\\??\\.?\\[\\s*['"\`]?${id}['"\`]?\\s*\\]`),b=new RegExp(`hunterRank\\(build,\\s*${id}\\b`);
  // A declarative spec in combat-talent-triggers.mjs names its talent as `talentId:<id>`.
  const c=new RegExp(`\\btalentId\\s*:\\s*${id}\\b`);
- return COMBAT_SOURCES.filter(([,text])=>a.test(text)||b.test(text)||c.test(text)).map(([f])=>f);
+ // combat-cast-procs.mjs reads ranks through selected(<id>).
+ const d=new RegExp(`\\bselected\\(\\s*${id}\\s*\\)`);
+ return COMBAT_SOURCES.filter(([,text])=>a.test(text)||b.test(text)||c.test(text)||d.test(text)).map(([f])=>f);
 }
 function scanTests(name,id){
  const quoted=[`'${name}'`,`"${name}"`,`\`${name}\``,name.replace(/'/g,'’')];

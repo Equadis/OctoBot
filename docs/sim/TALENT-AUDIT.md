@@ -27,13 +27,13 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Classification | Talents |
 |---|---|
 | Conflicting or disputed | 0 |
-| Verified and functioning | 92 |
-| Implemented but unverified | 162 |
+| Verified and functioning | 97 |
+| Implemented but unverified | 160 |
 | Partially implemented | 61 |
-| Missing implementation | 161 |
+| Missing implementation | 158 |
 | Total | 476 |
 
-1 talents carry a disputed-source hint; 0 have a data-structure issue; 125 use spell IDs in the custom range (40000 and above); 241 reach combat input.
+1 talents carry a disputed-source hint; 0 have a data-structure issue; 125 use spell IDs in the custom range (40000 and above); 244 reach combat input.
 
 ## Per-class coverage
 
@@ -42,11 +42,11 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | warrior | 54 | 6 | 19 | 8 | 21 | 23 | 5 | 23 |
 | paladin | 49 | 10 | 18 | 6 | 15 | 20 | 9 | 16 |
 | hunter | 55 | 8 | 28 | 6 | 13 | 34 | 15 | 24 |
-| rogue | 56 | 9 | 14 | 11 | 22 | 21 | 5 | 34 |
-| priest | 52 | 11 | 15 | 5 | 21 | 28 | 8 | 21 |
+| rogue | 56 | 10 | 13 | 11 | 22 | 21 | 5 | 34 |
+| priest | 52 | 11 | 17 | 5 | 19 | 30 | 10 | 21 |
 | shaman | 49 | 13 | 15 | 7 | 14 | 27 | 10 | 16 |
-| mage | 55 | 9 | 22 | 3 | 21 | 31 | 13 | 28 |
-| warlock | 52 | 11 | 17 | 6 | 18 | 25 | 9 | 20 |
+| mage | 55 | 11 | 21 | 3 | 20 | 32 | 14 | 26 |
+| warlock | 52 | 13 | 15 | 6 | 18 | 25 | 9 | 18 |
 | druid | 54 | 15 | 14 | 9 | 16 | 32 | 10 | 20 |
 
 ## DPS scope view
@@ -61,15 +61,15 @@ A second view of the same 476 talents. It never changes the classification above
 | Outside DPS scope, deferred role | 39 |
 | Total | 476 |
 
-DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but unverified, 43 partial, 99 missing. Validated against OctoWoW: 0.
+DPS-scope implementation view over 413 talents: 97 verified, 177 implemented but unverified, 43 partial, 96 missing. Validated against OctoWoW: 0.
 
 ## Integrity flags (talents affected)
 
 | Flag | Talents | Meaning |
 |---|---|---|
-| pending-rule | 202 | A rule is declared pending in the audit data: the mechanic is not implemented |
+| pending-rule | 198 | A rule is declared pending in the audit data: the mechanic is not implemented |
 | unattached-scope | 45 | The rule's scope matches no ability profile, so it can never be applied |
-| recorded-not-computed | 47 | The stat is recorded but never read by the ability calculator |
+| recorded-not-computed | 46 | The stat is recorded but never read by the ability calculator |
 | rule-effect-not-observed | 0 | A sheet-type rule produced no observable change |
 | claims-sheet-but-not-observed | 0 | Planner coverage says "sheet" but no output changes |
 | conditional-not-modelled | 164 | Planner coverage says proc or conditional: not modelled |
@@ -77,22 +77,22 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | planner-estimate-only | 39 | Applied in ability estimates only for abilities with no compiled combat rank |
 | prerequisite-in-same-or-higher-tier | 8 | The prerequisite sits in the same or a higher tier than the talent (an OctoWoW layout feature; acyclic and enforced by validateTalents) |
 | scaling-non-monotonic | 0 | Observed effect does not grow with rank |
-| no-combat-hook | 392 | No combat module reads this talent by ID |
+| no-combat-hook | 389 | No combat module reads this talent by ID |
 | scaling-differs-from-parameter | 0 | Observed scaling differs from the published per-rank parameter |
 | custom-id-range | 125 | Spell IDs in the custom OctoWoW range: no vanilla reference |
 | disputed-hint | 1 | Notes mention a conflict or disputed source |
 
 ## Unapplied rules: disposition
 
-106 rules are recorded but not applied by the ability calculator (recorded-not-computed 54, unattached-scope 52). Each has a recorded disposition in `tools/sim/talent-findings.mjs`; none is approximated.
+105 rules are recorded but not applied by the ability calculator (recorded-not-computed 53, unattached-scope 52). Each has a recorded disposition in `tools/sim/talent-findings.mjs`; none is approximated.
 
 | Disposition | Rules |
 |---|---|
 | unsupported-dimension | 82 |
 | needs-event-model | 11 |
 | needs-resource-model | 4 |
-| needs-debuff-model | 3 |
 | covered-by-another-rule | 2 |
+| needs-debuff-model | 2 |
 | needs-pet-model | 2 |
 | disputed-identity | 1 |
 | needs-ability-model | 1 |
@@ -109,7 +109,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | threat | 6 |
 | mana regeneration while casting | 4 |
 | movement | 4 |
-| enemy debuff | 3 |
+| enemy debuff | 2 |
 | party aura | 2 |
 | pet ability timing | 2 |
 | aura stacks | 1 |
@@ -127,8 +127,11 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 
 ## Verified combat behaviour (deterministic tests)
 
+- Talent 15: tests/sim/talent-hook-verification.test.mjs (Hot Streak: cast proc plan per rank and runtime stacking, 1 s per stack, five stacks, with the chance forced to 1)
+- Talent 22: tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)
 - Talent 30: tests/sim/talent-hook-verification.test.mjs (Shatter: compiled non-physical damage gains the published frozen-target critical chance at every rank)
 - Talent 101: tests/sim/combat-talent-triggers.test.mjs (Enrage: a landed critical hit against the owner applies the published melee damage bonus per rank for 8 s, refreshes, and expires; the class runtime calls the trigger)
+- Talent 147: tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)
 - Talent 222: tests/sim/talent-hook-verification.test.mjs (Elemental Devastation: owner landed melee crit grants the published spell hit per rank for 10 s, then expires; other events do nothing)
 - Talent 245: tests/sim/talent-hook-verification.test.mjs (Improved Water Shield: mana every 5 s and regeneration bonus per charge at every rank equal the published values, with the shield active only)
 - Talent 248: tests/sim/talent-hook-verification.test.mjs (Undertow: Healing Wave and Lesser Healing Wave restore a charge with the published chance, or consume one at maximum charges)
@@ -139,6 +142,8 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 - Talent 283: tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)
 - Talent 286: tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)
 - Talent 308: tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)
+- Talent 332: tests/sim/talent-hook-verification.test.mjs (Improved Soul Fire: Soul Shard refund chance at every rank, +10% Fire damage for 30 s, Soul Fire only)
+- Talent 347: tests/sim/talent-hook-verification.test.mjs (Nightfall: cast proc plan per rank and runtime instant guaranteed Shadow Bolt, with the chance forced to 1; the duration is an explicit policy input)
 - Talent 381: tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)
 - Talent 382: tests/sim/talent-hook-verification.test.mjs (Bestial Discipline: pet focus per tick and special cooldown at every rank equal the published values)
 - Talent 384: tests/sim/talent-hook-verification.test.mjs (Ferocity: pet critical chance on eligible normal hits at every rank equals the published percentage)
@@ -410,7 +415,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Talent (ID, ranks) | Tier / prerequisite | Planner | Channels observed | Classification | Flags |
 |---|---|---|---|---|---|
 | Camouflage (146, 5) | T0 | partial | sheet, ability x1 | Partially implemented | unattached-scope, planner-estimate-only, no-combat-hook |
-| Improved Expose Armor (147, 2) | T0 | partial | sheet, hook | Implemented but unverified | recorded-not-computed |
+| Improved Expose Armor (147, 2) | T0 | partial | sheet, hook | Verified and functioning | - |
 | Improved Gouge (148, 3) | T0 | partial | sheet, ability x1 | Implemented but unverified | planner-estimate-only, no-combat-hook |
 | Improved Ambush (149, 3) | T1 | partial | sheet, ability x1 | Partially implemented | pending-rule, recorded-not-computed, planner-estimate-only, no-combat-hook |
 | Elusiveness (150, 2) | T1 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, disputed-hint |
@@ -447,8 +452,8 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Inner Focus (174, 1) | T2 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
 | Improved Power Word: Shield (175, 3) | T2 | partial | sheet, ability x1 | Implemented but unverified | no-combat-hook |
 | Meditation (176, 3) | T2 | partial | sheet | Missing implementation | unattached-scope, no-combat-hook |
-| Searing Light (177, 3) | T3 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
-| Purifying Flames (178, 2) | T3 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
+| Searing Light (177, 3) | T3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled, custom-id-range |
+| Purifying Flames (178, 2) | T3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled, custom-id-range |
 | Mental Strength (179, 3) | T4 | partial | snapshot, sheet, ability x22 | Implemented but unverified | no-combat-hook |
 | Enlighten (180, 1) | T4 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
 | Resurgent Shield (181, 1) | T4, needs Improved Power Word: Shield 3 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
@@ -609,7 +614,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Master of Elements (12, 3) | T3 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook |
 | Blast Wave (13, 1) | T4 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
 | Critical Mass (14, 3) | T4 | partial | sheet, ability x9 | Verified and functioning | no-combat-hook |
-| Hot Streak (15, 2) | T4, needs Pyroblast 1 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
+| Hot Streak (15, 2) | T4, needs Pyroblast 1 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled, custom-id-range |
 | Fire Power (16, 5) | T5 | partial | sheet, ability x9 | Verified and functioning | no-combat-hook |
 | Combustion (17, 1) | T6, needs Critical Mass 3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
 
@@ -621,7 +626,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Improved Frostbolt (19, 5) | T0 | partial | sheet, ability x1 | Verified and functioning | no-combat-hook |
 | Elemental Precision (20, 3) | T0 | partial | sheet, ability x14 | Verified and functioning | no-combat-hook |
 | Piercing Ice (21, 3) | T1 | partial | sheet, ability x5 | Verified and functioning | no-combat-hook |
-| Frostbite (22, 3) | T1 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Frostbite (22, 3) | T1 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 | Improved Frost Nova (23, 2) | T1 | partial | sheet, ability x1 | Implemented but unverified | no-combat-hook |
 | Permafrost (24, 3) | T1 | partial | sheet | Missing implementation | unattached-scope, no-combat-hook |
 | Ice Shards (25, 5) | T2 | partial | sheet, ability x5 | Verified and functioning | no-combat-hook |
@@ -653,7 +658,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Fel Concentration (344, 2) | T2 | partial | sheet | Missing implementation | recorded-not-computed, no-combat-hook |
 | Curse of Exhaustion (345, 1) | T2 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook |
 | Grim Reach (346, 2) | T3 | partial | sheet, ability x12 | Implemented but unverified | no-combat-hook |
-| Nightfall (347, 2) | T3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Nightfall (347, 2) | T3 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 | Soul Siphon (348, 3) | T3 | partial | sheet, hook | Implemented but unverified | custom-id-range |
 | Rapid Deterioration (349, 2) | T4, needs Siphon Life 1 | partial | sheet, ability x12 | Partially implemented | pending-rule, no-combat-hook, custom-id-range, prerequisite-in-same-or-higher-tier |
 | Siphon Life (350, 1) | T4 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
@@ -700,7 +705,7 @@ DPS-scope implementation view over 413 talents: 92 verified, 179 implemented but
 | Pyroclasm (329, 2) | T3, needs Intensity 2 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook |
 | Destructive Reach (330, 2) | T3 | partial | sheet, ability x8 | Partially implemented | recorded-not-computed, no-combat-hook |
 | Improved Searing Pain (331, 5) | T3 | partial | sheet, ability x1 | Verified and functioning | no-combat-hook |
-| Improved Soul Fire (332, 2) | T4 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled, custom-id-range |
+| Improved Soul Fire (332, 2) | T4 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled, custom-id-range |
 | Improved Immolate (333, 5) | T4 | partial | sheet, ability x2 | Verified and functioning | no-combat-hook |
 | Ruin (334, 1) | T4, needs Devastation 5 | partial | sheet, ability x9 | Verified and functioning | no-combat-hook |
 | Emberstorm (335, 5) | T5 | partial | sheet, ability x7 | Verified and functioning | no-combat-hook |

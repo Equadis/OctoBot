@@ -16,6 +16,11 @@ import {compile,compiledAbilities} from '../../tools/sim/combat-verification.mjs
 import {createPaladinDefenseRuntime} from '../../docs/sim/core/combat-paladin-defense.mjs';
 import {CombatResources} from '../../docs/sim/core/combat-timeline.mjs';
 import {createElementalShieldRuntime,compileElementalShield} from '../../docs/sim/core/combat-elemental-shield.mjs';
+import {completeShardSpell,applySoulFireBuff} from '../../docs/sim/core/combat-warlock-shards.mjs';
+import {compileExposeArmor} from '../../docs/sim/core/combat-rogue-cooldowns.mjs';
+import {attemptFrostbite} from '../../docs/sim/core/combat-mage-icicles.mjs';
+import {buildCastProcs} from '../../docs/sim/core/combat-cast-procs.mjs';
+import {createExplicitClassEncounter} from '../../docs/sim/core/combat-class-runtime.mjs';
 import {powershiftMana} from '../../docs/sim/core/combat-druid-feral.mjs';
 
 const talentData=c=>JSON.parse(readFileSync(new URL(`../../docs/sim/data/talents/${c}.json`,import.meta.url)));
@@ -228,6 +233,99 @@ test('Talent 308 Natural Shapeshifter: Powershift mana cost is reduced by the pu
   const t=talentData('druid').talents.find(x=>x.id===308);assert.equal(t.name,'Natural Shapeshifter');
   const base=powershiftMana({baseMana:1000,shapeshifterRank:0});
   for(let r=1;r<=t.maxRanks;r++)near(powershiftMana({baseMana:1000,shapeshifterRank:r}),base*(1-t.rankParameters[0][r-1]/100),'rank '+r);
+});
+
+// ---- batch 2 sweeps: Improved Soul Fire, Improved Expose Armor, Frostbite -------------------------------------------
+const warlockData=talentData('warlock'),rogueData=talentData('rogue'),mageData=talentData('mage');
+test('Talent 332 Improved Soul Fire: Soul Shard refund chance per rank, +10% Fire damage for 30 seconds from the description, only after Soul Fire',()=>{
+  const t=warlockData.talents.find(x=>x.id===332);assert.equal(t.name,'Improved Soul Fire');
+  for(let rank=1;rank<=t.maxRanks;rank++){
+    const m=t.descriptions[rank-1].match(/has a (\d+)% chance to refund a Soul Shard and increase your Fire damage by (\d+)% for (\d+) sec/i);
+    assert.ok(m,'description rank '+rank);assert.equal(Number(m[1]),t.rankParameters[0][rank-1]);
+    const chance=t.rankParameters[0][rank-1]/100,model={bagChance:0,payment:'cast-start',min:1,max:1,improvedSoulFireRank:rank,fireBuffTiming:'after-damage',refundOverlap:'independent-refunds'};
+    const make=roll=>{const timeline=new CombatTimeline(),auras=new CombatAuras(timeline),resources=new CombatResources(timeline,{soulShards:{current:0,max:32}});const log=[];return {timeline,auras,resources,log,e:{timeline,auras,resources,random:()=>roll,recordMechanic:(type,d)=>log.push({type,...d})}};};
+    const fire=roll=>{const r=make(roll);const improved=completeShardSpell(r.e,'p',model,'warlock:soul-fire');if(improved)applySoulFireBuff(r.e,'p');return {r,improved};};
+    if(chance<1){const miss=fire(chance+1e-6);assert.equal(miss.improved,false);assert.equal(miss.r.resources.snapshot().soulShards.current,0);}
+    const hit=fire(Math.max(0,chance-1e-6));assert.equal(hit.improved,true,'rank '+rank);assert.equal(hit.r.resources.snapshot().soulShards.current,1,'one Soul Shard refunded');
+    near(hit.r.auras.stat('p','improvedSoulFireDamageFactor',1),1+Number(m[2])/100,'+10% Fire damage');
+    hit.r.timeline.runUntil(Number(m[3])*1000-1);near(hit.r.auras.stat('p','improvedSoulFireDamageFactor',1),1+Number(m[2])/100,'active until 30 s');
+    hit.r.timeline.runUntil(Number(m[3])*1000);near(hit.r.auras.stat('p','improvedSoulFireDamageFactor',1),1,'expired at 30 s');
+    const other=make(0);assert.equal(completeShardSpell(other.e,'p',model,'warlock:shadowburn'),false,'only Soul Fire');
+  }
+});
+test('Talent 147 Improved Expose Armor: the armour reduction of every combo point value rises by the published percentage at every rank',()=>{
+  const t=rogueData.talents.find(x=>x.id===147);assert.equal(t.name,'Improved Expose Armor');
+  const armour=[80,160,240,320,400],policy={exposeModel:{outcomes:[{name:'hit',probability:1,multiplier:1,landed:true}],armourByCombo:armour,durationMs:30000}};
+  const compileWith=rank=>{const b=newBuild('rogue');b.talents=rank?{147:rank}:{};return compileExposeArmor(b,{},policy);};
+  assert.deepEqual(compileWith(0).armourByCombo,armour);
+  for(let rank=1;rank<=t.maxRanks;rank++){
+    const m=t.descriptions[rank-1].match(/Increases the armor reduced by your Expose Armor ability by (\d+)%/i);assert.ok(m,'description rank '+rank);assert.equal(Number(m[1]),t.rankParameters[0][rank-1]);
+    compileWith(rank).armourByCombo.forEach((v,i)=>near(v,armour[i]*(1+t.rankParameters[0][rank-1]/100),`combo ${i+1} rank ${rank}`));
+  }
+});
+test('Talent 22 Frostbite: Chill abilities that land freeze the target for 5 seconds with the published chance at every rank, and nothing else does',()=>{
+  const t=mageData.talents.find(x=>x.id===22);assert.equal(t.name,'Frostbite');
+  const base={baseHealth:100,tickDamage:10,coefficient:0,shatterChancePct:0,shatterMitigation:0,shatterBasis:'effective',interruptOnShatter:false,rootDuration:'effective-channel',recastDuringRoot:false,flashFreezeDurationMs:1000,flashRank:0,chillAbilityIds:['mage:frostbolt'],frostbiteBreakChancePct:0,permanentImmuneTargets:[],temporaryImmuneTargets:[]};
+  for(let rank=1;rank<=t.maxRanks;rank++){
+    const m=t.descriptions[rank-1].match(/Chill effects a (\d+)% chance to freeze the target for (\d+) sec/i);assert.ok(m,'description rank '+rank);assert.equal(Number(m[1]),t.rankParameters[0][rank-1]);
+    const chance=t.rankParameters[0][rank-1]/100;
+    const run=(roll,ability='mage:frostbolt',hit={landed:true},alive=true)=>{const timeline=new CombatTimeline(),auras=new CombatAuras(timeline);attemptFrostbite({timeline,auras,random:()=>roll,unit:()=>({alive}),recordMechanic:()=>{}},'p','boss',{...base,frostbiteRank:rank},ability,hit);return {timeline,auras,frozen:()=>auras.stat('boss','frozen',0)};};
+    const hit=run(chance-1e-6);assert.equal(hit.frozen(),1,'frozen, rank '+rank);hit.timeline.runUntil(Number(m[2])*1000-1);assert.equal(hit.frozen(),1);hit.timeline.runUntil(Number(m[2])*1000);assert.equal(hit.frozen(),0,'thaws at 5 s');
+    assert.equal(run(chance+1e-6).frozen(),0,'roll above the chance');
+    assert.equal(run(0,'mage:fireball').frozen(),0,'not a Chill ability');assert.equal(run(0,'mage:frostbolt',{landed:false}).frozen(),0,'a miss does not freeze');assert.equal(run(0,'mage:frostbolt',{landed:true},false).frozen(),0,'a dead target');
+  }
+});
+
+// ---- cast procs: Hot Streak and Nightfall (plan per rank from the description, runtime consumption with the chance forced to 1) ----
+const procHit=[{name:'hit',probability:1,multiplier:1,landed:true}],procCrit=[{name:'crit',probability:1,multiplier:2,landed:true,critical:true}];
+const procEffect=(outcomes,school)=>({kind:'damage',when:'always',school,formula:{min:100,max:100,terms:[],multiplier:1},outcomes,mitigation:0,flatReduction:0,threat:null});
+const procAction=(abilityId,spellId,effects,other={})=>({abilityId,spellId,rank:1,learnLevel:1,source:'fixture',evidenceStatus:'synthetic',actorId:'p',kind:'cast',castMs:2500,gcdMs:1500,cooldownMs:0,sharedCooldown:null,costs:[{resource:'mana',amount:100}],targets:['enemy'],minRangeYards:0,maxRangeYards:30,position:null,comboRequired:null,requiredContext:null,effects,...other});
+const procScene={mode:'research',provenance:'synthetic cast proc fixture',level:60,seed:1,durationMs:6000,decisionIntervalMs:100,pools:{mana:{current:100,max:100}},units:[{id:'p',maxHealth:1000},{id:'boss',maxHealth:100000}],playerId:'p',primaryId:'boss',targetIds:['boss'],allyIds:[],stats:{p:{}},classContext:{},geometry:{p:{boss:{distance:10,position:'behind'}}},autos:[],regeneration:[]};
+
+test('Talent 15 Hot Streak: Fireball and Fire Blast crits grant stacks at the published chance, 1 second per stack off the next Pyroblast, five stacks, 3 minutes',()=>{
+  const t=mageData.talents.find(x=>x.id===15);assert.equal(t.name,'Hot Streak');
+  const fireBlast=procAction('mage:fire-blast',10199,[procEffect(procCrit,'fire')],{kind:'instant',castMs:0,gcdMs:1000,costs:[{resource:'mana',amount:0}]});
+  const fireball=procAction('mage:fireball',10151,[procEffect(procHit,'fire')],{costs:[{resource:'mana',amount:0}]});
+  const pyroblast=procAction('mage:pyroblast',18809,[procEffect(procHit,'fire')],{castMs:6000,costs:[{resource:'mana',amount:0}]});
+  for(let rank=1;rank<=t.maxRanks;rank++){
+    const m=t.descriptions[rank-1].match(/Fireball and Fire Blast critical strikes a (\d+)% chance to grant Hot Streak, reducing the cast time of your next Pyroblast by (\d+) sec per stack for (\d+) min\. Stacks up to (\d+) times/i);
+    assert.ok(m,'description rank '+rank);assert.equal(Number(m[1]),t.rankParameters[0][rank-1]);
+    const [proc,...extra]=buildCastProcs({classId:'mage',talents:{15:rank}},[fireBlast,fireball,pyroblast]).procs;
+    assert.equal(extra.length,0);
+    near(proc.chance,t.rankParameters[0][rank-1]/100,'chance rank '+rank);
+    assert.deepEqual([proc.castReductionMsPerStack,proc.durationMs,proc.maxStacks],[Number(m[2])*1000,Number(m[3])*60000,Number(m[4])]);
+    assert.deepEqual([proc.trigger,proc.consumerId,[...proc.triggerAbilityIds].sort()],['critical','mage:pyroblast',['mage:fire-blast','mage:fireball']]);
+    // runtime with a certain chance: Fire Blast crits stack the aura and the next Pyroblast starts 1 s shorter per stack, capped at 5
+    const certain=buildCastProcs({classId:'mage',talents:{15:rank}},[fireBlast,pyroblast]).procs.map(p=>({...p,chance:1}));
+    const r=createExplicitClassEncounter({...procScene,classId:'mage',durationMs:8500,actions:[fireBlast,pyroblast],castProcs:certain,rows:[{ability:'Pyroblast',target:'primary',conditions:[{metric:'buffStacks',operator:'>=',value:5,aura:'Hot Streak'},{metric:'combatTime',operator:'>=',value:6}]},{ability:'Fire Blast',target:'primary',conditions:[]}]}).run();
+    assert.equal(r.events.find(e=>e.type==='action-start'&&e.ability==='Pyroblast').castMs,6000-5*Number(m[2])*1000,'five stacks cut 5 s from 6 s, rank '+rank);
+  }
+});
+
+test('Talent 347 Nightfall: Corruption, Dark Harvest and Drain ticks have the published chance to make the next Shadow Bolt instant and guaranteed, at every rank',()=>{
+  const t=talentData('warlock').talents.find(x=>x.id===347);assert.equal(t.name,'Nightfall');
+  const dot={...procEffect(procHit,'shadow'),kind:'periodic-damage',durationMs:6000,intervalMs:2000,refresh:'restart',tickAtExpiry:true,snapshot:'snapshot',applicationOutcomes:procHit,auraName:'Corruption'};
+  const corruption=procAction('warlock:corruption',11672,[dot],{kind:'instant',castMs:0,costs:[{resource:'mana',amount:10}],cooldownMs:60000});
+  const bolt=procAction('warlock:shadow-bolt',11661,[{...procEffect([{name:'miss',probability:.999,multiplier:0,landed:false},{name:'hit',probability:.001,multiplier:1,landed:true}],'shadow')}],{castMs:3000,costs:[{resource:'mana',amount:10}]});
+  const everyTrigger=['warlock:dark-harvest','warlock:drain-life','warlock:drain-soul','warlock:drain-mana'].map((id,i)=>procAction(id,1000+i,[procEffect(procHit,'shadow')],{kind:'instant',castMs:0}));
+  for(let rank=1;rank<=t.maxRanks;rank++){
+    const m=t.descriptions[rank-1].match(/Corruption, Dark Harvest and Drain spells a (\d+)% chance to cause you to enter a Shadow Trance state after damaging the opponent\.\s+The Shadow Trance state reduces the casting time of your next Shadow Bolt spell by (\d+)% and makes it guaranteed to land/i);
+    assert.ok(m,'description rank '+rank);assert.equal(Number(m[1]),t.rankParameters[0][rank-1]);
+    const policy=buildCastProcs({classId:'warlock',talents:{347:rank}},[corruption,bolt,...everyTrigger],{nightfall:{durationMs:10000}}).procs;
+    assert.equal(policy.length,1);const proc=policy[0];
+    near(proc.chance,t.rankParameters[0][rank-1]/100,'chance rank '+rank);
+    assert.deepEqual([proc.instant,Number(m[2]),proc.guaranteeHit,proc.consumerId,proc.trigger],[true,100,true,'warlock:shadow-bolt','landed'],'100% cast time reduction is an instant, guaranteed Shadow Bolt');
+    assert.deepEqual([...proc.triggerAbilityIds].sort(),['warlock:corruption','warlock:dark-harvest','warlock:drain-life','warlock:drain-mana','warlock:drain-soul'],'Corruption, Dark Harvest and the Drain spells');
+    assert.deepEqual(proc.triggerKinds,['damage','periodic-damage']);
+    assert.equal(proc.durationMs,10000,'the duration is an explicit policy input: the description states none');
+    // without the explicit duration the proc is omitted, not guessed
+    assert.deepEqual(buildCastProcs({classId:'warlock',talents:{347:rank}},[corruption,bolt]).procs,[]);
+    assert.throws(()=>buildCastProcs({classId:'warlock',talents:{347:rank}},[corruption,bolt],{},{requireComplete:true}),/explicit Shadow Trance duration/);
+    // runtime with a certain chance: Corruption ticks grant Shadow Trance; the next two Shadow Bolts are instant
+    const r=createExplicitClassEncounter({...procScene,classId:'warlock',actions:[corruption,bolt],castProcs:buildCastProcs({classId:'warlock',talents:{347:rank}},[corruption,bolt],{nightfall:{durationMs:10000}}).procs.map(p=>({...p,chance:1})),rows:[{ability:'Shadow Bolt',target:'primary',conditions:[{metric:'selfBuffActive',operator:'=',value:1,aura:'Shadow Trance'}]},{ability:'Corruption',target:'primary',conditions:[]}]}).run();
+    assert.deepEqual(r.events.filter(e=>e.type==='action-start'&&e.ability==='Shadow Bolt').map(e=>[e.time,e.castMs]),[[2000,0],[4000,0]],'instant bolts, rank '+rank);
+    assert.equal(r.events.filter(e=>e.type==='damage'&&e.source==='Shadow Bolt').length,2,'a guaranteed hit despite a 99.9% miss table');
+  }
 });
 
 test('every VERIFIED_COMBAT_HOOKS entry names an existing test file that contains a test titled "Talent <id> <name>:"',()=>{
