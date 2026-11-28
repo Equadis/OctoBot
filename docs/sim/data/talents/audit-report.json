@@ -3944,6 +3944,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [
     "tests/sim/combat-buff-runtime.test.mjs",
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-class-runtime.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs",
     "tests/sim/rotation-expansion.test.mjs"
@@ -20498,6 +20499,7 @@
    },
    "combatHookFiles": [],
    "existingTestFiles": [
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/energy-cap.test.mjs"
    ],
    "verifiedCombatTest": null,
@@ -35082,6 +35084,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [
     "tests/sim/combat-buff-runtime.test.mjs",
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-class-runtime.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs",
     "tests/sim/rotation-expansion.test.mjs"
@@ -40034,6 +40037,7 @@
     "tests/sim/base-stat-integrity.test.mjs",
     "tests/sim/class-audit.test.mjs",
     "tests/sim/combat-ability-modifiers.test.mjs",
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-capture.test.mjs",
     "tests/sim/combat-carnage.test.mjs",
     "tests/sim/combat-class-runtime.test.mjs",
@@ -40277,6 +40281,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [
     "tests/sim/class-audit.test.mjs",
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-dynamic-outcomes.test.mjs",
     "tests/sim/combat-shapeshift.test.mjs",
     "tests/sim/reference-parity.test.mjs",
@@ -41987,6 +41992,7 @@
    },
    "combatHookFiles": [],
    "existingTestFiles": [
+    "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/reference-parity.test.mjs",
     "tests/sim/talent-integration.test.mjs"
    ],
@@ -42571,7 +42577,9 @@
     ]
    },
    "combatHookFiles": [],
-   "existingTestFiles": [],
+   "existingTestFiles": [
+    "tests/sim/combat-capture-pipeline.test.mjs"
+   ],
    "verifiedCombatTest": null,
    "combatVerification": {
     "status": "confirmed",

@@ -1,9 +1,11 @@
-# OctoCombatCapture (experimental)
-Copy this directory into the 1.12 client's Interface/AddOns directory. Client compatibility and event availability require live verification. No live capture is bundled.
+# OctoCombatCapture 0.2.0 (experimental, never run in the game yet)
+Local recorder for the OctoSim validation tests. Install with `tools/sim/install-addons.ps1` or copy this folder into the 1.12 client's `Interface/AddOns`. The full procedure, the test checklist and what to send back are in `docs/sim/IN-GAME-TESTING.md`.
 
-1. Prepare an isolated controlled encounter, record the exact build, level, gear, buffs and target.
-2. Use `/octocombat start`, perform the encounter, then `/octocombat stop`. Log out or use `/reload`.
-3. Find the addon saved-variable file under WTF/Account/<account>/SavedVariables. Keep the original local and back it up before clearing. Combat text can include player names: review/redact before sharing. No private chat events or automatic upload are implemented.
-4. From the repository root, run `node tools/sim/review-combat-captures.mjs PATH_TO_LUA raw-capture.json`.
+Commands: `/octocombat start`, `stop`, `mark LABEL`, `snap`, `status`, `clear` (irreversible).
 
-The importer checks record format, monotonic clocks, sequence continuity and session boundaries. Raw text is not yet a normalized damage/healing log; local timestamping, locale, event availability, source/target attribution, completeness and actual effects must be independently checked before comparison. Missing events are not zero damage. A manually completed capture is not proof of full event coverage. Use explicitly attributed observations with the normalized log verification module only after reviewing the raw evidence.
+- `start` writes a CONTEXT record (race, class, level, client build, talent ranks, equipped item ids, active buff icons, target level and class) and then records combat messages and a half-second SAMPLE of power, combo points and health.
+- `mark` labels the stretch that follows, so one capture can hold several tests. `snap` records the client's own stat sheet.
+- Log out or `/reload` to write `WTF/Account/<account>/SavedVariables/OctoCombatCapture.lua`. Back it up before clearing. Other players' names can appear in combat lines; the analysis step replaces unit names, but do not share the raw file.
+- No network access, no automatic upload.
+
+Analyse: `node tools/sim/analyse-combat-capture.mjs <OctoCombatCapture.lua> --out DIR`. The raw parser (`combat-captures.mjs`) only checks record format, clocks and sequence; the normalizer turns recognised English 1.12 combat text into the `octosim-combat-log-v1` schema that `docs/sim/core/combat-log-verification.mjs` already validates, and lists every line it does not recognise. Missing events are never zero damage.

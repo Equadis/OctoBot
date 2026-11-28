@@ -15,7 +15,7 @@ export function parseCombatCaptures(raw){
   if(n!==(last?.sequence??0)+1||ms<(last?.ms??0))s.issues.push('Non-contiguous sequence or backwards clock at '+seq);
   if(!last&&kind!=='START')s.issues.push('Missing first START');
   if(last&&(last.kind==='END'||kind==='START'))s.issues.push('Unexpected boundary at '+seq);
-  if(!['START','END'].includes(kind)&&!kind.startsWith('CHAT_MSG_'))s.issues.push('Unexpected event kind at '+seq);
+  if(!['START','END','CONTEXT','MARK','SNAPSHOT','SAMPLE'].includes(kind)&&!kind.startsWith('CHAT_MSG_'))s.issues.push('Unexpected event kind at '+seq);
   s.records.push({sequence:n,ms,kind,text:Buffer.from(hex,'hex').toString('utf8')});
  }
  return {format:'octocombat-raw-v1',markedRecords:marked,rejected,sessions:[...sessions.values()].map(s=>({...s,complete:s.issues.length===0&&s.records[0]?.kind==='START'&&s.records.at(-1)?.kind==='END'&&s.records.at(-1)?.text==='manual',normalized:false})),normalized:false};
