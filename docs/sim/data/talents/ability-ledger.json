@@ -1,0 +1,3554 @@
+{
+ "schema": "octosim-ability-ledger-v1",
+ "summary": {
+  "abilities": 43,
+  "engineConfirmed": 3,
+  "partlyConfirmed": 0,
+  "evidenceConflict": 1,
+  "ledgerOnly": 39,
+  "claims": 132,
+  "claimsByScope": {
+   "dps": 110,
+   "utility": 13,
+   "deferredRole": 9
+  },
+  "claimsByEvidence": {
+   "agrees": 76,
+   "agrees-weak": 11,
+   "differs": 1,
+   "unsourced": 30,
+   "unclassified": 14
+  },
+  "claimsEngineConfirmed": 10
+ },
+ "ledgers": [
+  {
+   "classId": "warrior",
+   "talentId": 62,
+   "name": "Master Strike",
+   "abilityId": "warrior:master-strike",
+   "rankSpellId": 54023,
+   "description": "Performs a skillful attack, dealing 35% weapon damage and causing an additional effect depending on your main hand weapon. Mace: Disorients the target for 3 sec. Any damage caused will remove the effect. Sword: Disarms the target for 3 sec. Axe: Immobilizes the target for 4 sec. Polearm: Deals an additional 100% weapon damage if the target is mounted and dismounts them. Fist Weapon: Knocks down the target for 2 sec. Staff: Increases your chance to parry by 25% for 10 sec. Dagger: Silences the target for 3 sec.",
+   "evidenceSummary": {
+    "claims": 9,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 8,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      35
+     ],
+     "unit": "percent",
+     "text": "35% weapon damage",
+     "index": 36,
+     "end": 53,
+     "status": "agrees",
+     "evidence": "weaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      3000
+     ],
+     "unit": "ms",
+     "text": "for 3 sec",
+     "index": 151,
+     "end": 160,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      3000
+     ],
+     "unit": "ms",
+     "text": "for 3 sec",
+     "index": 230,
+     "end": 239,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      4000
+     ],
+     "unit": "ms",
+     "text": "for 4 sec",
+     "index": 269,
+     "end": 278,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 2,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "extra-weapon-damage-pct",
+     "numbers": [
+      100
+     ],
+     "unit": "percent",
+     "text": "additional 100% weapon damage",
+     "index": 298,
+     "end": 327,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      2000
+     ],
+     "unit": "ms",
+     "text": "for 2 sec",
+     "index": 409,
+     "end": 418,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 3,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      25
+     ],
+     "unit": "percent",
+     "text": "25%",
+     "index": 461,
+     "end": 464,
+     "status": "unsourced",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "for 10 sec",
+     "index": 465,
+     "end": 475,
+     "status": "unsourced",
+     "scope": "deferred-role",
+     "nth": 4,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      3000
+     ],
+     "unit": "ms",
+     "text": "for 3 sec",
+     "index": 505,
+     "end": 514,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 5,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 6,
+    "deferredRole": 2
+   },
+   "policyNeeded": "Master Strike requires talent, eligible weapon and explicit secondary policy",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 35% weapon damage"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warrior",
+   "talentId": 68,
+   "name": "Sweeping Strikes",
+   "abilityId": "warrior:sweeping-strikes",
+   "rankSpellId": 12292,
+   "description": "Your next 5 abilities and main-hand melee attacks strike an additional nearby opponent.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "count",
+     "numbers": [
+      5
+     ],
+     "unit": "count",
+     "text": "next 5 abilities",
+     "index": 5,
+     "end": 21,
+     "status": "agrees",
+     "evidence": "charges",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit discipline stance policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: next 5 abilities"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warrior",
+   "talentId": 104,
+   "name": "Death Wish",
+   "abilityId": "warrior:death-wish",
+   "rankSpellId": 12328,
+   "description": "When activated, increases your physical damage by 20% and makes you immune to Fear effects, but lowers your armor and all resistances by 20%. Lasts 30 sec.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 50,
+     "end": 53,
+     "status": "agrees",
+     "evidence": "physicalDamagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 137,
+     "end": 140,
+     "status": "agrees",
+     "evidence": "physicalDamagePct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      30000
+     ],
+     "unit": "ms",
+     "text": "Lasts 30 sec",
+     "index": 142,
+     "end": 154,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Warrior activation model required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: Lasts 30 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warrior",
+   "talentId": 87,
+   "name": "Shield Slam",
+   "abilityId": "warrior:shield-slam",
+   "rankSpellId": 23922,
+   "description": "Slam the target with your shield, causing 174 to 184 damage, modified by your shield block value and attack power. This attack causes a high amount of threat, and has a 50% chance of dispelling 1 magic effect on the target.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 2,
+    "unclassified": 1
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      174,
+      184
+     ],
+     "unit": "points",
+     "text": "174 to 184 damage",
+     "index": 42,
+     "end": 59,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      50
+     ],
+     "unit": "percent",
+     "text": "50%",
+     "index": 169,
+     "end": 172,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      1
+     ],
+     "unit": "?",
+     "text": "hance of dispelling 1 magic effect on th",
+     "index": 194,
+     "end": 195,
+     "status": "unclassified",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 2,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Shield Slam requires an equipped shield and talent",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "number the extractor cannot place: hance of dispelling 1 magic effect on th",
+    "no engine check for DPS claim: 174 to 184 damage (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "paladin",
+   "talentId": 473,
+   "name": "Holy Shield",
+   "abilityId": "paladin:holy-shield",
+   "rankSpellId": 20925,
+   "description": "Increases chance to block by 45% for 10 sec. While active, each blocked attack deals 35 Holy damage to the attacker. Damage caused by Holy Shield generates 50% additional threat. Each block expends a charge. 4 charges.",
+   "evidenceSummary": {
+    "claims": 5,
+    "agrees": 4,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 1
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      45
+     ],
+     "unit": "percent",
+     "text": "45%",
+     "index": 29,
+     "end": 32,
+     "status": "agrees",
+     "evidence": "blockBonusPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "for 10 sec",
+     "index": 33,
+     "end": 43,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "flat-damage",
+     "numbers": [
+      35
+     ],
+     "unit": "points",
+     "text": "deals 35 Holy damage",
+     "index": 79,
+     "end": 99,
+     "status": "agrees",
+     "evidence": "referenceDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      50
+     ],
+     "unit": "percent",
+     "text": "50%",
+     "index": 156,
+     "end": 159,
+     "status": "agrees",
+     "evidence": "additionalThreatPct",
+     "scope": "deferred-role",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      4
+     ],
+     "unit": "?",
+     "text": "k expends a charge. 4 charges.",
+     "index": 208,
+     "end": 209,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 4,
+    "utility": 0,
+    "deferredRole": 1
+   },
+   "policyNeeded": "Explicit Paladin defence model required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "number the extractor cannot place: k expends a charge. 4 charges.",
+    "no engine check for DPS claim: 45%",
+    "no engine check for DPS claim: for 10 sec",
+    "no engine check for DPS claim: deals 35 Holy damage"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 386,
+   "name": "Bestial Wrath",
+   "abilityId": "hunter:bestial-wrath",
+   "rankSpellId": 19574,
+   "description": "Sends your pet into a rage, granting it Scent of Blood for 18 sec. While enraged, the beast does not feel pity, remorse, or fear, and cannot be stopped except by death.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      18000
+     ],
+     "unit": "ms",
+     "text": "for 18 sec",
+     "index": 55,
+     "end": 65,
+     "status": "agrees",
+     "evidence": "referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Bestial Wrath base mana, range and activation policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: for 18 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 387,
+   "name": "Intimidation",
+   "abilityId": "hunter:intimidation",
+   "rankSpellId": 19577,
+   "description": "Command your pet to intimidate the target on the next successful melee attack, stunning the target for 3 sec, and increasing the pet's threat generation by 50% for 8 sec.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      3000
+     ],
+     "unit": "ms",
+     "text": "for 3 sec",
+     "index": 99,
+     "end": 108,
+     "status": "agrees",
+     "evidence": "referenceStunMs",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      50
+     ],
+     "unit": "percent",
+     "text": "50%",
+     "index": 156,
+     "end": 159,
+     "status": "agrees",
+     "evidence": "referenceThreatPct",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      8000
+     ],
+     "unit": "ms",
+     "text": "for 8 sec",
+     "index": 160,
+     "end": 169,
+     "status": "agrees",
+     "evidence": "referenceThreatDurationMs",
+     "scope": "deferred-role",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 0,
+    "utility": 1,
+    "deferredRole": 2
+   },
+   "policyNeeded": "Explicit Intimidation command window, hit sources and stun policy required",
+   "blockers": [
+    "no engine executor for this ability yet"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 391,
+   "name": "Kill Command",
+   "abilityId": "hunter:kill-command",
+   "rankSpellId": 41827,
+   "description": "Commands your pet to instantly attack for 80% of its Attack Power. Can only be used after the Hunter lands a critical strike on the target.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "ap-pct",
+     "numbers": [
+      80
+     ],
+     "unit": "percent",
+     "text": "80% of its Attack Power",
+     "index": 42,
+     "end": 65,
+     "status": "agrees",
+     "evidence": "petAPCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Kill Command requires talent and explicit companion command model",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 80% of its Attack Power"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 421,
+   "name": "Scatter Shot",
+   "abilityId": "hunter:scatter-shot",
+   "rankSpellId": 19503,
+   "description": "A short-range shot that deals 50% weapon damage and disorients the target for 4 sec. Any damage caused will remove the effect. Turns off your attack when used.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      50
+     ],
+     "unit": "percent",
+     "text": "50% weapon damage",
+     "index": 30,
+     "end": 47,
+     "status": "agrees",
+     "evidence": "weaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      4000
+     ],
+     "unit": "ms",
+     "text": "for 4 sec",
+     "index": 74,
+     "end": 83,
+     "status": "agrees",
+     "evidence": "referenceDurationMs",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 1,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Scatter Shot cost, range, control and auto resume policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 50% weapon damage"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 401,
+   "name": "Carve",
+   "abilityId": "hunter:carve",
+   "rankSpellId": 51575,
+   "description": "A sweeping attack that strikes up to 5 enemies in a 10 yard cone in front of you, dealing 60% weapon damage. This ability shares a cooldown with Multi-Shot.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "count",
+     "numbers": [
+      5
+     ],
+     "unit": "count",
+     "text": "strikes up to 5 enemies",
+     "index": 23,
+     "end": 46,
+     "status": "agrees",
+     "evidence": "cap",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "radius",
+     "numbers": [
+      10
+     ],
+     "unit": "yards",
+     "text": "10 yard",
+     "index": 52,
+     "end": 59,
+     "status": "agrees",
+     "evidence": "radius",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      60
+     ],
+     "unit": "percent",
+     "text": "60% weapon damage",
+     "index": 90,
+     "end": 107,
+     "status": "agrees",
+     "evidence": "archivedWeaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit valid weapon damage coefficient required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: strikes up to 5 enemies",
+    "no engine check for DPS claim: 10 yard",
+    "no engine check for DPS claim: 60% weapon damage"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "hunter",
+   "talentId": 408,
+   "name": "Lacerate",
+   "abilityId": "hunter:lacerate",
+   "rankSpellId": 48049,
+   "description": "Deepens the target's open wound, dealing damage equal to 40% of melee Attack Power and causing the target to bleed for 20% of that damage over 8 sec. Can only be used after critically striking the target. Using this ability from the target's sides increases its damage by 15%.",
+   "evidenceSummary": {
+    "claims": 4,
+    "agrees": 4,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "ap-pct",
+     "numbers": [
+      40
+     ],
+     "unit": "percent",
+     "text": "40% of melee Attack Power",
+     "index": 57,
+     "end": 82,
+     "status": "agrees",
+     "evidence": "referenceAPCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 119,
+     "end": 122,
+     "status": "agrees",
+     "evidence": "referenceBleedFraction",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      8000
+     ],
+     "unit": "ms",
+     "text": "over 8 sec",
+     "index": 138,
+     "end": 148,
+     "status": "agrees",
+     "evidence": "referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      15
+     ],
+     "unit": "percent",
+     "text": "15%",
+     "index": 272,
+     "end": 275,
+     "status": "agrees",
+     "evidence": "referenceSideBonusPct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 4,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Lacerate reaction, mana and bleed policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 40% of melee Attack Power",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: over 8 sec",
+    "no engine check for DPS claim: 15%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 141,
+   "name": "Envenom",
+   "abilityId": "rogue:envenom",
+   "rankSpellId": 52531,
+   "description": "Finishing move that increases the effectiveness and the chance to apply poisons to your target by 30%. Lasts longer per combo point: 1 point : 12 seconds 2 points: 16 seconds 3 points: 20 seconds 4 points: 24 seconds 5 points: 28 seconds",
+   "evidenceSummary": {
+    "claims": 11,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 1,
+    "unclassified": 10
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 98,
+     "end": 101,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      1
+     ],
+     "unit": "?",
+     "text": "er per combo point: 1 point : 12 seconds",
+     "index": 133,
+     "end": 134,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      12
+     ],
+     "unit": "?",
+     "text": "bo point: 1 point : 12 seconds 2 points:",
+     "index": 143,
+     "end": 145,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      2
+     ],
+     "unit": "?",
+     "text": " point : 12 seconds 2 points: 16 seconds",
+     "index": 154,
+     "end": 155,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 2,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      16
+     ],
+     "unit": "?",
+     "text": "2 seconds 2 points: 16 seconds 3 points:",
+     "index": 164,
+     "end": 166,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 3,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      3
+     ],
+     "unit": "?",
+     "text": " points: 16 seconds 3 points: 20 seconds",
+     "index": 175,
+     "end": 176,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 4,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      20
+     ],
+     "unit": "?",
+     "text": "6 seconds 3 points: 20 seconds 4 points:",
+     "index": 185,
+     "end": 187,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 5,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      4
+     ],
+     "unit": "?",
+     "text": " points: 20 seconds 4 points: 24 seconds",
+     "index": 196,
+     "end": 197,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 6,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      24
+     ],
+     "unit": "?",
+     "text": "0 seconds 4 points: 24 seconds 5 points:",
+     "index": 206,
+     "end": 208,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 7,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      5
+     ],
+     "unit": "?",
+     "text": " points: 24 seconds 5 points: 28 seconds",
+     "index": 217,
+     "end": 218,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 8,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      28
+     ],
+     "unit": "?",
+     "text": "4 seconds 5 points: 28 seconds",
+     "index": 227,
+     "end": 229,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 9,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 11,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": null,
+   "blockers": [
+    "no engine executor for this ability yet",
+    "number the extractor cannot place: er per combo point: 1 point : 12 seconds",
+    "number the extractor cannot place: bo point: 1 point : 12 seconds 2 points:",
+    "number the extractor cannot place:  point : 12 seconds 2 points: 16 seconds",
+    "number the extractor cannot place: 2 seconds 2 points: 16 seconds 3 points:",
+    "number the extractor cannot place:  points: 16 seconds 3 points: 20 seconds",
+    "number the extractor cannot place: 6 seconds 3 points: 20 seconds 4 points:",
+    "number the extractor cannot place:  points: 20 seconds 4 points: 24 seconds",
+    "number the extractor cannot place: 0 seconds 4 points: 24 seconds 5 points:",
+    "number the extractor cannot place:  points: 24 seconds 5 points: 28 seconds",
+    "number the extractor cannot place: 4 seconds 5 points: 28 seconds",
+    "no engine check for DPS claim: 30% (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 142,
+   "name": "Cold Blood",
+   "abilityId": "rogue:cold-blood",
+   "rankSpellId": 14177,
+   "description": "When activated, increases the critical strike chance of your next Sinister Strike, Backstab, Ambush, Noxious Assault, or Eviscerate by 100%.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      100
+     ],
+     "unit": "percent",
+     "text": "100%",
+     "index": 135,
+     "end": 139,
+     "status": "agrees",
+     "evidence": "critBonusPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Rogue cooldown policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 100%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 145,
+   "name": "Noxious Assault",
+   "abilityId": "rogue:noxious-assault",
+   "rankSpellId": 52714,
+   "description": "Strikes with both weapons, dealing 30 damage plus 30% of your Attack Power and applies poisons from both weapons. Awards 1 combo point.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 1,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "flat-damage",
+     "numbers": [
+      30
+     ],
+     "unit": "points",
+     "text": "dealing 30 damage",
+     "index": 27,
+     "end": 44,
+     "status": "agrees",
+     "evidence": "archivedFlatDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "ap-pct",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30% of your Attack Power",
+     "index": 50,
+     "end": 74,
+     "status": "agrees",
+     "evidence": "guideAPCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "count",
+     "numbers": [
+      1
+     ],
+     "unit": "count",
+     "text": "Awards 1 combo point",
+     "index": 114,
+     "end": 134,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Noxious Assault requires two weapons and its talent",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: dealing 30 damage",
+    "no engine check for DPS claim: 30% of your Attack Power",
+    "no engine check for DPS claim: Awards 1 combo point (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 127,
+   "name": "Adrenaline Rush",
+   "abilityId": "rogue:adrenaline-rush",
+   "rankSpellId": 13750,
+   "description": "Increases your Energy regeneration rate by 100% for 15 sec.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      100
+     ],
+     "unit": "percent",
+     "text": "100%",
+     "index": 43,
+     "end": 47,
+     "status": "agrees",
+     "evidence": "energyRegenBonusPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      15000
+     ],
+     "unit": "ms",
+     "text": "for 15 sec",
+     "index": 48,
+     "end": 58,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Rogue cooldown policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 100%",
+    "no engine check for DPS claim: for 15 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 155,
+   "name": "Hemorrhage",
+   "abilityId": "rogue:hemorrhage",
+   "rankSpellId": 16511,
+   "description": "An instant strike that deals 110% weapon damage and causes the target to hemorrhage, increasing any Physical damage dealt to the target by 2%. Lasts 50 charges or 15 sec. Awards 1 combo point.",
+   "evidenceSummary": {
+    "claims": 5,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 3,
+    "unclassified": 2
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      110
+     ],
+     "unit": "percent",
+     "text": "110% weapon damage",
+     "index": 29,
+     "end": 47,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      2
+     ],
+     "unit": "percent",
+     "text": "2%",
+     "index": 139,
+     "end": 141,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      50
+     ],
+     "unit": "?",
+     "text": "target by 2%. Lasts 50 charges or 15 sec",
+     "index": 149,
+     "end": 151,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "unclassified",
+     "numbers": [
+      15
+     ],
+     "unit": "?",
+     "text": "Lasts 50 charges or 15 sec. Awards 1 com",
+     "index": 163,
+     "end": 165,
+     "status": "unclassified",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "count",
+     "numbers": [
+      1
+     ],
+     "unit": "count",
+     "text": "Awards 1 combo point",
+     "index": 171,
+     "end": 191,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 5,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Hemorrhage requires the explicit normalised reference weapon model",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "number the extractor cannot place: target by 2%. Lasts 50 charges or 15 sec",
+    "number the extractor cannot place: Lasts 50 charges or 15 sec. Awards 1 com",
+    "no engine check for DPS claim: 110% weapon damage (also absent from the structured evidence)",
+    "no engine check for DPS claim: 2% (also absent from the structured evidence)",
+    "no engine check for DPS claim: Awards 1 combo point (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 160,
+   "name": "Preparation",
+   "abilityId": "rogue:preparation",
+   "rankSpellId": 14185,
+   "description": "When activated, this ability immediately finishes the cooldown on your other Rogue abilities.",
+   "evidenceSummary": {
+    "claims": 0,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 0,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Rogue cooldown policy required",
+   "blockers": [
+    "no engine executor for this ability yet"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 161,
+   "name": "Shadow of Death",
+   "abilityId": "rogue:shadow-of-death",
+   "rankSpellId": 52710,
+   "description": "A finishing move that etches a sigil onto the target for 6 sec. The sigil accumulates damage equal to a percentage of all damage the target takes during its duration, up to a percentage of your Attack Power. When the maximum capacity is reached or the sigil expires, the stored damage is unleashed as Physical damage. Both values increase with each combo point: 1 point : 10% of damage accumulated, up to 50% of Attack Power 2 points: 20% of damage accumulated, up to 100% of Attack Power 3 points: 30% of damage accumulated, up to 150% of Attack Power 4 points: 40% of damage accumulated, up to 200% of Attack Power 5 points: 50% of damage accumulated, up to 250% of Attack Power",
+   "evidenceSummary": {
+    "claims": 6,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 5,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      6000
+     ],
+     "unit": "ms",
+     "text": "for 6 sec",
+     "index": 53,
+     "end": 62,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "combo-table",
+     "numbers": [
+      1,
+      10,
+      50
+     ],
+     "unit": "combo,percent,percent",
+     "text": "1 point : 10% of damage accumulated, up to 50% of Attack Power",
+     "index": 362,
+     "end": 424,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "combo-table",
+     "numbers": [
+      2,
+      20,
+      100
+     ],
+     "unit": "combo,percent,percent",
+     "text": "2 points: 20% of damage accumulated, up to 100% of Attack Power",
+     "index": 425,
+     "end": 488,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "combo-table",
+     "numbers": [
+      3,
+      30,
+      150
+     ],
+     "unit": "combo,percent,percent",
+     "text": "3 points: 30% of damage accumulated, up to 150% of Attack Power",
+     "index": 489,
+     "end": 552,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 2,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "combo-table",
+     "numbers": [
+      4,
+      40,
+      200
+     ],
+     "unit": "combo,percent,percent",
+     "text": "4 points: 40% of damage accumulated, up to 200% of Attack Power",
+     "index": 553,
+     "end": 616,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 3,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "combo-table",
+     "numbers": [
+      5,
+      50,
+      250
+     ],
+     "unit": "combo,percent,percent",
+     "text": "5 points: 50% of damage accumulated, up to 250% of Attack Power",
+     "index": 617,
+     "end": 680,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 4,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 6,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Shadow of Death damage basis, actors and replacement required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: for 6 sec",
+    "no engine check for DPS claim: 1 point : 10% of damage accumulated, up to 50% of Attack Power (also absent from the structured evidence)",
+    "no engine check for DPS claim: 2 points: 20% of damage accumulated, up to 100% of Attack Power (also absent from the structured evidence)",
+    "no engine check for DPS claim: 3 points: 30% of damage accumulated, up to 150% of Attack Power (also absent from the structured evidence)",
+    "no engine check for DPS claim: 4 points: 40% of damage accumulated, up to 200% of Attack Power (also absent from the structured evidence)",
+    "no engine check for DPS claim: 5 points: 50% of damage accumulated, up to 250% of Attack Power (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "rogue",
+   "talentId": 165,
+   "name": "Mark for Death",
+   "abilityId": "rogue:mark-for-death",
+   "rankSpellId": 52538,
+   "description": "A marking strike that deals 135% weapon damage and reveals the target’s vulnerabilities, increasing your party members' Attack Power by 30% and damage done by magical spells and effects up to 18% of your melee Attack Power for 8 sec. Cannot be blocked, dodged or parried by the target. Awards 2 combo point.",
+   "evidenceSummary": {
+    "claims": 5,
+    "agrees": 5,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      135
+     ],
+     "unit": "percent",
+     "text": "135% weapon damage",
+     "index": 28,
+     "end": 46,
+     "status": "agrees",
+     "evidence": "weaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 136,
+     "end": 139,
+     "status": "agrees",
+     "evidence": "attackPowerPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "ap-pct",
+     "numbers": [
+      18
+     ],
+     "unit": "percent",
+     "text": "18% of your melee Attack Power",
+     "index": 192,
+     "end": 222,
+     "status": "agrees",
+     "evidence": "magicalDamageMaxPctOwnerAP",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      8000
+     ],
+     "unit": "ms",
+     "text": "for 8 sec",
+     "index": 223,
+     "end": 232,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "count",
+     "numbers": [
+      2
+     ],
+     "unit": "count",
+     "text": "Awards 2 combo point",
+     "index": 286,
+     "end": 306,
+     "status": "agrees",
+     "evidence": "comboGain",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 5,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Mark for Death recipients and AP/magic basis required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 135% weapon damage",
+    "no engine check for DPS claim: 30%",
+    "no engine check for DPS claim: 18% of your melee Attack Power",
+    "no engine check for DPS claim: for 8 sec",
+    "no engine check for DPS claim: Awards 2 combo point"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "priest",
+   "talentId": 174,
+   "name": "Inner Focus",
+   "abilityId": "priest:inner-focus",
+   "rankSpellId": 14751,
+   "description": "When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is capable of a critical effect.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      100
+     ],
+     "unit": "percent",
+     "text": "100%",
+     "index": 60,
+     "end": 64,
+     "status": "agrees",
+     "evidence": "manaCostReductionPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      25
+     ],
+     "unit": "percent",
+     "text": "25%",
+     "index": 109,
+     "end": 112,
+     "status": "agrees",
+     "evidence": "critBonusPct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Inner Focus off-GCD cooldown required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 100%",
+    "no engine check for DPS claim: 25%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "priest",
+   "talentId": 183,
+   "name": "Chastise",
+   "abilityId": "priest:chastise",
+   "rankSpellId": 51478,
+   "description": "Chastise the target, causing 139 to 160 Holy damage. If the target is an enemy, they are disoriented for up to 2 sec or until they take damage. If the target is an ally, their attack and casting speed is increased by 13% for 8 sec, increased to 12 sec if the damage results in a critical strike. Cannot be used on allies with less than 80% health or below level 35.",
+   "evidenceSummary": {
+    "claims": 7,
+    "agrees": 2,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 4,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      139,
+      160
+     ],
+     "unit": "points",
+     "text": "139 to 160 Holy damage",
+     "index": 29,
+     "end": 51,
+     "status": "agrees",
+     "evidence": "referenceDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      2000
+     ],
+     "unit": "ms",
+     "text": "up to 2 sec",
+     "index": 105,
+     "end": 116,
+     "status": "unsourced",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      13
+     ],
+     "unit": "percent",
+     "text": "13%",
+     "index": 217,
+     "end": 220,
+     "status": "agrees",
+     "evidence": "referenceHastePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      8000
+     ],
+     "unit": "ms",
+     "text": "for 8 sec",
+     "index": 221,
+     "end": 230,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      12000
+     ],
+     "unit": "ms",
+     "text": "increased to 12 sec",
+     "index": 232,
+     "end": 251,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 2,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "health-threshold-pct",
+     "numbers": [
+      80
+     ],
+     "unit": "percent",
+     "text": "less than 80% health",
+     "index": 326,
+     "end": 346,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "level-threshold",
+     "numbers": [
+      35
+     ],
+     "unit": "level",
+     "text": "below level 35",
+     "index": 350,
+     "end": 364,
+     "status": "agrees-weak",
+     "evidence": "referenceAllyMinLevel",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    }
+   ],
+   "checks": [
+    {
+     "claimKind": "damage-range",
+     "claimNth": 0,
+     "claimText": "139 to 160 Holy damage",
+     "label": "damage range compiled into the action (input-bound)",
+     "expected": [
+      139,
+      160
+     ],
+     "actual": [
+      139,
+      160
+     ],
+     "pass": true,
+     "mode": "input-bound"
+    },
+    {
+     "claimKind": "percent",
+     "claimNth": 0,
+     "claimText": "13%",
+     "label": "ally attack and casting speed bonus (percent)",
+     "expected": 13,
+     "actual": 13,
+     "pass": true,
+     "mode": "input-bound"
+    },
+    {
+     "claimKind": "duration-ms",
+     "claimNth": 1,
+     "claimText": "for 8 sec",
+     "label": "ally haste duration (ms)",
+     "expected": 8000,
+     "actual": 8000,
+     "pass": true,
+     "mode": "input-bound"
+    },
+    {
+     "claimKind": "duration-ms",
+     "claimNth": 2,
+     "claimText": "increased to 12 sec",
+     "label": "ally haste duration after a critical strike (ms)",
+     "expected": 12000,
+     "actual": 12000,
+     "pass": true,
+     "mode": "input-bound"
+    },
+    {
+     "claimKind": "health-threshold-pct",
+     "claimNth": 0,
+     "claimText": "less than 80% health",
+     "label": "lowest ally health percent that is allowed",
+     "expected": 80,
+     "actual": 80,
+     "pass": true,
+     "mode": "input-bound"
+    },
+    {
+     "claimKind": "level-threshold",
+     "claimNth": 0,
+     "claimText": "below level 35",
+     "label": "lowest ally level that is allowed",
+     "expected": 35,
+     "actual": 35,
+     "pass": true,
+     "mode": "input-bound"
+    }
+   ],
+   "inputs": [
+    {
+     "field": "chastiseModel.baseMana/manaPct/coefficient/allyDamageFactor/outcomes",
+     "value": "synthetic",
+     "reason": "cost, coefficient, damage on allies and outcome tables are not stated in the description; explicit research inputs, not checked"
+    }
+   ],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 6,
+    "utility": 1,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Chastise rank damage, mana, ally haste and outcomes required",
+   "blockers": [],
+   "status": "engine-confirmed"
+  },
+  {
+   "classId": "priest",
+   "talentId": 192,
+   "name": "Holy Nova",
+   "abilityId": "priest:holy-nova",
+   "rankSpellId": 15237,
+   "description": "Causes an explosion of holy light around the caster, causing 27 to 31 Holy damage to all enemy targets within 10 yards and healing all party members within 10 yards for 54 to 62. Using this spell while in Shadowform damages you instead of healing you. These effects cause reduced threat.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 1,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      27,
+      31
+     ],
+     "unit": "points",
+     "text": "27 to 31 Holy damage",
+     "index": 61,
+     "end": 81,
+     "status": "differs",
+     "evidence": [
+      {
+       "key": "referenceDamage",
+       "values": [
+        29,
+        33
+       ]
+      }
+     ],
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "radius",
+     "numbers": [
+      10
+     ],
+     "unit": "yards",
+     "text": "10 yards",
+     "index": 110,
+     "end": 118,
+     "status": "agrees",
+     "evidence": "referenceRadius",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "heal-range",
+     "numbers": [
+      54,
+      62
+     ],
+     "unit": "points",
+     "text": "healing all party members within 10 yards for 54 to 62",
+     "index": 123,
+     "end": 177,
+     "status": "agrees",
+     "evidence": "referenceHeal",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 1
+   },
+   "policyNeeded": "Explicit Holy Nova party, radius, cap and Shadowform policies required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "evidence record disagrees with the description: 27 to 31 Holy damage (record: [{\"key\":\"referenceDamage\",\"values\":[29,33]}])",
+    "no engine check for DPS claim: 10 yards"
+   ],
+   "status": "evidence-conflict"
+  },
+  {
+   "classId": "priest",
+   "talentId": 214,
+   "name": "Vampiric Embrace",
+   "abilityId": "priest:vampiric-embrace",
+   "rankSpellId": 15286,
+   "description": "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 1 min.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 87,
+     "end": 90,
+     "status": "agrees",
+     "evidence": "healPct",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      60000
+     ],
+     "unit": "ms",
+     "text": "for 1 min",
+     "index": 127,
+     "end": 136,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 0,
+    "utility": 0,
+    "deferredRole": 2
+   },
+   "policyNeeded": "Explicit valid observed cast time override required",
+   "blockers": [
+    "no engine executor for this ability yet"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "priest",
+   "talentId": 217,
+   "name": "Shadowform",
+   "abilityId": "priest:shadowform",
+   "rankSpellId": 15473,
+   "description": "Assume a Shadowform, increasing your Shadow damage by 15% and reducing Physical damage done to you by 15%. However, you may not cast Holy spells with the exception of Holy Nova while in this form.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      15
+     ],
+     "unit": "percent",
+     "text": "15%",
+     "index": 54,
+     "end": 57,
+     "status": "agrees",
+     "evidence": "shadowDamagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      15
+     ],
+     "unit": "percent",
+     "text": "15%",
+     "index": 102,
+     "end": 105,
+     "status": "agrees",
+     "evidence": "shadowDamagePct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Shadowform requires talent, Humanoid start and explicit activation/incoming basis",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 15%",
+    "no engine check for DPS claim: 15%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "shaman",
+   "talentId": 231,
+   "name": "Elemental Mastery",
+   "abilityId": "shaman:elemental-mastery",
+   "rankSpellId": 16166,
+   "description": "Increases your Fire, Frost, and Nature damage by 15% and reduces the mana cost of your offensive spells by 20% for 10 sec.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      15
+     ],
+     "unit": "percent",
+     "text": "15%",
+     "index": 49,
+     "end": 52,
+     "status": "agrees",
+     "evidence": "damagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 107,
+     "end": 110,
+     "status": "agrees",
+     "evidence": "costReductionPct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "for 10 sec",
+     "index": 111,
+     "end": 121,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Elemental Mastery offensive mana-cost eligibility required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 15%",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: for 10 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "shaman",
+   "talentId": 234,
+   "name": "Earthquake",
+   "abilityId": "shaman:earthquake",
+   "rankSpellId": 48306,
+   "description": "Breaks the earth beneath the target, dealing 262 to 291 Nature damage to the target and an additional 35% of that damage as Nature damage to other enemies within 10 yards. Creates a patch of broken earth that slows enemies inside it by 15%. After 4 sec, the broken earth erupts in an aftershock, dealing Nature damage equal to 30% of the initial damage to all enemies within the area.",
+   "evidenceSummary": {
+    "claims": 6,
+    "agrees": 4,
+    "agreesWeak": 2,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      262,
+      291
+     ],
+     "unit": "points",
+     "text": "262 to 291 Nature damage",
+     "index": 45,
+     "end": 69,
+     "status": "agrees",
+     "evidence": "referenceDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      35
+     ],
+     "unit": "percent",
+     "text": "35%",
+     "index": 102,
+     "end": 105,
+     "status": "agrees-weak",
+     "evidence": "referenceSplash",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "radius",
+     "numbers": [
+      10
+     ],
+     "unit": "yards",
+     "text": "10 yards",
+     "index": 162,
+     "end": 170,
+     "status": "agrees",
+     "evidence": "referenceRadius",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      15
+     ],
+     "unit": "percent",
+     "text": "15%",
+     "index": 236,
+     "end": 239,
+     "status": "agrees",
+     "evidence": "referenceSlowPct",
+     "scope": "utility",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      4000
+     ],
+     "unit": "ms",
+     "text": "After 4 sec",
+     "index": 241,
+     "end": 252,
+     "status": "agrees",
+     "evidence": "referenceDelayMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 327,
+     "end": 330,
+     "status": "agrees-weak",
+     "evidence": "referenceAftershock",
+     "scope": "dps",
+     "nth": 2,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 5,
+    "utility": 1,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Earthquake area, aftershock and targeting policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 262 to 291 Nature damage",
+    "no engine check for DPS claim: 35%",
+    "no engine check for DPS claim: 10 yards",
+    "no engine check for DPS claim: After 4 sec",
+    "no engine check for DPS claim: 30%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "shaman",
+   "talentId": 258,
+   "name": "Lightning Strike",
+   "abilityId": "shaman:lightning-strike",
+   "rankSpellId": 51387,
+   "description": "Instantly strikes your target, causing 20% weapon damage and an additional 10% as Nature damage. This strike also triggers an empowered version of your active shield, consuming 1 charge.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 1,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 1,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20% weapon damage",
+     "index": 39,
+     "end": 56,
+     "status": "agrees",
+     "evidence": "historicalPhysicalWeaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      10
+     ],
+     "unit": "percent",
+     "text": "10%",
+     "index": 75,
+     "end": 78,
+     "status": "agrees-weak",
+     "evidence": "historicalNatureWeaponCoefficient",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "charges-consumed",
+     "numbers": [
+      1
+     ],
+     "unit": "count",
+     "text": "consuming 1 charge",
+     "index": 167,
+     "end": 185,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Lightning Strike model required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 20% weapon damage",
+    "no engine check for DPS claim: 10%",
+    "no engine check for DPS claim: consuming 1 charge (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "shaman",
+   "talentId": 264,
+   "name": "Stormstrike",
+   "abilityId": "shaman:stormstrike",
+   "rankSpellId": 17364,
+   "description": "Gives you an extra attack for 100% weapon damage and increases the next 2 sources of Nature damage you deal by 25%. Lasts 12 sec.",
+   "evidenceSummary": {
+    "claims": 4,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 4,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "weapon-damage-pct",
+     "numbers": [
+      100
+     ],
+     "unit": "percent",
+     "text": "100% weapon damage",
+     "index": 30,
+     "end": 48,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "count",
+     "numbers": [
+      2
+     ],
+     "unit": "count",
+     "text": "next 2 ",
+     "index": 67,
+     "end": 74,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      25
+     ],
+     "unit": "percent",
+     "text": "25%",
+     "index": 111,
+     "end": 114,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      12000
+     ],
+     "unit": "ms",
+     "text": "Lasts 12 sec",
+     "index": 116,
+     "end": 128,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 4,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit valid weapon damage coefficient required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 100% weapon damage (also absent from the structured evidence)",
+    "no engine check for DPS claim: next 2  (also absent from the structured evidence)",
+    "no engine check for DPS claim: 25% (also absent from the structured evidence)",
+    "no engine check for DPS claim: Lasts 12 sec (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "shaman",
+   "talentId": 247,
+   "name": "Ancestral Swiftness",
+   "abilityId": "shaman:ancestral-swiftness",
+   "rankSpellId": 16188,
+   "description": "When activated, your next Nature spell with a casting time less than 10 sec becomes an instant cast spell. Affected damaging spells have 25% reduced effectiveness.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 1,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "cast-threshold-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "casting time less than 10 sec",
+     "index": 46,
+     "end": 75,
+     "status": "agrees-weak",
+     "evidence": "castThresholdMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      25
+     ],
+     "unit": "percent",
+     "text": "25%",
+     "index": 137,
+     "end": 140,
+     "status": "agrees",
+     "evidence": "damagePenaltyPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Nature Swiftness spell eligibility, duration and overlap required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: casting time less than 10 sec",
+    "no engine check for DPS claim: 25%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 45,
+   "name": "Arcane Rupture",
+   "abilityId": "mage:arcane-rupture",
+   "rankSpellId": 51949,
+   "description": "Rupture your target with the force of concentrated arcane energy, dealing 101 to 114 Arcane damage and increasing the damage and mana cost of your Arcane Missiles spell by 20% for 8 sec.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 2,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      101,
+      114
+     ],
+     "unit": "points",
+     "text": "101 to 114 Arcane damage",
+     "index": 74,
+     "end": 98,
+     "status": "agrees-weak",
+     "evidence": "classicDamageRange",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 172,
+     "end": 175,
+     "status": "agrees",
+     "evidence": "referenceMissileDamagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      8000
+     ],
+     "unit": "ms",
+     "text": "for 8 sec",
+     "index": 176,
+     "end": 185,
+     "status": "agrees",
+     "evidence": "referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Arcane Rupture policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 101 to 114 Arcane damage",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: for 8 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 51,
+   "name": "Presence of Mind",
+   "abilityId": "mage:presence-of-mind",
+   "rankSpellId": 12043,
+   "description": "When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 0,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "cast-threshold-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "casting time less than 10 sec",
+     "index": 44,
+     "end": 73,
+     "status": "agrees-weak",
+     "evidence": "castThresholdMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Presence of Mind talent, timing and eligible cast policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: casting time less than 10 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 55,
+   "name": "Arcane Power",
+   "abilityId": "mage:arcane-power",
+   "rankSpellId": 12042,
+   "description": "When activated, your casting speed is increased by 30% while draining 1% of your maximum mana every second and reducing all mana gain by 50%. Falling below 10% maximum mana causes you to violently combust from uncontrollable power, killing you instantly. Lasts 20 sec and cannot be cancelled.",
+   "evidenceSummary": {
+    "claims": 5,
+    "agrees": 4,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 51,
+     "end": 54,
+     "status": "agrees",
+     "evidence": "hastePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      1
+     ],
+     "unit": "percent",
+     "text": "1%",
+     "index": 70,
+     "end": 72,
+     "status": "agrees",
+     "evidence": "maxManaDrainPct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      50
+     ],
+     "unit": "percent",
+     "text": "50%",
+     "index": 137,
+     "end": 140,
+     "status": "agrees",
+     "evidence": "manaGainReductionPct",
+     "scope": "dps",
+     "nth": 2,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "mana-threshold-pct",
+     "numbers": [
+      10
+     ],
+     "unit": "percent",
+     "text": "below 10% maximum mana",
+     "index": 150,
+     "end": 172,
+     "status": "agrees-weak",
+     "evidence": "lethalBelowManaPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      20000
+     ],
+     "unit": "ms",
+     "text": "Lasts 20 sec",
+     "index": 255,
+     "end": 267,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 5,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Arcane Power talent and drain policy required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 30%",
+    "no engine check for DPS claim: 1%",
+    "no engine check for DPS claim: 50%",
+    "no engine check for DPS claim: below 10% maximum mana",
+    "no engine check for DPS claim: Lasts 20 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 13,
+   "name": "Blast Wave",
+   "abilityId": "mage:blast-wave",
+   "rankSpellId": 11113,
+   "description": "A wave of flame radiates outward from the caster, damaging all enemies caught within the 10 yard blast for 160 to 192 Fire damage, and dazing them for 6 sec.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "radius",
+     "numbers": [
+      10
+     ],
+     "unit": "yards",
+     "text": "10 yard",
+     "index": 89,
+     "end": 96,
+     "status": "agrees",
+     "evidence": "referenceRadius",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "damage-range",
+     "numbers": [
+      160,
+      192
+     ],
+     "unit": "points",
+     "text": "160 to 192 Fire damage",
+     "index": 107,
+     "end": 129,
+     "status": "agrees",
+     "evidence": "referenceDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      6000
+     ],
+     "unit": "ms",
+     "text": "for 6 sec",
+     "index": 147,
+     "end": 156,
+     "status": "agrees",
+     "evidence": "referenceSlowMs",
+     "scope": "utility",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 1,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit area target cap required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 10 yard",
+    "no engine check for DPS claim: 160 to 192 Fire damage"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 17,
+   "name": "Combustion",
+   "abilityId": "mage:combustion",
+   "rankSpellId": 11129,
+   "description": "When activated, this spell causes each of your Fire damage spell hits to increase your critical strike chance with Fire damage spells by 10%. This effect lasts until you have caused 3 critical strikes with Fire spells.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 1,
+    "agreesWeak": 1,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      10
+     ],
+     "unit": "percent",
+     "text": "10%",
+     "index": 137,
+     "end": 140,
+     "status": "agrees",
+     "evidence": "critPerHitPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "crit-count",
+     "numbers": [
+      3
+     ],
+     "unit": "count",
+     "text": "caused 3 critical strikes",
+     "index": 175,
+     "end": 200,
+     "status": "agrees-weak",
+     "evidence": "critUntilConsumed",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    }
+   ],
+   "checks": [
+    {
+     "claimKind": "percent",
+     "claimNth": 0,
+     "claimText": "10%",
+     "label": "critical strike chance added per landed Fire spell hit (percentage points)",
+     "expected": 10,
+     "actual": 10,
+     "pass": true,
+     "mode": "encoded"
+    },
+    {
+     "claimKind": "crit-count",
+     "claimNth": 0,
+     "claimText": "caused 3 critical strikes",
+     "label": "Fire spell critical strikes after which the effect ends",
+     "expected": 3,
+     "actual": 3,
+     "pass": true,
+     "mode": "encoded"
+    }
+   ],
+   "inputs": [
+    {
+     "field": "combustionModel.durationMs",
+     "value": 30000,
+     "reason": "the description gives no duration; explicit research input, not checked"
+    },
+    {
+     "field": "combustionModel.hitScope",
+     "value": "direct-only",
+     "reason": "not stated; explicit research input"
+    }
+   ],
+   "observations": {
+    "frostHitIgnored": true,
+    "endedWithAura": true
+   },
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Combustion talent and timing required",
+   "blockers": [],
+   "status": "engine-confirmed"
+  },
+  {
+   "classId": "mage",
+   "talentId": 26,
+   "name": "Cold Snap",
+   "abilityId": "mage:cold-snap",
+   "rankSpellId": 12472,
+   "description": "When activated, this spell finishes the cooldown on all of your Frost spells.",
+   "evidenceSummary": {
+    "claims": 0,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 0,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": null,
+   "blockers": [
+    "no engine executor for this ability yet"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 32,
+   "name": "Icicles",
+   "abilityId": "mage:icicles",
+   "rankSpellId": 52516,
+   "description": "Draw upon frost leylines, becoming frozen in place, and launch icicles at the enemy, dealing 101 Frost damage every 1 sec for 5 sec. Damage taken has a high chance to shatter your icy prison, dealing 30% of your base health as Frost damage to you. Cancelling the effect early will not remove the freeze effect.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-per-interval",
+     "numbers": [
+      101,
+      1000,
+      5000
+     ],
+     "unit": "points,ms,ms",
+     "text": "dealing 101 Frost damage every 1 sec for 5 sec",
+     "index": 85,
+     "end": 131,
+     "status": "agrees",
+     "evidence": "referenceTickDamage+referenceTickMs+referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 200,
+     "end": 203,
+     "status": "agrees",
+     "evidence": "baseHealthShatterPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Icicles root, shatter, freeze immunity and proc inputs required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: dealing 101 Frost damage every 1 sec for 5 sec",
+    "no engine check for DPS claim: 30%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "mage",
+   "talentId": 36,
+   "name": "Ice Barrier",
+   "abilityId": "mage:ice-barrier",
+   "rankSpellId": 11426,
+   "description": "Instantly shields you, absorbing 454 damage and increasing your Frost damage by 10% for 1 min. While the shield holds, spells will not be interrupted and Frost damage is increased by an additional 5%.",
+   "evidenceSummary": {
+    "claims": 4,
+    "agrees": 4,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "absorb",
+     "numbers": [
+      454
+     ],
+     "unit": "points",
+     "text": "absorbing 454 damage",
+     "index": 23,
+     "end": 43,
+     "status": "agrees",
+     "evidence": "referenceAbsorb",
+     "scope": "deferred-role",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      10
+     ],
+     "unit": "percent",
+     "text": "10%",
+     "index": 80,
+     "end": 83,
+     "status": "agrees",
+     "evidence": "referenceDamagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      60000
+     ],
+     "unit": "ms",
+     "text": "for 1 min",
+     "index": 84,
+     "end": 93,
+     "status": "agrees",
+     "evidence": "referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      5
+     ],
+     "unit": "percent",
+     "text": "5%",
+     "index": 197,
+     "end": 199,
+     "status": "agrees",
+     "evidence": "referenceShieldBonusPct",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 1
+   },
+   "policyNeeded": "Explicit Ice Barrier duration required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 10%",
+    "no engine check for DPS claim: for 1 min",
+    "no engine check for DPS claim: 5%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warlock",
+   "talentId": 350,
+   "name": "Siphon Life",
+   "abilityId": "warlock:siphon-life",
+   "rankSpellId": 18265,
+   "description": "Transfers 150 Health from the target to the caster over 30 sec.",
+   "evidenceSummary": {
+    "claims": 1,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "health-transfer",
+     "numbers": [
+      150,
+      30000
+     ],
+     "unit": "points,ms",
+     "text": "Transfers 150 Health from the target to the caster over 30 sec",
+     "index": 0,
+     "end": 62,
+     "status": "agrees",
+     "evidence": "classicTotal+referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 1,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit complete Siphon Life tick schedule required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: Transfers 150 Health from the target to the caster over 30 sec"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warlock",
+   "talentId": 354,
+   "name": "Dark Harvest",
+   "abilityId": "warlock:dark-harvest",
+   "rankSpellId": 52550,
+   "description": "Reaps the target's life, dealing 704 Shadow damage over 8 sec. While channeling, the time between periodic ticks of your Affliction spells on the target is reduced by 30%. If the target dies while channeling, the cooldown of Dark Harvest is reset.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 2,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-over-time",
+     "numbers": [
+      704,
+      8000
+     ],
+     "unit": "points,ms",
+     "text": "dealing 704 Shadow damage over 8 sec",
+     "index": 25,
+     "end": 61,
+     "status": "agrees",
+     "evidence": "talentTooltipTotal+referenceDurationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      30
+     ],
+     "unit": "percent",
+     "text": "30%",
+     "index": 167,
+     "end": 170,
+     "status": "agrees",
+     "evidence": "referenceIntervalReductionPct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Dark Harvest timing, periodic acceleration and cooldown policies required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: dealing 704 Shadow damage over 8 sec",
+    "no engine check for DPS claim: 30%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warlock",
+   "talentId": 368,
+   "name": "Power Overwhelming",
+   "abilityId": "warlock:power-overwhelming",
+   "rankSpellId": 51714,
+   "description": "Channel energy into your demon, breaking all crowd control effects and increasing its damage dealt by 20% for 10 sec. The demon takes 40% of its base health as damage over the duration.",
+   "evidenceSummary": {
+    "claims": 3,
+    "agrees": 3,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "percent",
+     "numbers": [
+      20
+     ],
+     "unit": "percent",
+     "text": "20%",
+     "index": 102,
+     "end": 105,
+     "status": "agrees",
+     "evidence": "damagePct",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      10000
+     ],
+     "unit": "ms",
+     "text": "for 10 sec",
+     "index": 106,
+     "end": 116,
+     "status": "agrees",
+     "evidence": "durationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "percent",
+     "numbers": [
+      40
+     ],
+     "unit": "percent",
+     "text": "40%",
+     "index": 134,
+     "end": 137,
+     "status": "agrees",
+     "evidence": "healthCostBaseFraction",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 3,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Power Overwhelming base-health, crowd control and complete tick schedule required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 20%",
+    "no engine check for DPS claim: for 10 sec",
+    "no engine check for DPS claim: 40%"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "warlock",
+   "talentId": 327,
+   "name": "Shadowburn",
+   "abilityId": "warlock:shadowburn",
+   "rankSpellId": 17877,
+   "description": "Instantly blasts the target for 91 to 103 Shadow damage. If the target dies within 5 sec of Shadowburn, and yields experience or honor, the caster gains a Soul Shard.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 1,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 1,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "damage-range",
+     "numbers": [
+      91,
+      103
+     ],
+     "unit": "points",
+     "text": "91 to 103 Shadow damage",
+     "index": 32,
+     "end": 55,
+     "status": "agrees",
+     "evidence": "referenceDamage",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    },
+    {
+     "kind": "duration-ms",
+     "numbers": [
+      5000
+     ],
+     "unit": "ms",
+     "text": "within 5 sec",
+     "index": 76,
+     "end": 88,
+     "status": "unsourced",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": false
+    }
+   ],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Soul Shard payment, rank damage, bag and proc timing required",
+   "blockers": [
+    "no engine executor for this ability yet",
+    "no engine check for DPS claim: 91 to 103 Shadow damage",
+    "no engine check for DPS claim: within 5 sec (also absent from the structured evidence)"
+   ],
+   "status": "ledger-only"
+  },
+  {
+   "classId": "druid",
+   "talentId": 290,
+   "name": "Swiftmend",
+   "abilityId": "druid:swiftmend",
+   "rankSpellId": 18562,
+   "description": "Consumes a Rejuvenation or Regrowth effect on a friendly target to instantly heal them an amount equal to 12 sec. of Rejuvenation or 18 sec. of Regrowth.",
+   "evidenceSummary": {
+    "claims": 2,
+    "agrees": 0,
+    "agreesWeak": 2,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [
+    {
+     "kind": "hot-seconds",
+     "numbers": [
+      12000
+     ],
+     "unit": "ms",
+     "subject": "Rejuvenation",
+     "text": "equal to 12 sec. of Rejuvenation",
+     "index": 97,
+     "end": 129,
+     "status": "agrees-weak",
+     "evidence": "rejuvenationMs",
+     "scope": "dps",
+     "nth": 0,
+     "engineConfirmed": true
+    },
+    {
+     "kind": "hot-seconds",
+     "numbers": [
+      18000
+     ],
+     "unit": "ms",
+     "subject": "Regrowth",
+     "text": "or 18 sec. of Regrowth",
+     "index": 130,
+     "end": 152,
+     "status": "agrees-weak",
+     "evidence": "regrowthMs",
+     "scope": "dps",
+     "nth": 1,
+     "engineConfirmed": true
+    }
+   ],
+   "checks": [
+    {
+     "claimKind": "hot-seconds",
+     "claimNth": 0,
+     "claimText": "equal to 12 sec. of Rejuvenation",
+     "label": "Rejuvenation: seconds of the effect the heal is worth",
+     "expected": 12,
+     "actual": 12,
+     "pass": true,
+     "mode": "encoded"
+    },
+    {
+     "claimKind": "hot-seconds",
+     "claimNth": 1,
+     "claimText": "or 18 sec. of Regrowth",
+     "label": "Regrowth: seconds of the effect the heal is worth",
+     "expected": 18,
+     "actual": 18,
+     "pass": true,
+     "mode": "encoded"
+    }
+   ],
+   "inputs": [
+    {
+     "field": "swiftmendModel.priority/consume/canCrit",
+     "value": "Rejuvenation first, consume, no crit",
+     "reason": "the description does not say which HoT wins when both exist, whether it is consumed after the heal is taken, or whether the heal can crit; explicit research inputs, not checked"
+    }
+   ],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 2,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Swiftmend HoT priority, consumption, snapshot basis and crit policy required",
+   "blockers": [],
+   "status": "engine-confirmed"
+  },
+  {
+   "classId": "druid",
+   "talentId": 296,
+   "name": "Nature's Swiftness",
+   "abilityId": "druid:natures-swiftness",
+   "rankSpellId": 17116,
+   "description": "When activated, your next Nature spell becomes an instant cast spell.",
+   "evidenceSummary": {
+    "claims": 0,
+    "agrees": 0,
+    "agreesWeak": 0,
+    "differs": 0,
+    "unsourced": 0,
+    "unclassified": 0
+   },
+   "claims": [],
+   "checks": [],
+   "inputs": [],
+   "observations": {},
+   "scopeCounts": {
+    "dps": 0,
+    "utility": 0,
+    "deferredRole": 0
+   },
+   "policyNeeded": "Explicit Nature Swiftness spell eligibility, duration and overlap required",
+   "blockers": [
+    "no engine executor for this ability yet"
+   ],
+   "status": "ledger-only"
+  }
+ ]
+}

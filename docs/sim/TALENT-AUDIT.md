@@ -27,8 +27,8 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Classification | Talents |
 |---|---|
 | Conflicting or disputed | 0 |
-| Verified and functioning | 97 |
-| Implemented but unverified | 160 |
+| Verified and functioning | 100 |
+| Implemented but unverified | 157 |
 | Partially implemented | 61 |
 | Missing implementation | 158 |
 | Total | 476 |
@@ -43,11 +43,11 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | paladin | 49 | 10 | 18 | 6 | 15 | 20 | 9 | 16 |
 | hunter | 55 | 8 | 28 | 6 | 13 | 34 | 15 | 24 |
 | rogue | 56 | 10 | 13 | 11 | 22 | 21 | 5 | 34 |
-| priest | 52 | 11 | 17 | 5 | 19 | 30 | 10 | 21 |
+| priest | 52 | 12 | 16 | 5 | 19 | 30 | 10 | 20 |
 | shaman | 49 | 13 | 15 | 7 | 14 | 27 | 10 | 16 |
-| mage | 55 | 11 | 21 | 3 | 20 | 32 | 14 | 26 |
+| mage | 55 | 12 | 20 | 3 | 20 | 32 | 14 | 25 |
 | warlock | 52 | 13 | 15 | 6 | 18 | 25 | 9 | 18 |
-| druid | 54 | 15 | 14 | 9 | 16 | 32 | 10 | 20 |
+| druid | 54 | 16 | 13 | 9 | 16 | 32 | 10 | 19 |
 
 ## DPS scope view
 
@@ -61,13 +61,13 @@ A second view of the same 476 talents. It never changes the classification above
 | Outside DPS scope, deferred role | 39 |
 | Total | 476 |
 
-DPS-scope implementation view over 413 talents: 97 verified, 177 implemented but unverified, 43 partial, 96 missing. Validated against OctoWoW: 0.
+DPS-scope implementation view over 413 talents: 100 verified, 174 implemented but unverified, 43 partial, 96 missing. Validated against OctoWoW: 0.
 
 ## Integrity flags (talents affected)
 
 | Flag | Talents | Meaning |
 |---|---|---|
-| pending-rule | 198 | A rule is declared pending in the audit data: the mechanic is not implemented |
+| pending-rule | 195 | A rule is declared pending in the audit data: the mechanic is not implemented |
 | unattached-scope | 45 | The rule's scope matches no ability profile, so it can never be applied |
 | recorded-not-computed | 46 | The stat is recorded but never read by the ability calculator |
 | rule-effect-not-observed | 0 | A sheet-type rule produced no observable change |
@@ -458,7 +458,7 @@ DPS-scope implementation view over 413 talents: 97 verified, 177 implemented but
 | Enlighten (180, 1) | T4 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
 | Resurgent Shield (181, 1) | T4, needs Improved Power Word: Shield 3 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
 | Force of Will (182, 5) | T5 | partial | sheet, ability x11 | Implemented but unverified | no-combat-hook |
-| Chastise (183, 1) | T6, needs Enlighten 1 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled, custom-id-range |
+| Chastise (183, 1) | T6, needs Enlighten 1 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled, custom-id-range |
 
 ### Holy
 
@@ -616,7 +616,7 @@ DPS-scope implementation view over 413 talents: 97 verified, 177 implemented but
 | Critical Mass (14, 3) | T4 | partial | sheet, ability x9 | Verified and functioning | no-combat-hook |
 | Hot Streak (15, 2) | T4, needs Pyroblast 1 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled, custom-id-range |
 | Fire Power (16, 5) | T5 | partial | sheet, ability x9 | Verified and functioning | no-combat-hook |
-| Combustion (17, 1) | T6, needs Critical Mass 3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Combustion (17, 1) | T6, needs Critical Mass 3 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 
 ### Frost
 
@@ -770,7 +770,7 @@ DPS-scope implementation view over 413 talents: 97 verified, 177 implemented but
 | Improved Healing Touch (287, 5) | T1 | partial | sheet, ability x1 | Verified and functioning | no-combat-hook |
 | Nature's Focus (288, 5) | T1 | partial | sheet | Missing implementation | recorded-not-computed, no-combat-hook |
 | Subtlety (289, 5) | T1 | partial | sheet, ability x8 | Implemented but unverified | no-combat-hook |
-| Swiftmend (290, 1) | T2 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled |
+| Swiftmend (290, 1) | T2 | proc-or-conditional | sheet, hook | Verified and functioning | conditional-not-modelled |
 | Genesis (291, 3) | T2 | partial | sheet, ability x4 | Implemented but unverified | no-combat-hook |
 | Reflection (292, 3) | T2 | partial | sheet | Missing implementation | unattached-scope, no-combat-hook |
 | Gift of Nature (293, 5) | T3 | partial | sheet, ability x6 | Verified and functioning | no-combat-hook |

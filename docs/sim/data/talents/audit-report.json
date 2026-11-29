@@ -124,8 +124,8 @@
     "Shadow"
    ],
    "byClassification": {
-    "implemented-unverified": 17,
-    "verified-functioning": 11,
+    "implemented-unverified": 16,
+    "verified-functioning": 12,
     "missing": 19,
     "partial": 5
    },
@@ -134,14 +134,14 @@
     "no-combat-hook": 42,
     "custom-id-range": 11,
     "unattached-scope": 7,
-    "pending-rule": 21,
+    "pending-rule": 20,
     "conditional-not-modelled": 18,
     "recorded-not-computed": 3,
     "prerequisite-in-same-or-higher-tier": 1
    },
    "reachesCombat": 30,
    "withHook": 10,
-   "pendingTalents": 21
+   "pendingTalents": 20
   },
   "shaman": {
    "talents": 49,
@@ -178,9 +178,9 @@
     "Frost"
    ],
    "byClassification": {
-    "implemented-unverified": 21,
+    "implemented-unverified": 20,
     "missing": 20,
-    "verified-functioning": 11,
+    "verified-functioning": 12,
     "partial": 3
    },
    "byFlag": {
@@ -188,14 +188,14 @@
     "no-combat-hook": 41,
     "recorded-not-computed": 6,
     "planner-estimate-only": 1,
-    "pending-rule": 26,
+    "pending-rule": 25,
     "conditional-not-modelled": 23,
     "unattached-scope": 3,
     "custom-id-range": 8
    },
    "reachesCombat": 32,
    "withHook": 14,
-   "pendingTalents": 26
+   "pendingTalents": 25
   },
   "warlock": {
    "talents": 52,
@@ -233,14 +233,14 @@
     "Restoration"
    ],
    "byClassification": {
-    "implemented-unverified": 14,
+    "implemented-unverified": 13,
     "missing": 16,
-    "verified-functioning": 15,
+    "verified-functioning": 16,
     "partial": 9
    },
    "byFlag": {
     "no-combat-hook": 44,
-    "pending-rule": 20,
+    "pending-rule": 19,
     "conditional-not-modelled": 17,
     "prerequisite-in-same-or-higher-tier": 3,
     "custom-id-range": 15,
@@ -251,7 +251,7 @@
    },
    "reachesCombat": 32,
    "withHook": 10,
-   "pendingTalents": 20
+   "pendingTalents": 19
   }
  },
  "scopeSummary": {
@@ -268,8 +268,8 @@
   "inDpsScope": 386,
   "dpsDenominator": 413,
   "dpsView": {
-   "verified": 97,
-   "unverified": 177,
+   "verified": 100,
+   "unverified": 174,
    "partial": 43,
    "missing": 96,
    "conflicting": 0
@@ -424,6 +424,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -524,6 +525,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rageRetained",
@@ -639,6 +641,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -733,6 +736,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rageGained",
@@ -837,6 +841,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -950,6 +955,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -1043,6 +1049,15 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warrior:master-strike",
+    "claims": 9,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1146,6 +1161,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: crit chance",
@@ -1242,6 +1258,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1337,6 +1354,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1551,6 +1569,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -1684,6 +1703,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1779,6 +1799,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warrior:sweeping-strikes",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1873,6 +1902,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -1994,6 +2024,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: cooldownReductionMinutes",
@@ -2108,6 +2139,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: globalCooldownReductionSeconds",
@@ -2204,6 +2236,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -2311,6 +2344,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -2433,6 +2467,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: areaOfEffectPct, durationPct",
@@ -2544,6 +2579,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -2629,6 +2665,7 @@
     "tests/sim/mvp-talent-sheet.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -2721,6 +2758,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -2841,6 +2879,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -2958,6 +2997,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3054,6 +3094,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3189,6 +3230,7 @@
     "tests/sim/combat-class-runtime.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -3288,6 +3330,7 @@
     "tests/sim/combat-talent-triggers.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-talent-triggers.test.mjs (Enrage: a landed critical hit against the owner applies the published melee damage bonus per rank for 8 s, refreshes, and expires; the class runtime calls the trigger)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3404,6 +3447,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3542,6 +3586,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -3634,6 +3679,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warrior:death-wish",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3736,6 +3790,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability could be compared",
@@ -3835,6 +3890,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -3950,6 +4006,7 @@
     "tests/sim/rotation-expansion.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4045,6 +4102,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4138,6 +4196,7 @@
     "tests/sim/rotation-expansion.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4232,6 +4291,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: instantRageGained",
@@ -4348,6 +4408,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4441,6 +4502,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4536,6 +4598,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: resistChancePct",
@@ -4652,6 +4715,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4745,6 +4809,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4840,6 +4905,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -4948,6 +5014,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -5069,6 +5136,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: stunChancePct, stunDurationSeconds",
@@ -5184,6 +5252,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -5291,6 +5360,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -5386,6 +5456,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -5485,6 +5556,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -5578,6 +5650,15 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warrior:shield-slam",
+    "claims": 3,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -5693,6 +5774,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -5807,6 +5889,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -5920,6 +6003,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds, cooldownReductionMinutes",
@@ -6013,6 +6097,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -6122,6 +6207,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -6235,6 +6321,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -6342,6 +6429,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -6440,6 +6528,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -6544,6 +6633,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackResistancePct",
@@ -6681,6 +6771,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -6809,6 +6900,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -6928,6 +7020,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -7066,6 +7159,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -7184,6 +7278,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: resistChancePct",
@@ -7310,6 +7405,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -7440,6 +7536,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Illumination: compiled critical-heal mana refund at every rank equals the published percentage of the spell mana cost)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -7536,6 +7633,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -7663,6 +7761,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: crit chance",
@@ -7765,6 +7864,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -7887,6 +7987,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -8028,6 +8129,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -8146,6 +8248,7 @@
     "tests/sim/combat-class-runtime.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -8251,6 +8354,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -8371,6 +8475,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Redoubt: hit-triggered block chance, bonus, 10 s duration and 5 block charges at every rank equal the published values)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -8489,6 +8594,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -8615,6 +8721,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds",
@@ -8715,6 +8822,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -8817,6 +8925,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -8914,6 +9023,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9036,6 +9146,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Shield Specialization: block value factor, mana-on-block chance, 2% maximum mana and 5 s internal cooldown at every rank equal the published values)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9133,6 +9244,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9243,6 +9355,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: miss chance",
@@ -9355,6 +9468,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -9458,6 +9572,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9560,6 +9675,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "paladin:holy-shield",
+    "claims": 5,
+    "dpsClaims": 4,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 5
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9668,6 +9792,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Reckoning: extra attack chance after a block at every rank equals the published percentage; only blocks trigger it)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9801,6 +9926,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -9902,6 +10028,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -10013,6 +10140,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -10192,6 +10320,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: mana cost",
@@ -10310,6 +10439,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -10422,6 +10552,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -10544,6 +10675,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -10645,6 +10777,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -10750,6 +10883,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -10846,6 +10980,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -10947,6 +11082,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: movementSpeedPct",
@@ -11056,6 +11192,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11154,6 +11291,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11253,6 +11391,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11365,6 +11504,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11464,6 +11604,7 @@
     "tests/sim/combat-seals.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11594,6 +11735,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11704,6 +11846,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11808,6 +11951,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -11932,6 +12076,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12048,6 +12193,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds, focusRegenPct",
@@ -12156,6 +12302,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12293,6 +12440,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12421,6 +12569,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: healthPct",
@@ -12541,6 +12690,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12660,6 +12810,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12775,6 +12926,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -12895,6 +13047,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Bestial Discipline: pet focus per tick and special cooldown at every rank equal the published values)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13011,6 +13164,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13122,6 +13276,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Ferocity: pet critical chance on eligible normal hits at every rank equals the published percentage)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13229,6 +13384,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13340,6 +13496,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:bestial-wrath",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13440,6 +13605,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:intimidation",
+    "claims": 3,
+    "dpsClaims": 0,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 1
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13574,6 +13748,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13711,6 +13886,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Spirit Bond: pet attack power and spell power from owner ranged attack power at every rank equal the published percentages)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13824,6 +14000,7 @@
     "tests/sim/combat-tigers-fury.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -13936,6 +14113,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:kill-command",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -14036,6 +14222,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -14224,6 +14411,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -14358,6 +14546,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: manaDrainPct, attackSpeedReductionPct",
@@ -14539,6 +14728,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -14691,6 +14881,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreaseYards",
@@ -14787,6 +14978,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -14914,6 +15106,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -15014,6 +15207,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15173,6 +15367,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15271,6 +15466,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:scatter-shot",
+    "claims": 2,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15370,6 +15574,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15477,6 +15682,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15607,6 +15813,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier, cast time ms",
@@ -15723,6 +15930,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -15877,6 +16085,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -15975,6 +16184,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -16100,6 +16310,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -16286,6 +16497,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -16463,6 +16675,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -16561,6 +16774,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -16727,6 +16941,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -16823,6 +17038,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17070,6 +17286,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -17168,6 +17385,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17271,6 +17489,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17369,6 +17588,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:carve",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17465,6 +17693,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17562,6 +17791,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17691,6 +17921,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -17815,6 +18046,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: resistReductionPct",
@@ -17972,6 +18204,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -18133,6 +18366,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationPct, resistReductionPct",
@@ -18236,6 +18470,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "hunter:lacerate",
+    "claims": 4,
+    "dpsClaims": 4,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 5
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -18367,6 +18610,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms, damage multiplier",
@@ -18489,6 +18733,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -18589,6 +18834,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -18706,6 +18952,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -18812,6 +19059,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -18925,6 +19173,7 @@
     "tests/sim/character-stats.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -19028,6 +19277,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -19147,6 +19397,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -19270,6 +19521,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationPct",
@@ -19371,6 +19623,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -19496,6 +19749,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreaseYards",
@@ -19683,6 +19937,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -19808,6 +20063,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -19933,6 +20189,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: resistChancePct",
@@ -20053,6 +20310,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20176,6 +20434,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20280,6 +20539,15 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:envenom",
+    "claims": 11,
+    "dpsClaims": 11,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 12
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20387,6 +20655,15 @@
     "tests/sim/combat-rogue-cooldowns.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:cold-blood",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20503,6 +20780,7 @@
     "tests/sim/energy-cap.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20610,6 +20888,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20723,6 +21002,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:noxious-assault",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -20835,6 +21123,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -20941,6 +21230,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21047,6 +21337,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21179,6 +21470,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21305,6 +21597,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21410,6 +21703,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21514,6 +21808,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21623,6 +21918,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21727,6 +22023,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21838,6 +22135,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -21919,6 +22217,7 @@
     "tests/sim/mvp-talent-sheet.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22001,6 +22300,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22102,6 +22402,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22207,6 +22508,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22299,6 +22601,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22420,6 +22723,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22567,6 +22871,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -22676,6 +22981,15 @@
     "tests/sim/combat-rogue-cooldowns.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:adrenaline-rush",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -22804,6 +23118,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: movementSpeedPct",
@@ -22931,6 +23246,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: armourReductionPct",
@@ -23043,6 +23359,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds",
@@ -23175,6 +23492,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23291,6 +23609,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23431,6 +23750,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23534,6 +23854,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23657,6 +23978,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23765,6 +24087,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23872,6 +24195,15 @@
     "tests/sim/combat-item-tooltip-runtime.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:hemorrhage",
+    "claims": 5,
+    "dpsClaims": 5,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 6
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -23980,6 +24312,7 @@
     "tests/sim/combat-class-runtime.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24084,6 +24417,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24211,6 +24545,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24335,6 +24670,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -24443,6 +24779,15 @@
     "tests/sim/combat-rogue-cooldowns.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:preparation",
+    "claims": 0,
+    "dpsClaims": 0,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 1
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24551,6 +24896,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:shadow-of-death",
+    "claims": 6,
+    "dpsClaims": 6,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 7
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24679,6 +25033,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: damageBonusPct",
@@ -24794,6 +25149,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -24902,6 +25258,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -25015,6 +25372,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "rogue:mark-for-death",
+    "claims": 5,
+    "dpsClaims": 5,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 6
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -25141,6 +25507,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier, miss chance",
@@ -25354,6 +25721,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -25573,6 +25941,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -25883,6 +26252,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -25978,6 +26348,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: resistChancePct",
@@ -26084,6 +26455,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -26182,6 +26554,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: buffEffectivenessPct",
@@ -26286,6 +26659,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: buffEffectivenessPct",
@@ -26392,6 +26766,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "priest:inner-focus",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -26496,6 +26879,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: absorbPct",
@@ -26589,6 +26973,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: regenPct",
@@ -26696,6 +27081,7 @@
     "tests/sim/combat-cast-procs.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -26792,6 +27178,7 @@
     "tests/sim/combat-cast-procs.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -27101,6 +27488,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -27190,6 +27578,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -27286,6 +27675,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -27519,6 +27909,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: absorbPct",
@@ -27569,7 +27960,7 @@
      "stat": null,
      "scope": null,
      "note": "Chastise is an active enemy disorient or ally haste spell requiring explicit target type and ability timing",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -27613,10 +28004,20 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-priest-chastise.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "ability description harness (tools/sim/ability-harness.mjs): every DPS claim of the published description confirmed against the engine",
+   "abilityLedger": {
+    "status": "engine-confirmed",
+    "abilityId": "priest:chastise",
+    "claims": 7,
+    "dpsClaims": 6,
+    "engineConfirmedClaims": 6,
+    "evidenceDiffers": 0,
+    "openBlockers": 0
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -27627,16 +28028,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled",
     "custom-id-range"
    ]
@@ -27722,6 +28122,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -27828,6 +28229,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -28056,6 +28458,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -28199,6 +28602,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -28299,6 +28703,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: damageReductionPct",
@@ -28449,6 +28854,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct, radiusIncreasePct",
@@ -28551,6 +28957,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -28648,6 +29055,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -28744,10 +29152,20 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-priest-nova.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "evidence-conflict",
+    "abilityId": "priest:holy-nova",
+    "claims": 3,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 1,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -28868,6 +29286,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -28999,6 +29418,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -29106,6 +29526,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -29196,6 +29617,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -29302,6 +29724,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -29400,6 +29823,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: effectivenessPct",
@@ -29572,6 +29996,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -29674,6 +30099,7 @@
     "tests/sim/combat-class-runtime.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -29774,6 +30200,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -29881,6 +30308,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -30033,6 +30461,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -30134,6 +30563,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds",
@@ -30284,6 +30714,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -30381,6 +30812,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -30489,6 +30921,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -30606,6 +31039,7 @@
     "tests/sim/combat-priest-fade.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReturnReductionPct",
@@ -30710,6 +31144,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -30814,6 +31249,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cast time ms",
@@ -30962,6 +31398,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct",
@@ -31055,6 +31492,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -31150,6 +31588,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -31250,6 +31689,15 @@
     "tests/sim/combat-vampiric-embrace.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "priest:vampiric-embrace",
+    "claims": 2,
+    "dpsClaims": 0,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 1
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -31368,6 +31816,7 @@
     "tests/sim/combat-vampiric-embrace.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -31514,6 +31963,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -31638,6 +32088,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "priest:shadowform",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -31810,6 +32269,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -32018,6 +32478,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -32132,6 +32593,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: healthPct, radiusIncreasePct",
@@ -32255,6 +32717,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: damageReductionPct",
@@ -32414,6 +32877,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Elemental Devastation: owner landed melee crit grants the published spell hit per rank for 10 s, then expires; other events do nothing)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -32505,6 +32969,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -32642,6 +33107,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -32767,6 +33233,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -32869,6 +33336,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -33018,6 +33486,7 @@
     "tests/sim/combat-shaman-fire-totems.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: activationDelayReductionSeconds, threatReductionPct, hastePct, rangeIncreaseYards",
@@ -33131,6 +33600,7 @@
     "tests/sim/combat-elemental-shield.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: maximumCharges",
@@ -33310,6 +33780,7 @@
     "tests/sim/combat-shaman-fire-totems.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreaseYards",
@@ -33425,6 +33896,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreaseYards",
@@ -33523,6 +33995,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "shaman:elemental-mastery",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -33763,6 +34244,7 @@
     "tests/sim/combat-shaman-fire-totems.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -33889,6 +34371,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -33994,6 +34477,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "shaman:earthquake",
+    "claims": 6,
+    "dpsClaims": 5,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 6
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -34152,6 +34644,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -34231,6 +34724,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -34330,6 +34824,7 @@
     "tests/sim/combat-shaman-fire-totems.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: transferredToOwnerPct",
@@ -34448,6 +34943,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -34553,6 +35049,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Stable Shields: charges and cooldown between activations at every rank for every shield)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: maximumCharges",
@@ -34657,6 +35154,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cast time ms",
@@ -34774,6 +35272,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -34877,6 +35376,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "shaman:lightning-strike",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -34981,6 +35489,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35090,6 +35599,7 @@
     "tests/sim/rotation-expansion.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35194,6 +35704,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35341,6 +35852,7 @@
     "tests/sim/mvp-talent-sheet.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35454,6 +35966,7 @@
     "tests/sim/combat-imbue-reference.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35550,6 +36063,15 @@
     "tests/sim/combat-imbue-reference.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "shaman:stormstrike",
+    "claims": 4,
+    "dpsClaims": 4,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 5
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35732,6 +36254,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35829,6 +36352,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -35929,6 +36453,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -36143,6 +36668,7 @@
     "tests/sim/combat-shaman-fire-totems.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -36263,6 +36789,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: cooldownReductionMinutes, returnedHealthManaPct",
@@ -36375,6 +36902,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -36527,6 +37055,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -36628,6 +37157,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -36733,6 +37263,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -36895,6 +37426,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationPct, manaRefundPct",
@@ -37042,6 +37574,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -37161,6 +37694,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: effectivenessPct",
@@ -37274,6 +37808,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Improved Water Shield: mana every 5 s and regeneration bonus per charge at every rank equal the published values, with the shield active only)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -37372,6 +37907,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -37475,6 +38011,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "shaman:ancestral-swiftness",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -37579,6 +38124,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Undertow: Healing Wave and Lesser Healing Wave restore a charge with the published chance, or consume one at maximum charges)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -37693,6 +38239,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cast time ms",
@@ -37791,6 +38338,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -37890,6 +38438,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -38016,6 +38565,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -38115,6 +38665,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -38246,6 +38797,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier, miss chance",
@@ -38381,6 +38933,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: miss chance",
@@ -38476,6 +39029,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -38578,6 +39132,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -38723,6 +39278,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: crit chance",
@@ -38819,6 +39375,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:arcane-rupture",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -38916,6 +39481,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: manaLossReductionPct",
@@ -39024,6 +39590,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39127,6 +39694,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39241,6 +39809,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39357,6 +39926,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39455,6 +40025,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:presence-of-mind",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39588,6 +40167,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cast time ms",
@@ -39719,6 +40299,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: crit multiplier",
@@ -39815,6 +40396,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -39914,10 +40496,20 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-mage-power.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:arcane-power",
+    "claims": 5,
+    "dpsClaims": 5,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 6
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -40068,6 +40660,7 @@
     "tests/sim/talents.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -40180,6 +40773,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -40288,6 +40882,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -40483,6 +41078,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreaseYards, radiusIncreasePct",
@@ -40612,6 +41208,7 @@
     "tests/sim/reference-parity.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: globalCooldownReductionSeconds",
@@ -40726,6 +41323,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -40847,6 +41445,7 @@
     "tests/sim/reference-parity.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: crit chance",
@@ -40942,6 +41541,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41129,6 +41729,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackResistancePct, threatReductionPct",
@@ -41238,6 +41839,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41331,6 +41933,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41430,6 +42033,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41524,9 +42128,19 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:blast-wave",
+    "claims": 3,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41702,6 +42316,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -41813,6 +42428,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Hot Streak: cast proc plan per rank and runtime stacking, 1 s per stack, five stacks, with the chance forced to 1)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -41997,6 +42613,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -42054,7 +42671,7 @@
      "stat": null,
      "scope": null,
      "note": "Combustion is an active accumulating Fire crit buff that expires after three Fire critical hits",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -42100,10 +42717,20 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-mage-combustion.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "ability description harness (tools/sim/ability-harness.mjs): every DPS claim of the published description confirmed against the engine",
+   "abilityLedger": {
+    "status": "engine-confirmed",
+    "abilityId": "mage:combustion",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 2,
+    "evidenceDiffers": 0,
+    "openBlockers": 0
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -42114,16 +42741,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled"
    ]
   },
@@ -42218,6 +42844,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -42352,6 +42979,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -42581,6 +43209,7 @@
     "tests/sim/combat-capture-pipeline.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -42730,6 +43359,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -42831,6 +43461,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -42935,6 +43566,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cooldown ms",
@@ -43039,6 +43671,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: durationIncreaseSeconds, slowIncreasePct",
@@ -43210,6 +43843,7 @@
     "tests/sim/integrity-resolution.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -43310,6 +43944,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:cold-snap",
+    "claims": 0,
+    "dpsClaims": 0,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 1
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -43404,6 +44047,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -43543,6 +44187,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct, radiusIncreasePct",
@@ -43726,6 +44371,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -43832,6 +44478,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Shatter: compiled non-physical damage gains the published frozen-target critical chance at every rank)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -43921,6 +44568,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -44023,6 +44671,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:icicles",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -44130,6 +44787,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -44225,6 +44883,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -44326,6 +44985,7 @@
     "tests/sim/combat-mage-icicles.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -44429,6 +45089,15 @@
     "tests/sim/combat-scoped-equipment.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "mage:ice-barrier",
+    "claims": 4,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -44647,6 +45316,7 @@
     "tests/sim/combat-talent-triggers.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: miss chance",
@@ -44757,6 +45427,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -44859,6 +45530,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: attackSpeedReductionPct",
@@ -44973,6 +45645,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: chancePct",
@@ -45090,6 +45763,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -45197,6 +45871,7 @@
    ],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: effectivenessPct",
@@ -45317,6 +45992,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -45426,6 +46102,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -45536,6 +46213,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -45748,6 +46426,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct",
@@ -45849,6 +46528,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Nightfall: cast proc plan per rank and runtime instant guaranteed Shadow Bolt, with the chance forced to 1; the duration is an explicit policy input)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -45954,6 +46634,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -46171,6 +46852,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -46272,6 +46954,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warlock:siphon-life",
+    "claims": 1,
+    "dpsClaims": 1,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 2
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -46375,6 +47066,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: slowIncreasePct",
@@ -46490,6 +47182,7 @@
     "tests/sim/combat-curse-reference.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -46685,6 +47378,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -46795,6 +47489,15 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warlock:dark-harvest",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -46900,6 +47603,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -47013,6 +47717,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -47275,6 +47980,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -47384,6 +48090,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: healthTransferredPct, manaTransferredPct",
@@ -47505,6 +48212,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: effectivenessPct",
@@ -47638,6 +48346,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -47733,6 +48442,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -47857,6 +48567,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -47963,6 +48674,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -48060,6 +48772,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -48181,6 +48894,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: cooldownReductionPct",
@@ -48319,6 +49033,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: effectivenessPct",
@@ -48436,6 +49151,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -48545,6 +49261,15 @@
     "tests/sim/observed-spells.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warlock:power-overwhelming",
+    "claims": 3,
+    "dpsClaims": 3,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 4
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -48681,6 +49406,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -48908,6 +49634,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -49036,6 +49763,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -49166,6 +49894,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -49282,6 +50011,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -49459,6 +50189,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -49579,6 +50310,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: cast time ms, cooldown ms",
@@ -49749,6 +50481,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -49870,6 +50603,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -49979,6 +50713,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -50094,6 +50829,15 @@
     "tests/sim/combat-warlock-shards.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "warlock:shadowburn",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 3
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -50280,6 +51024,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -50385,6 +51130,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -50570,6 +51316,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct, radiusIncreasePct",
@@ -50692,6 +51439,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -50795,6 +51543,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Improved Soul Fire: Soul Shard refund chance at every rank, +10% Fire damage for 30 s, Soul Fire only)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -50915,6 +51664,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -51102,6 +51852,7 @@
     "tests/sim/talent-integration.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -51272,6 +52023,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -51375,6 +52127,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -51497,6 +52250,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: globalCooldownReductionSeconds",
@@ -51591,6 +52345,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -51698,6 +52453,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -51800,6 +52556,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -51905,6 +52662,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -52050,6 +52808,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -52267,6 +53026,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -52371,6 +53131,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: mana cost",
@@ -52522,6 +53283,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -52627,6 +53389,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -52781,6 +53544,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: rangeIncreasePct",
@@ -52913,6 +53677,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -53108,6 +53873,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -53218,6 +53984,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -53345,6 +54112,7 @@
     "tests/sim/character-stats.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -53444,6 +54212,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -53561,6 +54330,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -53682,6 +54452,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -53814,6 +54585,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: attackSpeedReductionPct",
@@ -53925,6 +54697,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -54121,6 +54894,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability could be compared",
@@ -54245,6 +55019,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: attackPowerReductionPct",
@@ -54362,6 +55137,7 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -54483,6 +55259,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -54598,6 +55375,7 @@
     "tests/sim/pet-audit.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -54720,6 +55498,7 @@
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Open Wounds: compiled Rip damage multiplier and Claw per-owned-bleed bonus at every rank equal the published percentages)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier",
@@ -54831,6 +55610,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -54943,6 +55723,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55020,6 +55801,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55124,6 +55906,7 @@
     "tests/sim/combat-talent-triggers.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55280,6 +56063,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55411,6 +56195,7 @@
     "tests/sim/combat-tigers-fury.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55541,6 +56326,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: damage multiplier, energy cost",
@@ -55641,6 +56427,7 @@
     "tests/sim/combat-talent-triggers.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55738,6 +56525,7 @@
     "tests/sim/reference-parity.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55872,6 +56660,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -55973,6 +56762,7 @@
     "tests/sim/combat-carnage.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -56088,6 +56878,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -56219,6 +57010,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -56335,6 +57127,7 @@
     "tests/sim/combat-shapeshift.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)",
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -56445,6 +57238,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -56552,6 +57346,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: pushbackAvoidancePct",
@@ -56741,6 +57536,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: threatReductionPct",
@@ -56787,7 +57583,7 @@
      "stat": null,
      "scope": null,
      "note": "Swiftmend consumes existing Rejuvenation/Regrowth on the chosen target; needs a target HoT model",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -56836,10 +57632,20 @@
     "docs/sim/core/combat-rank-compiler.mjs"
    ],
    "existingTestFiles": [
+    "tests/sim/ability-harness.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs",
     "tests/sim/combat-swiftmend.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "ability description harness (tools/sim/ability-harness.mjs): every DPS claim of the published description confirmed against the engine",
+   "abilityLedger": {
+    "status": "engine-confirmed",
+    "abilityId": "druid:swiftmend",
+    "claims": 2,
+    "dpsClaims": 2,
+    "engineConfirmedClaims": 2,
+    "evidenceDiffers": 0,
+    "openBlockers": 0
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -56850,16 +57656,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "implemented-unverified",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
    "reachesCombatInput": true,
-   "classification": "implemented-unverified",
+   "classification": "verified-functioning",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
     "conditional-not-modelled"
    ]
   },
@@ -56976,6 +57781,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: damageAndHealingPct",
@@ -57074,6 +57880,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "stat not covered by the harness: regenPct",
@@ -57241,6 +58048,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -57375,6 +58183,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -57479,6 +58288,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -57586,6 +58396,15 @@
     "tests/sim/combat-rank-compiler.test.mjs"
    ],
    "verifiedCombatTest": null,
+   "abilityLedger": {
+    "status": "ledger-only",
+    "abilityId": "druid:natures-swiftness",
+    "claims": 0,
+    "dpsClaims": 0,
+    "engineConfirmedClaims": 0,
+    "evidenceDiffers": 0,
+    "openBlockers": 1
+   },
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
@@ -57687,6 +58506,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "conditional rule needs a state this harness does not set",
@@ -57803,6 +58623,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "confirmed",
     "reason": null,
@@ -57914,6 +58735,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "no compiled ability exposed: healing multiplier",
@@ -58013,6 +58835,7 @@
    "combatHookFiles": [],
    "existingTestFiles": [],
    "verifiedCombatTest": null,
+   "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
     "reason": "has pending, sheet or special rules",
