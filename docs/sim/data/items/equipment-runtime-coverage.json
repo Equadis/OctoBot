@@ -1,0 +1,3362 @@
+{
+ "schema": "octosim-equipment-coverage-v1",
+ "population": {
+  "uniqueLines": 1514,
+  "bySource": {
+   "item": 1293,
+   "set": 221
+  },
+  "eventConditionalUnmapped": 691,
+  "eligibleBySource": {
+   "item": 634,
+   "set": 57
+  }
+ },
+ "coverage": {
+  "mapped": 135,
+  "unmapped": 556,
+  "mappedByRuntimeKind": {
+   "periodic-damage": 27,
+   "damage": 59,
+   "heal": 3,
+   "compound": 9,
+   "aura": 17,
+   "periodic-restore": 6,
+   "absorb": 11,
+   "extra-attack": 1,
+   "resource-choice": 1,
+   "resource": 1
+  },
+  "mappedBySource": {
+   "item": 129,
+   "set": 6
+  },
+  "unmappedBySource": {
+   "item": 505,
+   "set": 51
+  },
+  "unmappedByTrigger": {
+   "melee-hit": 135,
+   "use": 203,
+   "struck": 46,
+   "equip": 113,
+   "other": 41,
+   "spell": 18
+  },
+  "unmappedByEffect": {
+   "stat-or-aura": 63,
+   "damage": 196,
+   "other": 185,
+   "extra-attack": 5,
+   "resource": 29,
+   "heal": 64,
+   "absorb": 14
+  }
+ },
+ "patterns": {
+  "distinct": 560,
+  "singletons": 515,
+  "recurring": 45,
+  "linesInRecurring": 176,
+  "top": [
+   {
+    "pattern": "Chance on hit: Blasts a target for N SCHOOL damage.",
+    "count": 13,
+    "mapped": 13,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 1728,
+      "text": "Chance on hit: Blasts a target for 150 Fire damage."
+     },
+     {
+      "source": "item",
+      "id": 2000,
+      "text": "Chance on hit: Blasts a target for 85 Arcane damage."
+     },
+     {
+      "source": "item",
+      "id": 2263,
+      "text": "Chance on hit: Blasts a target for 35 Nature damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Blasts a target for N to N SCHOOL damage.",
+    "count": 13,
+    "mapped": 13,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 811,
+      "text": "Chance on hit: Blasts a target for 90 to 127 Nature damage."
+     },
+     {
+      "source": "item",
+      "id": 7730,
+      "text": "Chance on hit: Blasts a target for 110 to 121 Frost damage."
+     },
+     {
+      "source": "item",
+      "id": 8006,
+      "text": "Chance on hit: Blasts a target for 10 to 21 Nature damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Wounds the target causing them to bleed for N damage over N sec.",
+    "count": 12,
+    "mapped": 12,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 809,
+      "text": "Chance on hit: Wounds the target causing them to bleed for 120 damage over 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 2291,
+      "text": "Chance on hit: Wounds the target causing them to bleed for 560 damage over 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 3336,
+      "text": "Chance on hit: Wounds the target causing them to bleed for 30 damage over 30 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Poisons target for N SCHOOL damage every N sec for N sec.",
+    "count": 10,
+    "mapped": 10,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 899,
+      "text": "Chance on hit: Poisons target for 3 Nature damage every 3 sec for 15 sec."
+     },
+     {
+      "source": "item",
+      "id": 1265,
+      "text": "Chance on hit: Poisons target for 13 Nature damage every 5 sec for 25 sec."
+     },
+     {
+      "source": "item",
+      "id": 1726,
+      "text": "Chance on hit: Poisons target for 30 Nature damage every 6 sec for 30 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: When struck in combat inflicts N SCHOOL damage to the attacker.",
+    "count": 10,
+    "mapped": 0,
+    "trigger": "struck",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 5007,
+      "text": "Equip: When struck in combat inflicts 1 Nature damage to the attacker."
+     },
+     {
+      "source": "item",
+      "id": 11669,
+      "text": "Equip: When struck in combat inflicts 3 Arcane damage to the attacker."
+     },
+     {
+      "source": "item",
+      "id": 17782,
+      "text": "Equip: When struck in combat inflicts 4 Nature damage to the attacker."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Sends a shadowy bolt at the enemy causing N to N SCHOOL damage.",
+    "count": 7,
+    "mapped": 7,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 937,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 110 to 141 Shadow damage."
+     },
+     {
+      "source": "item",
+      "id": 1318,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 60 to 91 Shadow damage."
+     },
+     {
+      "source": "item",
+      "id": 1982,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 125 to 276 Shadow damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Hurls a fiery ball that causes N to N SCHOOL damage and an additional N damage over N sec.",
+    "count": 6,
+    "mapped": 6,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 870,
+      "text": "Chance on hit: Hurls a fiery ball that causes 155 to 198 Fire damage and an additional 24 damage over 6 sec."
+     },
+     {
+      "source": "item",
+      "id": 2299,
+      "text": "Chance on hit: Hurls a fiery ball that causes 86 to 111 Fire damage and an additional 18 damage over 6 sec."
+     },
+     {
+      "source": "item",
+      "id": 2915,
+      "text": "Chance on hit: Hurls a fiery ball that causes 180 to 221 Fire damage and an additional 36 damage over 8 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Increases your attack speed by N% for N sec.",
+    "count": 5,
+    "mapped": 5,
+    "trigger": "melee-hit",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 6977,
+      "text": "Chance on hit: Increases your attack speed by 10% for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 9423,
+      "text": "Chance on hit: Increases your attack speed by 30% for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 17112,
+      "text": "Chance on hit: Increases your attack speed by 20% for 10 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Wounds the target for N to N damage.",
+    "count": 5,
+    "mapped": 5,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 1986,
+      "text": "Chance on hit: Wounds the target for 90 to 115 damage."
+     },
+     {
+      "source": "item",
+      "id": 2164,
+      "text": "Chance on hit: Wounds the target for 95 to 122 damage."
+     },
+     {
+      "source": "item",
+      "id": 9511,
+      "text": "Chance on hit: Wounds the target for 60 to 71 damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Absorbs N to N physical damage. Lasts N sec.",
+    "count": 5,
+    "mapped": 5,
+    "trigger": "use",
+    "effect": "absorb",
+    "samples": [
+     {
+      "source": "item",
+      "id": 17759,
+      "text": "Use: Absorbs 350 to 651 physical damage.  Lasts 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 20071,
+      "text": "Use: Absorbs 495 to 606 physical damage.  Lasts 15 sec."
+     },
+     {
+      "source": "item",
+      "id": 21115,
+      "text": "Use: Absorbs 392 to 479 physical damage.  Lasts 15 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Restores N to N POWER.",
+    "count": 5,
+    "mapped": 0,
+    "trigger": "use",
+    "effect": "resource",
+    "samples": [
+     {
+      "source": "item",
+      "id": 7507,
+      "text": "Use: Restores 80 to 241 mana."
+     },
+     {
+      "source": "item",
+      "id": 7515,
+      "text": "Use: Restores 400 to 1201 mana."
+     },
+     {
+      "source": "item",
+      "id": 9397,
+      "text": "Use: Restores 375 to 426 mana."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Corrupts the target, causing N damage over N sec.",
+    "count": 4,
+    "mapped": 4,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 8225,
+      "text": "Chance on hit: Corrupts the target, causing 45 damage over 3 sec."
+     },
+     {
+      "source": "item",
+      "id": 10803,
+      "text": "Chance on hit: Corrupts the target, causing 90 damage over 3 sec."
+     },
+     {
+      "source": "item",
+      "id": 13032,
+      "text": "Chance on hit: Corrupts the target, causing 30 damage over 3 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Sends a shadowy bolt at the enemy causing N SCHOOL damage.",
+    "count": 4,
+    "mapped": 4,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 1387,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 35 Shadow damage."
+     },
+     {
+      "source": "item",
+      "id": 1481,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 30 Shadow damage."
+     },
+     {
+      "source": "item",
+      "id": 11121,
+      "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 25 Shadow damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Steals N to N life from target enemy.",
+    "count": 4,
+    "mapped": 4,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 17074,
+      "text": "Chance on hit: Steals 100 to 181 life from target enemy."
+     },
+     {
+      "source": "item",
+      "id": 19852,
+      "text": "Chance on hit: Steals 48 to 55 life from target enemy."
+     },
+     {
+      "source": "item",
+      "id": 21856,
+      "text": "Chance on hit: Steals 141 to 164 life from target enemy."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal N to N additional fire damage.",
+    "count": 4,
+    "mapped": 0,
+    "trigger": "equip",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 1254,
+      "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 25 to 36 additional fire damage."
+     },
+     {
+      "source": "item",
+      "id": 13699,
+      "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 40 to 61 additional fire damage."
+     },
+     {
+      "source": "item",
+      "id": 13700,
+      "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 60 to 91 additional fire damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: When struck in combat has a N% chance of inflicting N to N SCHOOL damage to the attacker.",
+    "count": 4,
+    "mapped": 0,
+    "trigger": "struck",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 1131,
+      "text": "Equip: When struck in combat has a 1% chance of inflicting 75 to 126 Shadow damage to the attacker."
+     },
+     {
+      "source": "item",
+      "id": 7747,
+      "text": "Equip: When struck in combat has a 1% chance of inflicting 105 to 176 Shadow damage to the attacker."
+     },
+     {
+      "source": "item",
+      "id": 9458,
+      "text": "Equip: When struck in combat has a 5% chance of inflicting 35 to 66 Nature damage to the attacker."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Hurls a fiery ball that causes N SCHOOL damage and an additional N damage over N sec.",
+    "count": 3,
+    "mapped": 3,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 9386,
+      "text": "Chance on hit: Hurls a fiery ball that causes 40 Fire damage and an additional 9 damage over 6 sec."
+     },
+     {
+      "source": "item",
+      "id": 10797,
+      "text": "Chance on hit: Hurls a fiery ball that causes 70 Fire damage and an additional 9 damage over 6 sec."
+     },
+     {
+      "source": "item",
+      "id": 12243,
+      "text": "Chance on hit: Hurls a fiery ball that causes 135 Fire damage and an additional 15 damage over 6 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Lowers all attributes of target by N for N sec.",
+    "count": 3,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 934,
+      "text": "Chance on hit: Lowers all attributes of target by 2 for 60 sec."
+     },
+     {
+      "source": "item",
+      "id": 13401,
+      "text": "Chance on hit: Lowers all attributes of target by 15 for 60 sec."
+     },
+     {
+      "source": "item",
+      "id": 14024,
+      "text": "Chance on hit: Lowers all attributes of target by 10 for 60 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Stuns target for N sec.",
+    "count": 3,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 6976,
+      "text": "Chance on hit: Stuns target for 3 sec."
+     },
+     {
+      "source": "item",
+      "id": 11608,
+      "text": "Chance on hit: Stuns target for 8 sec."
+     },
+     {
+      "source": "item",
+      "id": 19323,
+      "text": "Chance on hit: Stuns target for 1 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Wounds the target for N damage.",
+    "count": 3,
+    "mapped": 3,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 8190,
+      "text": "Chance on hit: Wounds the target for 75 damage."
+     },
+     {
+      "source": "item",
+      "id": 11744,
+      "text": "Chance on hit: Wounds the target for 20 damage."
+     },
+     {
+      "source": "item",
+      "id": 13054,
+      "text": "Chance on hit: Wounds the target for 130 damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Removes all magic effects from the caster and will absorb N magic damage for N sec.",
+    "count": 3,
+    "mapped": 0,
+    "trigger": "use",
+    "effect": "absorb",
+    "samples": [
+     {
+      "source": "item",
+      "id": 5522,
+      "text": "Use: Removes all magic effects from the caster and will absorb 400 magic damage for 60 sec."
+     },
+     {
+      "source": "item",
+      "id": 13602,
+      "text": "Use: Removes all magic effects from the caster and will absorb 650 magic damage for 60 sec."
+     },
+     {
+      "source": "item",
+      "id": 13603,
+      "text": "Use: Removes all magic effects from the caster and will absorb 900 magic damage for 60 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Restores N health every N sec for N sec.",
+    "count": 3,
+    "mapped": 3,
+    "trigger": "use",
+    "effect": "resource",
+    "samples": [
+     {
+      "source": "item",
+      "id": 6898,
+      "text": "Use: Restores 25 health every 3 sec for 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 15107,
+      "text": "Use: Restores 40 health every 3 sec for 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 16768,
+      "text": "Use: Restores 100 health every 1 sec for 10 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Restores N POWER every N sec for N sec.",
+    "count": 3,
+    "mapped": 3,
+    "trigger": "use",
+    "effect": "resource",
+    "samples": [
+     {
+      "source": "item",
+      "id": 11819,
+      "text": "Use: Restores 30 mana every 1 sec for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 15866,
+      "text": "Use: Restores 50 mana every 3 sec for 15 sec."
+     },
+     {
+      "source": "item",
+      "id": 19930,
+      "text": "Use: Restores 60 mana every 5 sec for 30 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Blasts the target for N to N SCHOOL damage.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 33139,
+      "text": "Chance on hit: Blasts the target for 23 to 31 Arcane damage."
+     },
+     {
+      "source": "item",
+      "id": 33140,
+      "text": "Chance on hit: Blasts the target for 35 to 51 Arcane damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Decrease the armor of the target by N for N sec. While affected, the target cannot stealth or turn invisible.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 869,
+      "text": "Chance on hit: Decrease the armor of the target by 100 for 30 sec.  While affected, the target cannot stealth or turn invisible."
+     },
+     {
+      "source": "item",
+      "id": 7961,
+      "text": "Chance on hit: Decrease the armor of the target by 100 for 20 sec.  While affected, the target cannot stealth or turn invisible."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Delivers a fatal wound for N damage.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 10628,
+      "text": "Chance on hit: Delivers a fatal wound for 160 damage."
+     },
+     {
+      "source": "item",
+      "id": 17075,
+      "text": "Chance on hit: Delivers a fatal wound for 240 damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Delivers a fatal wound for N to N damage.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 9425,
+      "text": "Chance on hit: Delivers a fatal wound for 250 to 351 damage."
+     },
+     {
+      "source": "item",
+      "id": 9475,
+      "text": "Chance on hit: Delivers a fatal wound for 160 to 181 damage."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Disarm target's weapon for N sec.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 7954,
+      "text": "Chance on hit: Disarm target's weapon for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 9608,
+      "text": "Chance on hit: Disarm target's weapon for 5 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Increases STAT by N for N sec.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 647,
+      "text": "Chance on hit: Increases Strength by 200 for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 19334,
+      "text": "Chance on hit: Increases Strength by 300 for 8 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Launches a bolt of frost at the enemy causing N to N SCHOOL damage and slowing movement speed by N% for N sec.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 810,
+      "text": "Chance on hit: Launches a bolt of frost at the enemy causing 20 to 31 Frost damage and slowing movement speed by 50% for 5 sec."
+     },
+     {
+      "source": "item",
+      "id": 65013,
+      "text": "Chance on hit: Launches a bolt of frost at the enemy causing 15 to 21 Frost damage and slowing movement speed by 30% for 5 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Silences an enemy preventing it from casting spells for N sec.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 13953,
+      "text": "Chance on hit: Silences an enemy preventing it from casting spells for 6 sec."
+     },
+     {
+      "source": "item",
+      "id": 80792,
+      "text": "Chance on hit: Silences an enemy preventing it from casting spells for 3 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Chance on hit: Steals N life from target enemy.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "melee-hit",
+    "effect": "other",
+    "samples": [
+     {
+      "source": "item",
+      "id": 10804,
+      "text": "Chance on hit: Steals 30 life from target enemy."
+     },
+     {
+      "source": "item",
+      "id": 11920,
+      "text": "Chance on hit: Steals 45 life from target enemy."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: Increases the critical effect chance of your SCHOOL spells by N%.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "equip",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 18608,
+      "text": "Equip: Increases the critical effect chance of your Holy spells by 2%."
+     },
+     {
+      "source": "item",
+      "id": 20006,
+      "text": "Equip: Increases the critical effect chance of your Holy spells by 1%."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: Increases your chance to trigger effects from equipped items by N%.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "equip",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 17078,
+      "text": "Equip: Increases your chance to trigger effects from equipped items by 5%."
+     },
+     {
+      "source": "item",
+      "id": 33081,
+      "text": "Equip: Increases your chance to trigger effects from equipped items by 25%."
+     }
+    ]
+   },
+   {
+    "pattern": "Equip: N% chance of dealing N to N SCHOOL damage on a successful melee attack.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "item",
+      "id": 7284,
+      "text": "Equip: 5% chance of dealing 15 to 26 Fire damage on a successful melee attack."
+     },
+     {
+      "source": "item",
+      "id": 80747,
+      "text": "Equip: 5% chance of dealing 15 to 26 Nature damage on a successful melee attack."
+     }
+    ]
+   },
+   {
+    "pattern": "N% chance of dealing N to N SCHOOL damage on a successful melee attack.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "melee-hit",
+    "effect": "damage",
+    "samples": [
+     {
+      "source": "set",
+      "id": 15053,
+      "text": "5% chance of dealing 15 to 26 Fire damage on a successful melee attack."
+     },
+     {
+      "source": "set",
+      "id": 15056,
+      "text": "5% chance of dealing 15 to 26 Nature damage on a successful melee attack."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Increases Attack Power by N for N sec.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "use",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 14554,
+      "text": "Use: Increases Attack Power by 100 for 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 23041,
+      "text": "Use: Increases Attack Power by 260 for 20 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Increases damage and healing done by magical spells and effects by up to N for N sec.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "use",
+    "effect": "heal",
+    "samples": [
+     {
+      "source": "item",
+      "id": 18820,
+      "text": "Use: Increases damage and healing done by magical spells and effects by up to 175 for 15 sec."
+     },
+     {
+      "source": "item",
+      "id": 23046,
+      "text": "Use: Increases damage and healing done by magical spells and effects by up to 130 for 20 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Increases run speed by N% for N sec.",
+    "count": 2,
+    "mapped": 0,
+    "trigger": "use",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 2820,
+      "text": "Use: Increases run speed by 40% for 10 sec."
+     },
+     {
+      "source": "item",
+      "id": 7391,
+      "text": "Use: Increases run speed by 40% for 15 sec."
+     }
+    ]
+   },
+   {
+    "pattern": "Use: Increases your attack speed by N% for N sec.",
+    "count": 2,
+    "mapped": 2,
+    "trigger": "use",
+    "effect": "stat-or-aura",
+    "samples": [
+     {
+      "source": "item",
+      "id": 9449,
+      "text": "Use: Increases your attack speed by 50% for 30 sec."
+     },
+     {
+      "source": "item",
+      "id": 22954,
+      "text": "Use: Increases your attack speed by 20% for 15 sec."
+     }
+    ]
+   }
+  ]
+ },
+ "openInputsOfMapped": {
+  "proc rate (not in the text)": 104,
+  "internal cooldown (not in the text)": 108,
+  "item cooldown (not in the text unless the tooltip lists it)": 27
+ },
+ "enchants": {
+  "total": 98,
+  "passive": 88,
+  "event": 10,
+  "runtimeSupported": 10,
+  "unsupported": [],
+  "families": [
+   "crusader",
+   "lifestealing",
+   "fiery_weapon",
+   "fiery_blaze",
+   "elemental_slayer"
+  ],
+  "note": "every supported enchant still needs an explicit rate (chance or PPM with its basis), magnitude and provenance; none is live verified"
+ },
+ "liveVerified": 0,
+ "unmappedSample": [
+  {
+   "source": "item",
+   "id": 647,
+   "text": "Chance on hit: Increases Strength by 200 for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Increases STAT by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 744,
+   "text": "Use: Deals 50 Fire damage every 1 sec for 5 sec to all enemies in front of you. Gets you quite drunk too!",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Deals N SCHOOL damage every N sec for N sec to all enemies in front of you. Gets you quite drunk too!"
+  },
+  {
+   "source": "item",
+   "id": 754,
+   "text": "Chance on hit: Smites an enemy for 30 Holy damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Smites an enemy for N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 810,
+   "text": "Chance on hit: Launches a bolt of frost at the enemy causing 20 to 31 Frost damage and slowing movement speed by 50% for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Launches a bolt of frost at the enemy causing N to N SCHOOL damage and slowing movement speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 869,
+   "text": "Chance on hit: Decrease the armor of the target by 100 for 30 sec.  While affected, the target cannot stealth or turn invisible.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Decrease the armor of the target by N for N sec. While affected, the target cannot stealth or turn invisible."
+  },
+  {
+   "source": "item",
+   "id": 871,
+   "text": "Chance on hit: Grants 1 extra attack on your next swing.",
+   "trigger": "melee-hit",
+   "effect": "extra-attack",
+   "pattern": "Chance on hit: Grants N extra attack on your next swing."
+  },
+  {
+   "source": "item",
+   "id": 880,
+   "text": "Chance on hit: Damage caused by the target is reduced by 5 for 120 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Damage caused by the target is reduced by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 934,
+   "text": "Chance on hit: Lowers all attributes of target by 2 for 60 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Lowers all attributes of target by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 942,
+   "text": "Equip: When struck in combat has a 1% chance of inflicting 50 Frost damage to the attacker and freezing them for 5 sec.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of inflicting N SCHOOL damage to the attacker and freezing them for N sec."
+  },
+  {
+   "source": "item",
+   "id": 997,
+   "text": "Chance on hit: Cripples the target, reducing movement speed by 40%, increasing time between melee attacks by 45% and increasing time between ranged attacks by 45%.  Lasts 20 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Cripples the target, reducing movement speed by N%, increasing time between melee attacks by N% and increasing time between ranged attacks by N%. Lasts N sec."
+  },
+  {
+   "source": "item",
+   "id": 1131,
+   "text": "Equip: When struck in combat has a 1% chance of inflicting 75 to 126 Shadow damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of inflicting N to N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 1168,
+   "text": "Equip: When struck in combat has a 3% chance of stealing 35 life from target enemy.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck in combat has a N% chance of stealing N life from target enemy."
+  },
+  {
+   "source": "item",
+   "id": 1168,
+   "text": "Equip: When struck in combat has a 1% chance of dealing 75 to 126 Fire damage to all targets around you.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of dealing N to N SCHOOL damage to all targets around you."
+  },
+  {
+   "source": "item",
+   "id": 1187,
+   "text": "Use: Summons a guardian felhunter that will protect you for 3600 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a guardian felhunter that will protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1204,
+   "text": "Equip: When struck in combat has a 1% chance of raising a thorny shield that inflicts 3 Nature damage to attackers when hit and increases Nature resistance by 50 for 30 sec.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of raising a thorny shield that inflicts N SCHOOL damage to attackers when hit and increases SCHOOL resistance by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1254,
+   "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 25 to 36 additional fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal N to N additional fire damage."
+  },
+  {
+   "source": "item",
+   "id": 1263,
+   "text": "Chance on hit: Wounds the target for 200 to 301 damage and lowers Intellect of target by 25 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Wounds the target for N to N damage and lowers STAT of target by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1315,
+   "text": "Use: Conjures a Lily Root that restores health and mana when eaten.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Conjures a Lily Root that restores health and POWER when eaten."
+  },
+  {
+   "source": "item",
+   "id": 1404,
+   "text": "Use: Stuns target for 3 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Stuns target for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1490,
+   "text": "Equip: Have a 2% chance when struck in combat of increasing armor by 350 for 15 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: Have a N% chance when struck in combat of increasing armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1713,
+   "text": "Use: Heal your target for 135 to 166.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Heal your target for N to N."
+  },
+  {
+   "source": "item",
+   "id": 1727,
+   "text": "Chance on hit: Reduces target's Strength by 10 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces target's STAT by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1933,
+   "text": "Use: Conjures food to eat.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Conjures food to eat."
+  },
+  {
+   "source": "item",
+   "id": 1979,
+   "text": "Equip: When struck in combat has a 3% chance to encase the caster in bone, increasing armor by 150 for 20 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck in combat has a N% chance to encase the caster in bone, increasing armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 1981,
+   "text": "Equip: When struck in combat has a chance of freezing the attacker in place for 3 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck in combat has a chance of freezing the attacker in place for N sec."
+  },
+  {
+   "source": "item",
+   "id": 2099,
+   "text": "Equip: Chance to strike your ranged target with a Flaming Cannonball for 33 to 50 Fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Flaming Cannonball for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 2243,
+   "text": "Chance on hit: Next spell cast within 4 sec will cast instantly.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Next spell cast within N sec will cast instantly."
+  },
+  {
+   "source": "item",
+   "id": 2540,
+   "text": "Use: This is a GM tool for silencing players.  This spell just acts as a visual indicator so the player and GM know the player is currently silenced.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: This is a GM tool for silencing players. This spell just acts as a visual indicator so the player and GM know the player is currently silenced."
+  },
+  {
+   "source": "item",
+   "id": 2541,
+   "text": "Use: GM tool to freeze players.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: GM tool to freeze players."
+  },
+  {
+   "source": "item",
+   "id": 2543,
+   "text": "Use: Sends player to GM Island.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Sends player to GM Island."
+  },
+  {
+   "source": "item",
+   "id": 2802,
+   "text": "Use: Increases Fire resistance by 50 and reduces all Fire damage taken by up to 25 for 15 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases SCHOOL resistance by N and reduces all SCHOOL damage taken by up to N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 2808,
+   "text": "Use: Removes the protective enchantments around Morbent Fel.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Removes the protective enchantments around Morbent Fel."
+  },
+  {
+   "source": "item",
+   "id": 2820,
+   "text": "Use: Increases run speed by 40% for 10 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases run speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 2824,
+   "text": "Equip: Chance to strike your target with a Frost Arrow for 31 to 46 Frost damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your target with a SCHOOL Arrow for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 2825,
+   "text": "Equip: Chance to strike your ranged target with a Searing Arrow for 18 to 27 Fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Searing Arrow for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 2942,
+   "text": "Chance on hit: Pummel the target for 4 damage and interrupt the spell being cast for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Pummel the target for N damage and interrupt the spell being cast for N sec."
+  },
+  {
+   "source": "item",
+   "id": 3278,
+   "text": "Chance on hit: Surrounds you with electricity, dealing 10 Nature damage to any who strike you for 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Surrounds you with electricity, dealing N SCHOOL damage to any who strike you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 3456,
+   "text": "Use: Summons a tracking hound that will protect you for 600 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a tracking hound that will protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 3475,
+   "text": "Equip: Deals 5 Fire damage to anyone who strikes you with a melee attack.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Deals N SCHOOL damage to anyone who strikes you with a melee attack."
+  },
+  {
+   "source": "item",
+   "id": 4090,
+   "text": "Chance on hit: Slows the target's movement by 50% for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Slows the target's movement by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 4262,
+   "text": "Use: Heal yourself for 225 to 376.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Heal yourself for N to N."
+  },
+  {
+   "source": "item",
+   "id": 4264,
+   "text": "Use: Increase Rage by 30.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Increase POWER by N."
+  },
+  {
+   "source": "item",
+   "id": 4328,
+   "text": "Use: Removes existing Immobilizing effects and makes you immune to Immobilizing effects for 5 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Removes existing Immobilizing effects and makes you immune to Immobilizing effects for N sec."
+  },
+  {
+   "source": "item",
+   "id": 4444,
+   "text": "Use: Attempts to cure 1 poison effect on the target, and 1 more poison effect every 2 seconds for 8 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Attempts to cure N poison effect on the target, and N more poison effect every N seconds for N sec."
+  },
+  {
+   "source": "item",
+   "id": 4696,
+   "text": "Use: Restores 1992 mana over 30 sec.  Must remain seated while drinking.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N POWER over N sec. Must remain seated while drinking."
+  },
+  {
+   "source": "item",
+   "id": 4704,
+   "text": "Use: Right click near a forge to break.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Right click near a forge to break."
+  },
+  {
+   "source": "item",
+   "id": 4984,
+   "text": "Use: Increase your run speed by 60% for 10 sec, but deals 100 to 501 damage and drains 100 to 501 mana every 2 seconds.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increase your run speed by N% for N sec, but deals N to N damage and drains N to N POWER every N seconds."
+  },
+  {
+   "source": "item",
+   "id": 5007,
+   "text": "Equip: When struck in combat inflicts 1 Nature damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat inflicts N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 5079,
+   "text": "Use: Increases time between target's attacks by 5% for 15 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases time between target's attacks by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 5218,
+   "text": "Use: Summons a Timberling to protect you for 1200 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a Timberling to protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 5332,
+   "text": "Use: Summons a Ghost Saber to fight for you for 600 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a Ghost Saber to fight for you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 5387,
+   "text": "Use: Transform into a Moonstalker and become invisible for 300 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Transform into a Moonstalker and become invisible for N sec."
+  },
+  {
+   "source": "item",
+   "id": 5522,
+   "text": "Use: Removes all magic effects from the caster and will absorb 400 magic damage for 60 sec.",
+   "trigger": "use",
+   "effect": "absorb",
+   "pattern": "Use: Removes all magic effects from the caster and will absorb N magic damage for N sec."
+  },
+  {
+   "source": "item",
+   "id": 5613,
+   "text": "Use: Purifies the friendly target, removing 1 disease effect and 1 poison effect.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Purifies the friendly target, removing N disease effect and N poison effect."
+  },
+  {
+   "source": "item",
+   "id": 6182,
+   "text": "Equip: Increase the Spirit of nearby party members by 4.",
+   "trigger": "equip",
+   "effect": "other",
+   "pattern": "Equip: Increase the STAT of nearby party members by N."
+  },
+  {
+   "source": "item",
+   "id": 6331,
+   "text": "Chance on hit: Reduces target's attack power by 30 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces target's attack power by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 6469,
+   "text": "Equip: Chance to strike your ranged target with a Venom Shot for 31 to 46 Nature damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Venom Shot for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 6622,
+   "text": "Chance on hit: A burst of energy fills the caster, increasing his damage by 10 and armor by 150 for 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: A burst of POWER fills the caster, increasing his damage by N and armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 6660,
+   "text": "Chance on hit: Heals wielder of 78 damage over 12 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on hit: Heals wielder of N damage over N sec."
+  },
+  {
+   "source": "item",
+   "id": 6909,
+   "text": "Chance on hit: Corrosive acid that deals 7 Nature damage every 3 sec and lowers target's armor by 50 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Corrosive acid that deals N SCHOOL damage every N sec and lowers target's armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 6976,
+   "text": "Chance on hit: Stuns target for 3 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Stuns target for N sec."
+  },
+  {
+   "source": "item",
+   "id": 7189,
+   "text": "Use: These dangerous looking boots significantly increase your run speed for 20 sec.  They are prone to explode however, so use with caution.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: These dangerous looking boots significantly increase your run speed for N sec. They are prone to explode however, so use with caution."
+  },
+  {
+   "source": "item",
+   "id": 7284,
+   "text": "Equip: 5% chance of dealing 15 to 26 Fire damage on a successful melee attack.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Equip: N% chance of dealing N to N SCHOOL damage on a successful melee attack."
+  },
+  {
+   "source": "item",
+   "id": 7344,
+   "text": "Use: Decrease the armor of target by 50 for 60 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Decrease the armor of target by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 7375,
+   "text": "Equip: When struck by a melee attacker, that attacker has a 5% chance of being put to sleep for 10 sec.  Only affects enemies level 50 and below.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck by a melee attacker, that attacker has a N% chance of being put to sleep for N sec. Only affects enemies level N and below."
+  },
+  {
+   "source": "item",
+   "id": 7391,
+   "text": "Use: Increases run speed by 40% for 15 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases run speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 7507,
+   "text": "Use: Restores 80 to 241 mana.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N to N POWER."
+  },
+  {
+   "source": "item",
+   "id": 7515,
+   "text": "Use: Restores 400 to 1201 mana.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N to N POWER."
+  },
+  {
+   "source": "item",
+   "id": 7717,
+   "text": "Chance on hit: You attack all nearby enemies for 9 sec causing weapon damage plus an additional 5 every 3 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: You attack all nearby enemies for N sec causing weapon damage plus an additional N every N sec."
+  },
+  {
+   "source": "item",
+   "id": 7734,
+   "text": "Use: Blasts enemies in front of you with the power of wind, fire, all that kind of thing!",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Blasts enemies in front of you with the power of wind, fire, all that kind of thing!"
+  },
+  {
+   "source": "item",
+   "id": 7747,
+   "text": "Equip: When struck in combat has a 1% chance of inflicting 105 to 176 Shadow damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of inflicting N to N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 7939,
+   "text": "Equip: When struck in combat has a 3% chance to heal you for 60 to 101.",
+   "trigger": "struck",
+   "effect": "heal",
+   "pattern": "Equip: When struck in combat has a N% chance to heal you for N to N."
+  },
+  {
+   "source": "item",
+   "id": 7954,
+   "text": "Chance on hit: Disarm target's weapon for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Disarm target's weapon for N sec."
+  },
+  {
+   "source": "item",
+   "id": 7959,
+   "text": "Chance on hit: Diseases a target for 50 Nature damage and an additional 180 damage over 60 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Diseases a target for N SCHOOL damage and an additional N damage over N sec."
+  },
+  {
+   "source": "item",
+   "id": 7960,
+   "text": "Chance on hit: Protects the caster with a holy shield.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Protects the caster with a holy shield."
+  },
+  {
+   "source": "item",
+   "id": 7961,
+   "text": "Chance on hit: Decrease the armor of the target by 100 for 20 sec.  While affected, the target cannot stealth or turn invisible.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Decrease the armor of the target by N for N sec. While affected, the target cannot stealth or turn invisible."
+  },
+  {
+   "source": "item",
+   "id": 8223,
+   "text": "Chance on hit: Defense +33 for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Defense +N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 8346,
+   "text": "Use: Heal friendly target for 300 to 501.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Heal friendly target for N to N."
+  },
+  {
+   "source": "item",
+   "id": 8348,
+   "text": "Use: Hurls a fiery ball that causes 286 to 377 Fire damage and an additional 40 damage over 8 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Hurls a fiery ball that causes N to N SCHOOL damage and an additional N damage over N sec."
+  },
+  {
+   "source": "item",
+   "id": 8367,
+   "text": "Use: Absorbs 600 magical damage.  Lasts 120 sec.",
+   "trigger": "use",
+   "effect": "absorb",
+   "pattern": "Use: Absorbs N magical damage. Lasts N sec."
+  },
+  {
+   "source": "item",
+   "id": 9372,
+   "text": "Chance on hit: Strikes an enemy with the rage of Sul'thraze. Lowers target's strength by 15 and deals 90 to 211 Shadow damage with an additional 125 damage over 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Strikes an enemy with the POWER of Sul'thraze. Lowers target's strength by N and deals N to N SCHOOL damage with an additional N damage over N sec."
+  },
+  {
+   "source": "item",
+   "id": 9380,
+   "text": "Use: Combines Jang'thraze and Sang'thraze to form the mighty sword, Sul'thraze.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Combines Jang'thraze and Sang'thraze to form the mighty sword, Sul'thraze."
+  },
+  {
+   "source": "item",
+   "id": 9394,
+   "text": "Use: Charge an enemy, knocking it silly for 30 seconds. Also knocks you down, stunning you for a short period of time. Any damage caused will revive the target.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Charge an enemy, knocking it silly for N seconds. Also knocks you down, stunning you for a short period of time. Any damage caused will revive the target."
+  },
+  {
+   "source": "item",
+   "id": 9397,
+   "text": "Use: Restores 375 to 426 mana.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N to N POWER."
+  },
+  {
+   "source": "item",
+   "id": 9404,
+   "text": "Use: Reduces your fall speed for 10 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Reduces your fall speed for N sec."
+  },
+  {
+   "source": "item",
+   "id": 9412,
+   "text": "Equip: Chance to strike your ranged target with a Fire Blast for 12 to 19 Fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a SCHOOL Blast for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 9418,
+   "text": "Chance on hit: Increases damage by 10 for 8 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Increases damage by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 9453,
+   "text": "Chance on hit: Deals 5 Nature damage every 5 sec to any enemy in an 8 yard radius around the caster for 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Deals N SCHOOL damage every N sec to any enemy in an N yard radius around the caster for N sec."
+  },
+  {
+   "source": "item",
+   "id": 9458,
+   "text": "Equip: When struck in combat has a 5% chance of inflicting 35 to 66 Nature damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of inflicting N to N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 9465,
+   "text": "Chance on hit: Punctures target's armor lowering it by 100.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Punctures target's armor lowering it by N."
+  },
+  {
+   "source": "item",
+   "id": 9492,
+   "text": "Use: Channels a bolt of lightning and hurls it towards all enemies in front of the caster causing 147 to 168 Nature damage. The caster is then surrounded by a barrier of electricity for 10 min.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Channels a bolt of lightning and hurls it towards all enemies in front of the caster causing N to N SCHOOL damage. The caster is then surrounded by a barrier of electricity for N min."
+  },
+  {
+   "source": "item",
+   "id": 9608,
+   "text": "Chance on hit: Disarm target's weapon for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Disarm target's weapon for N sec."
+  },
+  {
+   "source": "item",
+   "id": 9639,
+   "text": "Chance on hit: Blasts nearby enemies with thunder increasing the time between their attacks by 11% for 10 sec and doing 7 Nature damage to them.  Will affect up to 4 targets.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts nearby enemies with thunder increasing the time between their attacks by N% for N sec and doing N SCHOOL damage to them. Will affect up to N targets."
+  },
+  {
+   "source": "item",
+   "id": 10030,
+   "text": "Use: Gives 10 additional stamina to party members within 30 yards.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Gives N additional stamina to party members within N yards."
+  },
+  {
+   "source": "item",
+   "id": 10455,
+   "text": "Use: Poisons all enemies in an 8 yard radius around the caster.  Victims of the poison suffer 50 Nature damage every 5 sec for 45 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Poisons all enemies in an N yard radius around the caster. Victims of the poison suffer N SCHOOL damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 10515,
+   "text": "Use: Use on a Sentry Brazier.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Use on a Sentry Brazier."
+  },
+  {
+   "source": "item",
+   "id": 10567,
+   "text": "Equip: Chance to strike your ranged target with a Quill Shot for 66 to 99 Nature damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Quill Shot for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 10625,
+   "text": "Chance on hit: Reduces threat level on all enemies by a small amount for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces threat level on all enemies by a small amount for N sec."
+  },
+  {
+   "source": "item",
+   "id": 10626,
+   "text": "Chance on hit: Increases damage done by 20 and attack speed by 5% for 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Increases damage done by N and attack speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 10696,
+   "text": "Use: Weakens the servants of Razelikh the Defiler. Must be within close proximity of the target to activate.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Weakens the servants of Razelikh the Defiler. Must be within close proximity of the target to activate."
+  },
+  {
+   "source": "item",
+   "id": 10721,
+   "text": "Use: A shield of force protects you from the next 500 damage done over the next 600 sec. WARNING:  Force Field may overload when struck temporarily removing the wearer from this dimension.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: A shield of force protects you from the next N damage done over the next N sec. WARNING: Force Field may overload when struck temporarily removing the wearer from this dimension."
+  },
+  {
+   "source": "item",
+   "id": 10724,
+   "text": "Use: These boots significantly increase your run speed for 20 sec.  WARNING:  Their power supply and gyros do not always function as intended.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: These boots significantly increase your run speed for N sec. WARNING: Their power supply and gyros do not always function as intended."
+  },
+  {
+   "source": "item",
+   "id": 10726,
+   "text": "Use: Engage in mental combat with a humanoid target to try and control their mind.  If all works well, you will control the mind of the target for 20 sec .....",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Engage in mental combat with a humanoid target to try and control their mind. If all works well, you will control the mind of the target for N sec ....."
+  },
+  {
+   "source": "item",
+   "id": 10847,
+   "text": "Chance on hit: Calls forth an Emerald Dragon Whelp to protect you in battle for a short period of time.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Calls forth an Emerald Dragon Whelp to protect you in battle for a short period of time."
+  },
+  {
+   "source": "item",
+   "id": 11302,
+   "text": "Equip: Has a 2% chance when struck in combat of protecting you with a holy shield.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: Has a N% chance when struck in combat of protecting you with a holy shield."
+  },
+  {
+   "source": "item",
+   "id": 11522,
+   "text": "Use: Dispels Blazerunner's Aura.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Dispels Blazerunner's Aura."
+  },
+  {
+   "source": "item",
+   "id": 11607,
+   "text": "Chance on hit: Reduces targets armor by 300 for 20 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces targets armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 11608,
+   "text": "Chance on hit: Stuns target for 8 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Stuns target for N sec."
+  },
+  {
+   "source": "item",
+   "id": 11669,
+   "text": "Equip: When struck in combat inflicts 3 Arcane damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat inflicts N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 11684,
+   "text": "Chance on hit: Grants 2 extra attacks on your next swing.",
+   "trigger": "melee-hit",
+   "effect": "extra-attack",
+   "pattern": "Chance on hit: Grants N extra attacks on your next swing."
+  },
+  {
+   "source": "item",
+   "id": 11808,
+   "text": "Use: Channels 75 health into mana every 1 sec for 10 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Channels N health into POWER every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 11809,
+   "text": "Chance on hit: Envelops the caster with a Fire shield for 15 sec and shoots a ring of fire dealing 130 to 171 damage to all nearby enemies.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Envelops the caster with a SCHOOL shield for N sec and shoots a ring of fire dealing N to N damage to all nearby enemies."
+  },
+  {
+   "source": "item",
+   "id": 11810,
+   "text": "Equip: When struck in combat has a 1% chance of reducing all melee damage taken by 25 for 10 sec.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance of reducing all melee damage taken by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 11832,
+   "text": "Use: Reduces mana cost of all spells by 100 for 10 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Reduces POWER cost of all spells by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 11905,
+   "text": "Use: Flings a magical boomerang towards target enemy dealing 113 to 188 damage and has a chance to stun or disarm them.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Flings a magical boomerang towards target enemy dealing N to N damage and has a chance to stun or disarm them."
+  },
+  {
+   "source": "item",
+   "id": 12185,
+   "text": "Use: Right Click to summon and dismiss your bird.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Right Click to summon and dismiss your bird."
+  },
+  {
+   "source": "item",
+   "id": 12443,
+   "text": "Use: Empty to create a Charm Pouch.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Empty to create a Charm Pouch."
+  },
+  {
+   "source": "item",
+   "id": 12469,
+   "text": "Chance on hit: Increases damage done to target by physical attacks by 5 for 60 sec. Stacks up to 5 times.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Increases damage done to target by physical attacks by N for N sec. Stacks up to N times."
+  },
+  {
+   "source": "item",
+   "id": 12531,
+   "text": "Chance on hit: Blasts a target for 60 Fire damage and increases damage done to target by Fire damage by 10 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts a target for N SCHOOL damage and increases damage done to target by SCHOOL damage by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12532,
+   "text": "Use: Increases armor by 1000 for 10 sec but cannot cast spells or attack for the duration of the spell.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases armor by N for N sec but cannot cast spells or attack for the duration of the spell."
+  },
+  {
+   "source": "item",
+   "id": 12582,
+   "text": "Chance on hit: Inflicts numbing pain that deals 10 Nature damage every 2 sec and increases time between target's attacks by 10% for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Inflicts numbing pain that deals N SCHOOL damage every N sec and increases time between target's attacks by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12588,
+   "text": "Equip: Deals 60 to 91 damage when you are the victim of a critical melee strike.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Deals N to N damage when you are the victim of a critical melee strike."
+  },
+  {
+   "source": "item",
+   "id": 12590,
+   "text": "Chance on hit: All attacks are guaranteed to land and will be critical strikes for the next 3 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: All attacks are guaranteed to land and will be critical strikes for the next N sec."
+  },
+  {
+   "source": "item",
+   "id": 12592,
+   "text": "Chance on hit: Summons the infernal spirit of Shahram.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Summons the infernal spirit of Shahram."
+  },
+  {
+   "source": "item",
+   "id": 12621,
+   "text": "Chance on hit: Transfers 10 health every 5 seconds from the target to the caster for 25 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on hit: Transfers N health every N seconds from the target to the caster for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12628,
+   "text": "Equip: When struck has a 3% chance of stealing 120 life from the attacker over 4 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck has a N% chance of stealing N life from the attacker over N sec."
+  },
+  {
+   "source": "item",
+   "id": 12641,
+   "text": "Equip: When struck in combat has a 5% chance to make you invulnerable to melee damage for 3 sec. This effect can only occur once every 30 sec.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat has a N% chance to make you invulnerable to melee damage for N sec. This effect can only occur once every N sec."
+  },
+  {
+   "source": "item",
+   "id": 12686,
+   "text": "Chance on hit: Chills the target for 2 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Chills the target for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12769,
+   "text": "Chance on hit: Enemy is inflicted with the Bleakwood Curse that reduces their magic resistances by 25.  Can be applied up to 3 times.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Enemy is inflicted with the Bleakwood Curse that reduces their magic resistances by N. Can be applied up to N times."
+  },
+  {
+   "source": "item",
+   "id": 12777,
+   "text": "Chance on hit: Burns the enemy for 100 damage over 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Burns the enemy for N damage over N sec."
+  },
+  {
+   "source": "item",
+   "id": 12781,
+   "text": "Chance on hit: Dispels a magic effect on the current foe.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Dispels a magic effect on the current foe."
+  },
+  {
+   "source": "item",
+   "id": 12790,
+   "text": "Chance on hit: Heal self for 270 to 451 and Increases Strength by 120 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on hit: Heal self for N to N and Increases STAT by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12794,
+   "text": "Chance on hit: Blasts up to 3 targets for 105 to 146 Nature damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts up to N targets for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 12797,
+   "text": "Chance on hit: Target's movement slowed by 30% and increasing the time between attacks by 25% for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Target's movement slowed by N% and increasing the time between attacks by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12798,
+   "text": "Chance on hit: Reduces an enemy's armor by 200.  Stacks up to 3 times.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces an enemy's armor by N. Stacks up to N times."
+  },
+  {
+   "source": "item",
+   "id": 12802,
+   "text": "Chance on hit: Party members have chance to crit increased by 4%.  Lasts for 20 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Party members have chance to crit increased by N%. Lasts for N sec."
+  },
+  {
+   "source": "item",
+   "id": 12805,
+   "text": "Equip: Grants a chance on striking the enemy for 50 to 71 Fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Grants a chance on striking the enemy for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 12969,
+   "text": "Chance on hit: Lowers all stats by 20 and deals 20 Nature damage every 3 sec to all enemies within an 8 yard radius of the caster for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Lowers all stats by N and deals N SCHOOL damage every N sec to all enemies within an N yard radius of the caster for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13040,
+   "text": "Equip: Chance to strike your ranged target with a Shadowbolt for 13 to 20 Shadow damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Shadowbolt for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 13143,
+   "text": "Use: A protective mana shield surrounds the caster absorbing 500 damage. While the shield holds, increases mana regeneration by 22 every 5 sec for 1800 sec.",
+   "trigger": "use",
+   "effect": "absorb",
+   "pattern": "Use: A protective POWER shield surrounds the caster absorbing N damage. While the shield holds, increases POWER regeneration by N every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13146,
+   "text": "Equip: Chance to strike your ranged target with a Flaming Shell for 18 to 27 Fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with a Flaming Shell for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 13164,
+   "text": "Use: Increases Fire Resistance by 20 and deals 20 Fire damage to anyone who strikes you with a melee attack for 300 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases SCHOOL Resistance by N and deals N SCHOOL damage to anyone who strikes you with a melee attack for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13171,
+   "text": "Use: Deals 125 Fire damage to all targets in a cone in front of the caster.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Deals N SCHOOL damage to all targets in a cone in front of the caster."
+  },
+  {
+   "source": "set",
+   "id": 13183,
+   "text": "Chance on Hit: Immobilizes the target and lowers their armor by 100 for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on Hit: Immobilizes the target and lowers their armor by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13198,
+   "text": "Chance on hit: Knocks target silly for 2 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Knocks target silly for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13204,
+   "text": "Chance on hit: Punctures target's armor lowering it by 200. Can be applied up to 3 times.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Punctures target's armor lowering it by N. Can be applied up to N times."
+  },
+  {
+   "source": "item",
+   "id": 13213,
+   "text": "Use: Poisons target for 20 Nature damage every 2 sec for 20 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Poisons target for N SCHOOL damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13218,
+   "text": "Chance on hit: Slows target enemy's casting speed and increases the time between melee and ranged attacks by 10% for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Slows target enemy's casting speed and increases the time between melee and ranged attacks by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13243,
+   "text": "Equip: Has a 1% chance when struck in combat of increasing chance to block by 50% for 10 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: Has a N% chance when struck in combat of increasing chance to block by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13246,
+   "text": "Chance on hit: Increases Attack Power against Undead by 200 for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Increases Attack Power against Undead by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13285,
+   "text": "Chance on hit: Wounds the target for 50 to 151 damage and deals an additional 6 damage every 1 sec for 25 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Wounds the target for N to N damage and deals an additional N damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13315,
+   "text": "Use: Restores 500 health. Can only be used at 10% health.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N health. Can only be used at N% health."
+  },
+  {
+   "source": "item",
+   "id": 13348,
+   "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 150 Shadow damage and dealing 40 damage every 2 sec for 6 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Sends a shadowy bolt at the enemy causing N SCHOOL damage and dealing N damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13353,
+   "text": "Use: Summons a Skeleton that will protect you for 60 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a Skeleton that will protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13375,
+   "text": "Equip: Deals 5 to 36 damage every time you block.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Deals N to N damage every time you block."
+  },
+  {
+   "source": "item",
+   "id": 13379,
+   "text": "Use: Causes nearby players to dance.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Causes nearby players to dance."
+  },
+  {
+   "source": "item",
+   "id": 13382,
+   "text": "Use: Summons a cannon that will fire at enemies in front of it that are attacking you.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a cannon that will fire at enemies in front of it that are attacking you."
+  },
+  {
+   "source": "item",
+   "id": 13393,
+   "text": "Chance on hit: Knocks target silly for 2 sec and increases Strength by 50 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Knocks target silly for N sec and increases STAT by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13401,
+   "text": "Chance on hit: Lowers all attributes of target by 15 for 60 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Lowers all attributes of target by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13408,
+   "text": "Chance on hit: Target enemy loses 12 health and mana every 3 sec for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on hit: Target enemy loses N health and POWER every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13515,
+   "text": "Use: Harness the power of lightning to strike down all enemies around you for 200 Nature damage.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Harness the power of lightning to strike down all enemies around you for N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 13602,
+   "text": "Use: Removes all magic effects from the caster and will absorb 650 magic damage for 60 sec.",
+   "trigger": "use",
+   "effect": "absorb",
+   "pattern": "Use: Removes all magic effects from the caster and will absorb N magic damage for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13603,
+   "text": "Use: Removes all magic effects from the caster and will absorb 900 magic damage for 60 sec.",
+   "trigger": "use",
+   "effect": "absorb",
+   "pattern": "Use: Removes all magic effects from the caster and will absorb N magic damage for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13699,
+   "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 40 to 61 additional fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal N to N additional fire damage."
+  },
+  {
+   "source": "item",
+   "id": 13700,
+   "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 60 to 91 additional fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal N to N additional fire damage."
+  },
+  {
+   "source": "item",
+   "id": 13701,
+   "text": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal 80 to 121 additional fire damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Enchants the main hand weapon with fire, granting each attack a chance to deal N to N additional fire damage."
+  },
+  {
+   "source": "item",
+   "id": 13937,
+   "text": "Use: Gives 20 additional intellect to party members within 30 yards.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Gives N additional intellect to party members within N yards."
+  },
+  {
+   "source": "item",
+   "id": 13953,
+   "text": "Chance on hit: Silences an enemy preventing it from casting spells for 6 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Silences an enemy preventing it from casting spells for N sec."
+  },
+  {
+   "source": "item",
+   "id": 13983,
+   "text": "Chance on hit: Diseases target enemy for 55 Nature damage every 3 sec for 15 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Diseases target enemy for N SCHOOL damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 14022,
+   "text": "Use: Calls forth 3 servants of the House Barov that will fight, cook, and clean for you.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Calls forth N servants of the House Barov that will fight, cook, and clean for you."
+  },
+  {
+   "source": "item",
+   "id": 14024,
+   "text": "Chance on hit: Lowers all attributes of target by 10 for 60 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Lowers all attributes of target by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 14134,
+   "text": "Use: Deals 25 Fire damage every 5 sec to all nearby enemies for 15 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Deals N SCHOOL damage every N sec to all nearby enemies for N sec."
+  },
+  {
+   "source": "item",
+   "id": 14145,
+   "text": "Chance on hit: Reduces target enemy's attack power by 15 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Reduces target enemy's attack power by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 14531,
+   "text": "Chance on hit: Deals 8 Shadow damage every 2 sec for 30 sec and lowers their Strength for the duration of the disease.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Deals N SCHOOL damage every N sec for N sec and lowers their STAT for the duration of the disease."
+  },
+  {
+   "source": "item",
+   "id": 14541,
+   "text": "Chance on hit: Deals 30 Shadow damage every 3 sec for 15 sec. All damage done is then transferred to the caster.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Deals N SCHOOL damage every N sec for N sec. All damage done is then transferred to the caster."
+  },
+  {
+   "source": "item",
+   "id": 14557,
+   "text": "Equip: When struck in combat has a 1% chance of increasing all party member's armor by 250 for 30 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: When struck in combat has a N% chance of increasing all party member's armor by N for N sec."
+  },
+  {
+   "source": "set",
+   "id": 15056,
+   "text": "2% chance on melee attack of restoring 30 energy.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "N% chance on melee attack of restoring N POWER."
+  },
+  {
+   "source": "item",
+   "id": 15778,
+   "text": "Use: Summons a mechanical yeti that will protect you for 600 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a mechanical yeti that will protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 15853,
+   "text": "Chance on hit: Inflicts Nature damage every 2 sec for 20 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Inflicts SCHOOL damage every N sec for N sec."
+  },
+  {
+   "source": "item",
+   "id": 15867,
+   "text": "Use: Increases all resistances by 20 for 30 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases all resistances by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 15873,
+   "text": "Use: Increases Stamina by 10 and reduces physical damage taken by 5 for 600 sec. However, lowers Strength and Agility by 5 and increases magical damage taken by up to 20.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases STAT by N and reduces physical damage taken by N for N sec. However, lowers STAT and STAT by N and increases magical damage taken by up to N."
+  },
+  {
+   "source": "item",
+   "id": 16004,
+   "text": "Equip: Chance to strike your ranged target with Shadow Shot for 18 to 27 Shadow damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with SCHOOL Shot for N to N SCHOOL damage."
+  },
+  {
+   "source": "set",
+   "id": 16666,
+   "text": "Chance on spell cast to increase your damage and healing by up to 95 for 10 sec.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Chance on spell cast to increase your damage and healing by up to N for N sec."
+  },
+  {
+   "source": "set",
+   "id": 16674,
+   "text": "Your normal ranged attacks have a 4% chance of restoring 200 mana.",
+   "trigger": "other",
+   "effect": "other",
+   "pattern": "Your normal ranged attacks have a N% chance of restoring N POWER."
+  },
+  {
+   "source": "set",
+   "id": 16682,
+   "text": "When struck in combat has a chance of freezing the attacker in place for 3 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "When struck in combat has a chance of freezing the attacker in place for N sec."
+  },
+  {
+   "source": "set",
+   "id": 16691,
+   "text": "When struck in combat has a chance of shielding the wearer in a protective shield which will absorb 350 damage.",
+   "trigger": "struck",
+   "effect": "absorb",
+   "pattern": "When struck in combat has a chance of shielding the wearer in a protective shield which will absorb N damage."
+  },
+  {
+   "source": "set",
+   "id": 16698,
+   "text": "When struck in combat has a chance of causing the attacker to flee in terror for 2 seconds.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "When struck in combat has a chance of causing the attacker to flee in terror for N seconds."
+  },
+  {
+   "source": "set",
+   "id": 16722,
+   "text": "Chance on melee attack to increase your damage and healing done by magical spells and effects by up to 95 for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on melee attack to increase your damage and healing done by magical spells and effects by up to N for N sec."
+  },
+  {
+   "source": "set",
+   "id": 16730,
+   "text": "Chance on melee attack to heal you for 88 to 133.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on melee attack to heal you for N to N."
+  },
+  {
+   "source": "set",
+   "id": 16818,
+   "text": "Reduces the threat generated by your Scorch,  Arcane Missiles, Fireball, and Frostbolt spells.",
+   "trigger": "other",
+   "effect": "stat-or-aura",
+   "pattern": "Reduces the threat generated by your Scorch, SCHOOL Missiles, Fireball, and Frostbolt spells."
+  },
+  {
+   "source": "set",
+   "id": 16818,
+   "text": "10% chance after casting Arcane Missiles, Fireball, or Frostbolt that your next spell with a casting time under 10 seconds cast instantly.",
+   "trigger": "other",
+   "effect": "other",
+   "pattern": "N% chance after casting SCHOOL Missiles, Fireball, or Frostbolt that your next spell with a casting time under N seconds cast instantly."
+  },
+  {
+   "source": "set",
+   "id": 16820,
+   "text": "Heals the rogue for 500 when Vanish is performed.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Heals the rogue for N when Vanish is performed."
+  },
+  {
+   "source": "set",
+   "id": 16832,
+   "text": "Gives the Rogue a chance to inflict 283 to 318 damage on the target and heal the Rogue for 50 health every 1 sec. for 6 sec. on a melee hit.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Gives the Rogue a chance to inflict N to N damage on the target and heal the Rogue for N health every N sec. for N sec. on a melee hit."
+  },
+  {
+   "source": "set",
+   "id": 16837,
+   "text": "After casting your Healing Wave or Lesser Healing Wave spell, gives you a 25% chance to gain Mana equal to 35% of the base cost of the spell.",
+   "trigger": "other",
+   "effect": "resource",
+   "pattern": "After casting your Healing Wave or Lesser Healing Wave spell, gives you a N% chance to gain POWER equal to N% of the base cost of the spell."
+  },
+  {
+   "source": "set",
+   "id": 16837,
+   "text": "Your Healing Wave will now jump to additional nearby targets. Each jump reduces the effectiveness of the heal by 80%, and the spell will jump to up to two additional targets.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Your Healing Wave will now jump to additional nearby targets. Each jump reduces the effectiveness of the heal by N%, and the spell will jump to up to two additional targets."
+  },
+  {
+   "source": "set",
+   "id": 16853,
+   "text": "Gives the Paladin a chance on every melee hit to heal your party for 189 to 212.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Gives the Paladin a chance on every melee hit to heal your party for N to N."
+  },
+  {
+   "source": "set",
+   "id": 16861,
+   "text": "Gives you a 20% chance to generate an additional Rage point whenever damage is dealt to you.",
+   "trigger": "other",
+   "effect": "damage",
+   "pattern": "Gives you a N% chance to generate an additional POWER point whenever damage is dealt to you."
+  },
+  {
+   "source": "set",
+   "id": 16919,
+   "text": "When struck in melee there is a 50% chance you will Fade for 4 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "When struck in melee there is a N% chance you will Fade for N sec."
+  },
+  {
+   "source": "set",
+   "id": 16919,
+   "text": "Your Greater Heals now have a heal over time component equivalent to a rank 5 Renew.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "Your Greater Heals now have a heal over time component equivalent to a rank N Renew."
+  },
+  {
+   "source": "set",
+   "id": 16935,
+   "text": "You have a chance whenever you deal ranged damage to apply an Expose Weakness effect to the target. Expose Weakness increases the Ranged Attack Power of all attackers against that target by 450 for 7 sec.",
+   "trigger": "other",
+   "effect": "damage",
+   "pattern": "You have a chance whenever you deal ranged damage to apply an Expose Weakness effect to the target. Expose Weakness increases the Ranged Attack Power of all attackers against that target by N for N sec."
+  },
+  {
+   "source": "set",
+   "id": 16943,
+   "text": "When you cast a Healing Wave or Lesser Healing Wave, there is a 25% chance the target also receives a free Lightning Shield that causes 50 Nature damage to attacker on hit.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "When you cast a Healing Wave or Lesser Healing Wave, there is a N% chance the target also receives a free Lightning Shield that causes N SCHOOL damage to attacker on hit."
+  },
+  {
+   "source": "set",
+   "id": 16951,
+   "text": "Inflicts 60 to 67 additional Holy damage on the target of a Paladin's Judgement.",
+   "trigger": "other",
+   "effect": "damage",
+   "pattern": "Inflicts N to N additional SCHOOL damage on the target of a Paladin's Judgement."
+  },
+  {
+   "source": "set",
+   "id": 16959,
+   "text": "20% chance after using an offensive ability requiring rage that your next offensive ability requires 5 less rage to use.",
+   "trigger": "other",
+   "effect": "other",
+   "pattern": "N% chance after using an offensive ability requiring POWER that your next offensive ability requires N less POWER to use."
+  },
+  {
+   "source": "set",
+   "id": 16959,
+   "text": "4% chance to parry the next attack after a block.",
+   "trigger": "other",
+   "effect": "other",
+   "pattern": "N% chance to parry the next attack after a block."
+  },
+  {
+   "source": "item",
+   "id": 17071,
+   "text": "Chance on hit: Sends a shadowy bolt at the enemy causing 75 Shadow damage and lowering all stats by 25 for 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Sends a shadowy bolt at the enemy causing N SCHOOL damage and lowering all stats by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 17073,
+   "text": "Chance on hit: Knocks down all nearby enemies for 3 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Knocks down all nearby enemies for N sec."
+  },
+  {
+   "source": "item",
+   "id": 17074,
+   "text": "Use: Transforms Shadowstrike into Thunderstrike.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Transforms Shadowstrike into Thunderstrike."
+  },
+  {
+   "source": "item",
+   "id": 17076,
+   "text": "Chance on hit: Your attacks ignore 700 of your enemies' armor for 10 sec. This effect stacks up to 3 times.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Your attacks ignore N of your enemies' armor for N sec. This effect stacks up to N times."
+  },
+  {
+   "source": "item",
+   "id": 17078,
+   "text": "Equip: Increases your chance to trigger effects from equipped items by 5%.",
+   "trigger": "equip",
+   "effect": "stat-or-aura",
+   "pattern": "Equip: Increases your chance to trigger effects from equipped items by N%."
+  },
+  {
+   "source": "item",
+   "id": 17104,
+   "text": "Equip: Restores 150 mana or 20 rage when you kill a target that gives experience; this effect cannot occur more than once every 10 seconds.",
+   "trigger": "equip",
+   "effect": "resource",
+   "pattern": "Equip: Restores N POWER or N POWER when you kill a target that gives experience; this effect cannot occur more than once every N seconds."
+  },
+  {
+   "source": "item",
+   "id": 17223,
+   "text": "Chance on hit: Blasts up to 3 targets for 150 to 251 Nature damage. Each target after the first takes less damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts up to N targets for N to N SCHOOL damage. Each target after the first takes less damage."
+  },
+  {
+   "source": "item",
+   "id": 17223,
+   "text": "Use: Transforms Thunderstrike into Shadowstrike.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Transforms Thunderstrike into Shadowstrike."
+  },
+  {
+   "source": "item",
+   "id": 17690,
+   "text": "Use: Returns you to the sanctuary of Frostwolf Keep.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Returns you to the sanctuary of Frostwolf Keep."
+  },
+  {
+   "source": "item",
+   "id": 17691,
+   "text": "Use: Returns you to the sanctuary of Dun Baldar.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Returns you to the sanctuary of Dun Baldar."
+  },
+  {
+   "source": "item",
+   "id": 17705,
+   "text": "Chance on hit: Grants an extra attack on your next swing.",
+   "trigger": "melee-hit",
+   "effect": "extra-attack",
+   "pattern": "Chance on hit: Grants an extra attack on your next swing."
+  },
+  {
+   "source": "item",
+   "id": 17733,
+   "text": "Chance on hit: Restores 50 mana.",
+   "trigger": "melee-hit",
+   "effect": "resource",
+   "pattern": "Chance on hit: Restores N POWER."
+  },
+  {
+   "source": "item",
+   "id": 17744,
+   "text": "Use: Removes 1 poison effect.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Removes N poison effect."
+  },
+  {
+   "source": "item",
+   "id": 17753,
+   "text": "Equip: Chance to strike your ranged target with Keeper's Sting for 15 to 22 Nature damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your ranged target with Keeper's Sting for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 17766,
+   "text": "Chance on hit: Wounds the target for 160 damage and lowers their armor by 100.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Wounds the target for N damage and lowers their armor by N."
+  },
+  {
+   "source": "item",
+   "id": 17774,
+   "text": "Equip: Has a 2% chance when struck in combat of increasing all stats by 25 for 60 sec.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: Has a N% chance when struck in combat of increasing all stats by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 17780,
+   "text": "Equip: Chance on landing a damaging spell to deal 100 Shadow damage and restore 100 mana to you.",
+   "trigger": "equip",
+   "effect": "resource",
+   "pattern": "Equip: Chance on landing a damaging spell to deal N SCHOOL damage and restore N POWER to you."
+  },
+  {
+   "source": "item",
+   "id": 17782,
+   "text": "Equip: When struck in combat inflicts 4 Nature damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat inflicts N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 18168,
+   "text": "Equip: When the shield blocks it releases an electrical charge that damages all nearby enemies.   This also has a chance of damaging the shield.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: When the shield blocks it releases an electrical charge that damages all nearby enemies. This also has a chance of damaging the shield."
+  },
+  {
+   "source": "item",
+   "id": 18202,
+   "text": "Chance on hit: Slows enemy's movement by 60% and causes them to bleed for 150 damage over 30 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Slows enemy's movement by N% and causes them to bleed for N damage over N sec."
+  },
+  {
+   "source": "set",
+   "id": 18202,
+   "text": "1% chance on a melee critical hit to call forth the spirit of Eskhandar to protect you in battle for 120 sec.",
+   "trigger": "other",
+   "effect": "other",
+   "pattern": "N% chance on a melee critical hit to call forth the spirit of Eskhandar to protect you in battle for N sec."
+  },
+  {
+   "source": "item",
+   "id": 18348,
+   "text": "Chance on hit: When active, grants the wielder 13 defense and 300 armor for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: When active, grants the wielder N defense and N armor for N sec."
+  },
+  {
+   "source": "item",
+   "id": 18410,
+   "text": "Chance on hit: Increases run speed by 30% for 10 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Increases run speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 18438,
+   "text": "Use: Removes one Fear, Polymorph, or Sleep effect.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Removes one Fear, Polymorph, or Sleep effect."
+  },
+  {
+   "source": "item",
+   "id": 18511,
+   "text": "Equip: You have a 2% chance when struck in combat of increasing your chance to dodge by 20% for 6 sec or until you dodge.",
+   "trigger": "struck",
+   "effect": "other",
+   "pattern": "Equip: You have a N% chance when struck in combat of increasing your chance to dodge by N% for N sec or until you dodge."
+  },
+  {
+   "source": "item",
+   "id": 18538,
+   "text": "Chance on hit: Delivers a devastating blow for 240 to 301 damage and reduces the effectiveness of any healing by 20% for 8 sec.",
+   "trigger": "melee-hit",
+   "effect": "heal",
+   "pattern": "Chance on hit: Delivers a devastating blow for N to N damage and reduces the effectiveness of any healing by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 18582,
+   "text": "Equip: Consumed by the fury of Illidan: 1400 Attack Power bonus versus Demons. 20% bonus chance to hit. 30% melee haste.",
+   "trigger": "equip",
+   "effect": "other",
+   "pattern": "Equip: Consumed by the fury of Illidan: N Attack Power bonus versus Demons. N% bonus chance to hit. N% melee haste."
+  },
+  {
+   "source": "item",
+   "id": 18582,
+   "text": "Use: Detaches the twin blades, forming two separate warglaives.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Detaches the twin blades, forming two separate warglaives."
+  },
+  {
+   "source": "item",
+   "id": 18583,
+   "text": "Use: Connects the twin warglaives of Azzinoth, forming the Twin Blades of Azzinoth.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Connects the twin warglaives of Azzinoth, forming the Twin Blades of Azzinoth."
+  },
+  {
+   "source": "item",
+   "id": 18608,
+   "text": "Use: Calls forth Anathema.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Calls forth Anathema."
+  },
+  {
+   "source": "item",
+   "id": 18608,
+   "text": "Equip: Increases the critical effect chance of your Holy spells by 2%.",
+   "trigger": "equip",
+   "effect": "stat-or-aura",
+   "pattern": "Equip: Increases the critical effect chance of your SCHOOL spells by N%."
+  },
+  {
+   "source": "item",
+   "id": 18609,
+   "text": "Use: Calls forth Benediction.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Calls forth Benediction."
+  },
+  {
+   "source": "item",
+   "id": 18634,
+   "text": "Use: Reflects Frost spells back at their caster for 5 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Reflects SCHOOL spells back at their caster for N sec."
+  },
+  {
+   "source": "item",
+   "id": 18815,
+   "text": "Equip: When struck in combat inflicts 13 Fire damage to the attacker.",
+   "trigger": "struck",
+   "effect": "damage",
+   "pattern": "Equip: When struck in combat inflicts N SCHOOL damage to the attacker."
+  },
+  {
+   "source": "item",
+   "id": 18834,
+   "text": "Use: Dispels all types of crowd control effects.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Dispels all types of crowd control effects."
+  },
+  {
+   "source": "item",
+   "id": 18984,
+   "text": "Use: Rips the dimensional walls asunder and transports you to Everlook in Winterspring.   There are technical problems that sometimes occur, but that's what Goblin Engineering is all about!",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Rips the dimensional walls asunder and transports you to Everlook in Winterspring. There are technical problems that sometimes occur, but that's what Goblin Engineering is all about!"
+  },
+  {
+   "source": "item",
+   "id": 18986,
+   "text": "Use: Safely transport yourself to Gadgetzan in Tanaris!    Emphasis on Safe!   Yup, nothing bad could ever happen while using this device!",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Safely transport yourself to Gadgetzan in Tanaris! Emphasis on Safe! Yup, nothing bad could ever happen while using this device!"
+  },
+  {
+   "source": "item",
+   "id": 19019,
+   "text": "Chance on hit: Blasts your enemy with lightning, dealing 300 Nature damage and then jumping to additional nearby enemies.  Each jump reduces that victim's Nature resistance by 25. Affects 5 targets. Your primary target is also consumed by a cyclone, slowing its attack speed by 20% for 12 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts your enemy with lightning, dealing N SCHOOL damage and then jumping to additional nearby enemies. Each jump reduces that victim's SCHOOL resistance by N. Affects N targets. Your primary target is also consumed by a cyclone, slowing its attack speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19138,
+   "text": "Use: Combine the Band of Sulfuras with a Sulfuron Ingot to shape the ring into its true form. Requires the Black Forge.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Combine the Band of Sulfuras with a Sulfuron Ingot to shape the ring into its true form. Requires the Black Forge."
+  },
+  {
+   "source": "item",
+   "id": 19141,
+   "text": "Use: Removes one Bleed effect.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Removes one Bleed effect."
+  },
+  {
+   "source": "item",
+   "id": 19166,
+   "text": "Chance on hit: Reduce your threat to the current target making them less likely to attack you.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Reduce your threat to the current target making them less likely to attack you."
+  },
+  {
+   "source": "item",
+   "id": 19169,
+   "text": "Chance on hit: Spell damage taken by target increased by 15% for 5 sec.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Spell damage taken by target increased by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19287,
+   "text": "Equip: Sometimes heals bearer of 120 to 181 damage when damaging an enemy in melee.",
+   "trigger": "equip",
+   "effect": "heal",
+   "pattern": "Equip: Sometimes heals bearer of N to N damage when damaging an enemy in melee."
+  },
+  {
+   "source": "item",
+   "id": 19288,
+   "text": "Equip: 2% chance on successful spellcast to allow 100% of your Mana regeneration to continue while casting for 15 sec.",
+   "trigger": "equip",
+   "effect": "other",
+   "pattern": "Equip: N% chance on successful spellcast to allow N% of your POWER regeneration to continue while casting for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19289,
+   "text": "Equip: Chance to strike your melee target with lightning for 200 to 301 Nature damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to strike your melee target with lightning for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 19290,
+   "text": "Equip: Gives the wearer a 10% chance of being able to resurrect with 20% health and mana.",
+   "trigger": "equip",
+   "effect": "heal",
+   "pattern": "Equip: Gives the wearer a N% chance of being able to resurrect with N% health and POWER."
+  },
+  {
+   "source": "item",
+   "id": 19323,
+   "text": "Chance on hit: Stuns target for 1 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Stuns target for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19334,
+   "text": "Chance on hit: Increases Strength by 300 for 8 sec.",
+   "trigger": "melee-hit",
+   "effect": "stat-or-aura",
+   "pattern": "Chance on hit: Increases STAT by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19336,
+   "text": "Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 185 to 216 damage to enemies near the target.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Infuses you with SCHOOL POWER, causing your next SCHOOL Shot fired within N sec to detonate at the target. The SCHOOL Detonation will deal N to N damage to enemies near the target."
+  },
+  {
+   "source": "item",
+   "id": 19339,
+   "text": "Use: Quickens the mind, increasing the Mage's casting speed by 33% for 20 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Quickens the mind, increasing the Mage's casting speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19340,
+   "text": "Use: Decreases the mana cost of all Druid shapeshifting forms by 100% for 20 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Decreases the POWER cost of all Druid shapeshifting forms by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19341,
+   "text": "Use: Heals yourself for 15% of your maximum health, and increases your maximum health by 15% for 20 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Heals yourself for N% of your maximum health, and increases your maximum health by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19342,
+   "text": "Use: Increases the chance to apply Rogue poisons to your target by 30% for 20 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases the chance to apply Rogue poisons to your target by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19343,
+   "text": "Use: Energizes a Paladin with light, increasing melee attack speed by 25% and spell casting speed by 33% for 20 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Energizes a Paladin with light, increasing melee attack speed by N% and spell casting speed by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19344,
+   "text": "Use: Aligns the Shaman with nature, increasing spell damage by 20%, improving heal effects by 20%, and increasing mana cost of spells by 20% for 20 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Aligns the Shaman with nature, increasing spell damage by N%, improving heal effects by N%, and increasing POWER cost of spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19345,
+   "text": "Use: Increases armor by 500, and heals 35 damage every time you take ranged or melee damage for 20 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Increases armor by N, and heals N damage every time you take ranged or melee damage for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19613,
+   "text": "Equip: Increases the critical hit chance of Wrath and Starfire by 2%.",
+   "trigger": "equip",
+   "effect": "stat-or-aura",
+   "pattern": "Equip: Increases the critical hit chance of Wrath and Starfire by N%."
+  },
+  {
+   "source": "set",
+   "id": 19613,
+   "text": "Increases the critical hit chance of your Starfire spell 3%.",
+   "trigger": "other",
+   "effect": "stat-or-aura",
+   "pattern": "Increases the critical hit chance of your Starfire spell N%."
+  },
+  {
+   "source": "item",
+   "id": 19874,
+   "text": "Equip: Chance to decapitate the target on a melee swing, causing 452 to 677 damage.",
+   "trigger": "equip",
+   "effect": "damage",
+   "pattern": "Equip: Chance to decapitate the target on a melee swing, causing N to N damage."
+  },
+  {
+   "source": "item",
+   "id": 19901,
+   "text": "Chance on hit: Slices the enemy for 72 to 97 Nature damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Slices the enemy for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 19908,
+   "text": "Chance on hit: Blasts the enemy with poison for 63 to 94 Nature damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts the enemy with poison for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 19947,
+   "text": "Use: Increases the chance to hit with spells by 10% for 15 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases the chance to hit with spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19948,
+   "text": "Use: Increases your armor by 2000 and defense skill by 30 for 20 sec. Every time you take melee or ranged damage, this bonus is reduced by 200 armor and 3 defense.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases your armor by N and defense skill by N for N sec. Every time you take melee or ranged damage, this bonus is reduced by N armor and N defense."
+  },
+  {
+   "source": "item",
+   "id": 19949,
+   "text": "Use: Increases your melee and ranged damage by 40 for 20 sec. Every time you hit a target, this bonus is reduced by 2.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases your melee and ranged damage by N for N sec. Every time you hit a target, this bonus is reduced by N."
+  },
+  {
+   "source": "item",
+   "id": 19950,
+   "text": "Use: Increases your spell damage by up to 204 and your healing by up to 408 for 20 sec. Every time you cast a spell, the bonus is reduced by 17 spell damage and 34 healing.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Increases your spell damage by up to N and your healing by up to N for N sec. Every time you cast a spell, the bonus is reduced by N spell damage and N healing."
+  },
+  {
+   "source": "item",
+   "id": 19951,
+   "text": "Use: Instantly increases your rage by 30.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Instantly increases your POWER by N."
+  },
+  {
+   "source": "item",
+   "id": 19952,
+   "text": "Use: Increases the critical hit chance of Holy spells by 10% for 15 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases the critical hit chance of SCHOOL spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19953,
+   "text": "Use: Instantly clears the cooldowns of Aimed Shot, Multishot, Volley, and Arcane Shot.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Instantly clears the cooldowns of Aimed Shot, Multishot, Volley, and SCHOOL Shot."
+  },
+  {
+   "source": "item",
+   "id": 19954,
+   "text": "Use: Instantly increases your energy by 60.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Instantly increases your POWER by N."
+  },
+  {
+   "source": "item",
+   "id": 19955,
+   "text": "Use: Reduces the casting time of your Healing Touch spells by 40%, and reduces the mana cost of your healing spells by 5% for 15 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Reduces the casting time of your Healing Touch spells by N%, and reduces the POWER cost of your healing spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19956,
+   "text": "Use: Increases the damage dealt by your Lightning Shield spell by 100% for 20 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases the damage dealt by your Lightning Shield spell by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19957,
+   "text": "Use: Increases the critical hit chance of your Destruction spells by 10% for 20 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases the critical hit chance of your Destruction spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19958,
+   "text": "Use: Reduces the casting time of your Greater Heal spells by 40%, and reduces the mana cost of your healing spells by 5% for 15 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Reduces the casting time of your Greater Heal spells by N%, and reduces the POWER cost of your healing spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19959,
+   "text": "Use: Increases the critical hit chance of your Arcane spells by 5%, and increases the critical hit damage of your Arcane spells by 50% for 20 sec.",
+   "trigger": "use",
+   "effect": "damage",
+   "pattern": "Use: Increases the critical hit chance of your SCHOOL spells by N%, and increases the critical hit damage of your SCHOOL spells by N% for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19979,
+   "text": "Use: Turns you into a fish giving water breath and increasing your movement speed, but attacking or casting while in this form breaks the effect.  Does not work out of water or at the water's surface.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Turns you into a fish giving water breath and increasing your movement speed, but attacking or casting while in this form breaks the effect. Does not work out of water or at the water's surface."
+  },
+  {
+   "source": "item",
+   "id": 19990,
+   "text": "Use: Increases healing done by spells and effects by up to 190 for 20 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Increases healing done by spells and effects by up to N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 19991,
+   "text": "Use: Increases your attack power by 150 and your chance to hit by 2%.  Effect lasts for 20 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases your attack power by N and your chance to hit by N%. Effect lasts for N sec."
+  },
+  {
+   "source": "item",
+   "id": 20006,
+   "text": "Equip: Increases the critical effect chance of your Holy spells by 1%.",
+   "trigger": "equip",
+   "effect": "stat-or-aura",
+   "pattern": "Equip: Increases the critical effect chance of your SCHOOL spells by N%."
+  },
+  {
+   "source": "item",
+   "id": 20035,
+   "text": "Equip: Your Frostbolt spells have a 6% chance to restore 50 mana when cast.",
+   "trigger": "equip",
+   "effect": "resource",
+   "pattern": "Equip: Your Frostbolt spells have a N% chance to restore N POWER when cast."
+  },
+  {
+   "source": "item",
+   "id": 20036,
+   "text": "Use: Restores 1 to 501 mana and increases the damage of your next Fire spell by up to 100.  Effect lasts for 60 sec.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N to N POWER and increases the damage of your next SCHOOL spell by up to N. Effect lasts for N sec."
+  },
+  {
+   "source": "item",
+   "id": 20130,
+   "text": "Use: Restores 9 health every 5 sec and increases your Strength by 75.  Lasts 60 sec.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N health every N sec and increases your STAT by N. Lasts N sec."
+  },
+  {
+   "source": "item",
+   "id": 20503,
+   "text": "Use: Summons a Mana Spring Totem with 5 health at the feet of the caster for 24 sec that restores 27 mana every 2 seconds to group members within 20 yards.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Summons a POWER Spring Totem with N health at the feet of the caster for N sec that restores N POWER every N seconds to group members within N yards."
+  },
+  {
+   "source": "item",
+   "id": 20512,
+   "text": "Use: Increases your critical strike chance with spells and melee attacks by 3%.  Lasts 25 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases your critical strike chance with spells and melee attacks by N%. Lasts N sec."
+  },
+  {
+   "source": "item",
+   "id": 20525,
+   "text": "Use: Restores 400 mana over 10 sec.",
+   "trigger": "use",
+   "effect": "resource",
+   "pattern": "Use: Restores N POWER over N sec."
+  },
+  {
+   "source": "item",
+   "id": 20534,
+   "text": "Use: Casts your Summon Voidwalker spell with no mana or Soul Shard requirements.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Casts your Summon Voidwalker spell with no POWER or Soul Shard requirements."
+  },
+  {
+   "source": "item",
+   "id": 20578,
+   "text": "Chance on hit: Blasts the enemy with acid for 87 to 106 Nature damage.",
+   "trigger": "melee-hit",
+   "effect": "damage",
+   "pattern": "Chance on hit: Blasts the enemy with acid for N to N SCHOOL damage."
+  },
+  {
+   "source": "item",
+   "id": 20636,
+   "text": "Use: Increases healing done by magical spells and effects by up to 350 for 15 sec.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Increases healing done by magical spells and effects by up to N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 21128,
+   "text": "Equip: Gives a chance when your harmful spells land to reduce the magical resistances of your spell targets by 50 for 8 sec.",
+   "trigger": "spell",
+   "effect": "other",
+   "pattern": "Equip: Gives a chance when your harmful spells land to reduce the magical resistances of your spell targets by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 21134,
+   "text": "Chance on hit: Disorients the target, causing it to wander aimlessly for up to 3 sec.",
+   "trigger": "melee-hit",
+   "effect": "other",
+   "pattern": "Chance on hit: Disorients the target, causing it to wander aimlessly for up to N sec."
+  },
+  {
+   "source": "item",
+   "id": 21180,
+   "text": "Use: Increases your melee and ranged attack power by 280.  Effect lasts for 20 sec.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Increases your melee and ranged attack power by N. Effect lasts for N sec."
+  },
+  {
+   "source": "item",
+   "id": 21181,
+   "text": "Use: Reduces your threat to enemy targets within 30 yards, making them less likely to attack you.",
+   "trigger": "use",
+   "effect": "stat-or-aura",
+   "pattern": "Use: Reduces your threat to enemy targets within N yards, making them less likely to attack you."
+  },
+  {
+   "source": "item",
+   "id": 21190,
+   "text": "Equip: Gives a chance when your harmful spells land to increase the damage of your spells and effects by 132 for 10 sec.",
+   "trigger": "spell",
+   "effect": "damage",
+   "pattern": "Equip: Gives a chance when your harmful spells land to increase the damage of your spells and effects by N for N sec."
+  },
+  {
+   "source": "item",
+   "id": 21325,
+   "text": "Use: Summons a mechanical Greench that will protect you for 600 sec.",
+   "trigger": "use",
+   "effect": "other",
+   "pattern": "Use: Summons a mechanical Greench that will protect you for N sec."
+  },
+  {
+   "source": "item",
+   "id": 21326,
+   "text": "Use: Calls forth a Timbermaw Ancestor to fight at your side and heal you.",
+   "trigger": "use",
+   "effect": "heal",
+   "pattern": "Use: Calls forth a Timbermaw Ancestor to fight at your side and heal you."
+  },
+  {
+   "source": "set",
+   "id": 21344,
+   "text": "Grants +5% increased spell hit chance for 20 sec when one of your spells is resisted.",
+   "trigger": "spell",
+   "effect": "stat-or-aura",
+   "pattern": "Grants +N% increased spell hit chance for N sec when one of your spells is resisted."
+  },
+  {
+   "source": "set",
+   "id": 21348,
+   "text": "20% chance that your heals on others will also heal you 10% of the amount healed.",
+   "trigger": "other",
+   "effect": "heal",
+   "pattern": "N% chance that your heals on others will also heal you N% of the amount healed."
+  }
+ ]
+}

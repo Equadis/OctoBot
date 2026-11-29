@@ -62,6 +62,20 @@ export function parseTimedEquipmentTooltip(raw){
  if(/^Use: Your pet's next attack is guaranteed to critically strike if that attack is capable of striking critically\.$/i.test(s)){
   return {trigger:'use',effect:{kind:'aura',recipient:'companion',modifiers:[],guaranteedCrit:{}}};
  }
+ // Recurring shapes (M6 batch 3). Each maps onto an effect kind the equipment runtime already executes. What the text does not
+ // state (damage school, tick interval, leech basis) is flagged `requires*` and must be supplied per request, never defaulted.
+ m=s.match(/^Use: Absorbs (\d+)(?: to (\d+))? (Fire|Frost|Nature|Shadow|Arcane|Holy|physical) damage\. Lasts (\d+) sec\.?$/i);
+ if(m)return {trigger:'use',effect:{kind:'absorb',min:+m[1],max:+(m[2]??m[1]),durationMs:+m[4]*1000,schools:[m[3].toLowerCase()]}};
+ m=s.match(/^Use: Restores (\d+) (health|mana|energy|rage) every (\d+) sec for (\d+) sec\.?$/i);
+ if(m&&+m[4]%+m[3]===0)return {trigger:'use',effect:{kind:'periodic-restore',resource:m[2].toLowerCase(),amount:+m[1],intervalMs:+m[3]*1000,durationMs:+m[4]*1000}};
+ m=s.match(/^Chance on hit: (?:Wounds the target for|Delivers a fatal wound for) (\d+)(?: to (\d+))? damage\.?$/i);
+ if(m)return {trigger:'landed',eligibility:'melee',effect:{kind:'damage',min:+m[1],max:+(m[2]??m[1]),requiresSchool:true}};
+ m=s.match(/^Chance on hit: Steals (\d+) to (\d+) life from target enemy\.?$/i);
+ if(m)return {trigger:'landed',eligibility:'melee',effect:{kind:'damage',min:+m[1],max:+m[2],requiresSchool:true,requiresLeech:true}};
+ m=s.match(/^Chance on hit: (?:Wounds the target causing them to bleed for|Corrupts the target, causing) (\d+) damage over (\d+) sec\.?$/i);
+ if(m)return {trigger:'landed',eligibility:'melee',effect:{kind:'periodic-damage',min:+m[1],max:+m[1],durationMs:+m[2]*1000,totalOverDuration:true,requiresSchool:true,requiresInterval:true}};
+ m=s.match(/^Chance on hit: Hurls a fiery ball that causes (\d+)(?: to (\d+))? (Fire) damage and an additional (\d+) damage over (\d+) sec\.?$/i);
+ if(m)return {trigger:'landed',eligibility:'melee',effect:{kind:'compound',effects:[{kind:'damage',min:+m[1],max:+(m[2]??m[1]),school:'fire'},{kind:'periodic-damage',min:+m[4],max:+m[4],school:'fire',durationMs:+m[5]*1000,totalOverDuration:true,requiresInterval:true}]}};
  return null;
 }
 export function compileEquipmentTooltips(gear,build,requests=[],{preserveItemCooldown=false}={}){
@@ -84,6 +98,12 @@ export function compileEquipmentTooltips(gear,build,requests=[],{preserveItemCoo
    if(effect.kind==='compound')return {...effect,effects:effect.effects.map(compileEffect)};
    if(['damage','periodic-damage'].includes(effect.kind)){
     if(effect.requiresSchool){effect.school=r.school;delete effect.requiresSchool;}
+    if(effect.requiresInterval){
+     // the text gives a total over a duration; the tick interval is not stated and must be supplied
+     if(!Number.isSafeInteger(r.intervalMs)||r.intervalMs<1||effect.durationMs%r.intervalMs!==0)throw Error('Explicit tick interval that divides the duration required');
+     const ticks=effect.durationMs/r.intervalMs;effect.min=effect.min/ticks;effect.max=effect.max/ticks;effect.intervalMs=r.intervalMs;
+     delete effect.requiresInterval;delete effect.totalOverDuration;
+    }
     if(effect.requiresLeech){
      if(!['effective','post-mitigation'].includes(r.leechBasis))throw Error('Explicit leech basis required');
      effect.leech={basis:r.leechBasis,fraction:1};

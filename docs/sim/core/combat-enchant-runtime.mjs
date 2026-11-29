@@ -1,6 +1,8 @@
 import {ppmChance} from './combat-proc-rates.mjs';
 import {ENCHANTS,validEnchant,enchantAvailable} from './equipment-options.mjs';
 const known=new Set(['crusader','lifestealing','fiery_weapon','fiery_blaze','elemental_slayer']);
+/** Event enchant families the runtime can compile (each still needs an explicit rate, magnitude and provenance policy). */
+export const SUPPORTED_ENCHANT_FAMILIES=[...known];
 export function compileEnchantProcs(build,gear,policies={},snapshot=null){
  const result=[];
  for(const [slot,p] of Object.entries(policies)){
