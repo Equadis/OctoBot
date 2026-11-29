@@ -39926,7 +39926,9 @@
     ]
    },
    "combatHookFiles": [],
-   "existingTestFiles": [],
+   "existingTestFiles": [
+    "tests/sim/rogue-validation.test.mjs"
+   ],
    "verifiedCombatTest": null,
    "abilityLedger": null,
    "combatVerification": {
@@ -40647,6 +40649,7 @@
     "tests/sim/combat-rogue-cooldowns.test.mjs",
     "tests/sim/combat-scoped-equipment.test.mjs",
     "tests/sim/combat-shapeshift.test.mjs",
+    "tests/sim/combat-shift-rotation.test.mjs",
     "tests/sim/combat-swing-charges.test.mjs",
     "tests/sim/combat-talent-triggers.test.mjs",
     "tests/sim/combat-warlock-channels.test.mjs",
@@ -40658,6 +40661,7 @@
     "tests/sim/mvp-talent-sheet.test.mjs",
     "tests/sim/presentation.test.mjs",
     "tests/sim/reference-parity.test.mjs",
+    "tests/sim/rogue-validation.test.mjs",
     "tests/sim/talent-hook-verification.test.mjs",
     "tests/sim/talent-integration.test.mjs",
     "tests/sim/talents.test.mjs"
@@ -40769,6 +40773,7 @@
     "tests/sim/combat-dynamic-outcomes.test.mjs",
     "tests/sim/combat-equipment-runtime.test.mjs",
     "tests/sim/combat-shapeshift.test.mjs",
+    "tests/sim/combat-shift-rotation.test.mjs",
     "tests/sim/configuration.test.mjs",
     "tests/sim/equipment-options.test.mjs",
     "tests/sim/items.test.mjs",
@@ -53132,6 +53137,7 @@
    ],
    "existingTestFiles": [
     "tests/sim/combat-shapeshift.test.mjs",
+    "tests/sim/combat-shift-rotation.test.mjs",
     "tests/sim/talent-hook-verification.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)",
@@ -57128,7 +57134,8 @@
    ],
    "existingTestFiles": [
     "tests/sim/combat-powershift.test.mjs",
-    "tests/sim/combat-shapeshift.test.mjs"
+    "tests/sim/combat-shapeshift.test.mjs",
+    "tests/sim/combat-shift-rotation.test.mjs"
    ],
    "verifiedCombatTest": "tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)",
    "abilityLedger": null,
