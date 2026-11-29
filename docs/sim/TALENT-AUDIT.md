@@ -27,24 +27,24 @@ A talent whose rules are all ability-scoped is also compiled with and without th
 | Classification | Talents |
 |---|---|
 | Conflicting or disputed | 0 |
-| Verified and functioning | 100 |
-| Implemented but unverified | 157 |
+| Verified and functioning | 101 |
+| Implemented but unverified | 158 |
 | Partially implemented | 61 |
-| Missing implementation | 158 |
+| Missing implementation | 156 |
 | Total | 476 |
 
-1 talents carry a disputed-source hint; 0 have a data-structure issue; 125 use spell IDs in the custom range (40000 and above); 244 reach combat input.
+1 talents carry a disputed-source hint; 0 have a data-structure issue; 125 use spell IDs in the custom range (40000 and above); 246 reach combat input.
 
 ## Per-class coverage
 
 | Class | Talents | Verified | Unverified | Partial | Missing | Reach combat input | Hard-wired combat hooks | Talents with pending rules |
 |---|---|---|---|---|---|---|---|---|
-| warrior | 54 | 6 | 19 | 8 | 21 | 23 | 5 | 23 |
+| warrior | 54 | 7 | 19 | 8 | 20 | 24 | 6 | 22 |
 | paladin | 49 | 10 | 18 | 6 | 15 | 20 | 9 | 16 |
 | hunter | 55 | 8 | 28 | 6 | 13 | 34 | 15 | 24 |
 | rogue | 56 | 10 | 13 | 11 | 22 | 21 | 5 | 34 |
 | priest | 52 | 12 | 16 | 5 | 19 | 30 | 10 | 20 |
-| shaman | 49 | 13 | 15 | 7 | 14 | 27 | 10 | 16 |
+| shaman | 49 | 13 | 16 | 7 | 13 | 28 | 11 | 16 |
 | mage | 55 | 12 | 20 | 3 | 20 | 32 | 14 | 25 |
 | warlock | 52 | 13 | 15 | 6 | 18 | 25 | 9 | 18 |
 | druid | 54 | 16 | 13 | 9 | 16 | 32 | 10 | 19 |
@@ -61,13 +61,13 @@ A second view of the same 476 talents. It never changes the classification above
 | Outside DPS scope, deferred role | 39 |
 | Total | 476 |
 
-DPS-scope implementation view over 413 talents: 100 verified, 174 implemented but unverified, 43 partial, 96 missing. Validated against OctoWoW: 0.
+DPS-scope implementation view over 413 talents: 101 verified, 175 implemented but unverified, 43 partial, 94 missing. Validated against OctoWoW: 0.
 
 ## Integrity flags (talents affected)
 
 | Flag | Talents | Meaning |
 |---|---|---|
-| pending-rule | 195 | A rule is declared pending in the audit data: the mechanic is not implemented |
+| pending-rule | 194 | A rule is declared pending in the audit data: the mechanic is not implemented |
 | unattached-scope | 45 | The rule's scope matches no ability profile, so it can never be applied |
 | recorded-not-computed | 46 | The stat is recorded but never read by the ability calculator |
 | rule-effect-not-observed | 0 | A sheet-type rule produced no observable change |
@@ -77,7 +77,7 @@ DPS-scope implementation view over 413 talents: 100 verified, 174 implemented bu
 | planner-estimate-only | 39 | Applied in ability estimates only for abilities with no compiled combat rank |
 | prerequisite-in-same-or-higher-tier | 8 | The prerequisite sits in the same or a higher tier than the talent (an OctoWoW layout feature; acyclic and enforced by validateTalents) |
 | scaling-non-monotonic | 0 | Observed effect does not grow with rank |
-| no-combat-hook | 389 | No combat module reads this talent by ID |
+| no-combat-hook | 387 | No combat module reads this talent by ID |
 | scaling-differs-from-parameter | 0 | Observed scaling differs from the published per-rank parameter |
 | custom-id-range | 125 | Spell IDs in the custom OctoWoW range: no vanilla reference |
 | disputed-hint | 1 | Notes mention a conflict or disputed source |
@@ -131,6 +131,7 @@ DPS-scope implementation view over 413 talents: 100 verified, 174 implemented bu
 - Talent 22: tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)
 - Talent 30: tests/sim/talent-hook-verification.test.mjs (Shatter: compiled non-physical damage gains the published frozen-target critical chance at every rank)
 - Talent 101: tests/sim/combat-talent-triggers.test.mjs (Enrage: a landed critical hit against the owner applies the published melee damage bonus per rank for 8 s, refreshes, and expires; the class runtime calls the trigger)
+- Talent 107: tests/sim/combat-swing-charges.test.mjs (Flurry, warrior: a melee crit grants the published attack speed for 3 swings at every rank; one automatic swing consumed each, the granting swing is not consumed, abilities and equipment procs do not consume; the expiry is an explicit input because the description states none)
 - Talent 147: tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)
 - Talent 222: tests/sim/talent-hook-verification.test.mjs (Elemental Devastation: owner landed melee crit grants the published spell hit per rank for 10 s, then expires; other events do nothing)
 - Talent 245: tests/sim/talent-hook-verification.test.mjs (Improved Water Shield: mana every 5 s and regeneration bonus per charge at every rank equal the published values, with the shield active only)
@@ -196,7 +197,7 @@ DPS-scope implementation view over 413 talents: 100 verified, 174 implemented bu
 | Death Wish (104, 1) | T4 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook |
 | Improved Execute (105, 2) | T4 | partial | sheet, ability x1 | Implemented but unverified | no-combat-hook |
 | Improved Berserker Rage (106, 2) | T5 | partial | sheet | Missing implementation | pending-rule, recorded-not-computed, no-combat-hook |
-| Flurry (107, 5) | T5, needs Death Wish 1 | partial | sheet | Missing implementation | pending-rule, no-combat-hook |
+| Flurry (107, 5) | T5, needs Death Wish 1 | partial | sheet, hook | Verified and functioning | - |
 | Blood Drinker (108, 3) | T5, needs Enrage 5 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook, custom-id-range |
 | Bloodthirst (109, 1) | T6 | proc-or-conditional | sheet | Missing implementation | pending-rule, conditional-not-modelled, no-combat-hook |
 
@@ -541,7 +542,7 @@ DPS-scope implementation view over 413 talents: 100 verified, 174 implemented bu
 | Calming Winds (257, 3) | T2 | partial | sheet, ability x2 | Implemented but unverified | no-combat-hook, custom-id-range |
 | Lightning Strike (258, 1) | T2, needs Stable Shields 3 | proc-or-conditional | sheet, hook | Implemented but unverified | pending-rule, conditional-not-modelled, custom-id-range |
 | Ancestral Guardian (259, 3) | T2 | sheet | sheet | Implemented but unverified | sheet-only, no-combat-hook, custom-id-range |
-| Flurry (260, 5) | T3, needs Thundering Strikes 5 | partial | sheet | Missing implementation | pending-rule, no-combat-hook |
+| Flurry (260, 5) | T3, needs Thundering Strikes 5 | partial | sheet, hook | Implemented but unverified | pending-rule |
 | Spirit Armor (261, 2) | T3 | partial | sheet | Partially implemented | unattached-scope, sheet-only, no-combat-hook, custom-id-range |
 | Enhancing Totems (262, 2) | T4 | partial | sheet, ability x1 | Partially implemented | unattached-scope, sheet-only, no-combat-hook |
 | Elemental Weapons (263, 3) | T4 | partial | sheet, hook | Implemented but unverified | pending-rule |

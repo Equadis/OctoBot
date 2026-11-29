@@ -12,25 +12,25 @@
     "Protection"
    ],
    "byClassification": {
-    "verified-functioning": 6,
-    "missing": 21,
+    "verified-functioning": 7,
+    "missing": 20,
     "implemented-unverified": 19,
     "partial": 8
    },
    "byFlag": {
-    "no-combat-hook": 49,
+    "no-combat-hook": 48,
     "unattached-scope": 5,
     "recorded-not-computed": 7,
     "sheet-only": 5,
-    "pending-rule": 23,
+    "pending-rule": 22,
     "conditional-not-modelled": 16,
     "custom-id-range": 13,
     "planner-estimate-only": 5,
     "prerequisite-in-same-or-higher-tier": 1
    },
-   "reachesCombat": 23,
-   "withHook": 5,
-   "pendingTalents": 23
+   "reachesCombat": 24,
+   "withHook": 6,
+   "pendingTalents": 22
   },
   "paladin": {
    "talents": 49,
@@ -152,12 +152,12 @@
    ],
    "byClassification": {
     "verified-functioning": 13,
-    "missing": 14,
-    "implemented-unverified": 15,
+    "missing": 13,
+    "implemented-unverified": 16,
     "partial": 7
    },
    "byFlag": {
-    "no-combat-hook": 39,
+    "no-combat-hook": 38,
     "recorded-not-computed": 7,
     "unattached-scope": 4,
     "pending-rule": 16,
@@ -166,8 +166,8 @@
     "sheet-only": 4,
     "planner-estimate-only": 4
    },
-   "reachesCombat": 27,
-   "withHook": 10,
+   "reachesCombat": 28,
+   "withHook": 11,
    "pendingTalents": 16
   },
   "mage": {
@@ -268,10 +268,10 @@
   "inDpsScope": 386,
   "dpsDenominator": 413,
   "dpsView": {
-   "verified": 100,
-   "unverified": 174,
+   "verified": 101,
+   "unverified": 175,
    "partial": 43,
-   "missing": 96,
+   "missing": 94,
    "conflicting": 0
   },
   "validatedAgainstOctoWoW": 0
@@ -3958,7 +3958,7 @@
      "stat": null,
      "scope": null,
      "note": "Flurry is a three-swing proc, not permanent attack speed",
-     "state": "pending"
+     "state": "applied-combat-hook"
     }
    ],
    "observed": {
@@ -3997,15 +3997,18 @@
      "option outdoors=Unspecified"
     ]
    },
-   "combatHookFiles": [],
+   "combatHookFiles": [
+    "docs/sim/core/combat-talent-triggers.mjs"
+   ],
    "existingTestFiles": [
     "tests/sim/combat-buff-runtime.test.mjs",
     "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-class-runtime.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs",
+    "tests/sim/combat-swing-charges.test.mjs",
     "tests/sim/rotation-expansion.test.mjs"
    ],
-   "verifiedCombatTest": null,
+   "verifiedCombatTest": "tests/sim/combat-swing-charges.test.mjs (Flurry, warrior: a melee crit grants the published attack speed for 3 swings at every rank; one automatic swing consumed each, the granting swing is not consumed, abilities and equipment procs do not consume; the expiry is an explicit input because the description states none)",
    "abilityLedger": null,
    "combatVerification": {
     "status": "inconclusive",
@@ -4017,18 +4020,15 @@
    "scope": {
     "status": "in-dps-scope",
     "kinds": [],
-    "dpsRemainingRules": 1,
+    "dpsRemainingRules": 0,
     "outOfScopeRules": 0,
-    "dpsClassification": "missing",
+    "dpsClassification": "verified-functioning",
     "reasons": []
    },
-   "reachesCombatInput": false,
-   "classification": "missing",
+   "reachesCombatInput": true,
+   "classification": "verified-functioning",
    "disputedHint": false,
-   "flags": [
-    "pending-rule",
-    "no-combat-hook"
-   ]
+   "flags": []
   },
   {
    "classId": "warrior",
@@ -35590,12 +35590,15 @@
      "option outdoors=Unspecified"
     ]
    },
-   "combatHookFiles": [],
+   "combatHookFiles": [
+    "docs/sim/core/combat-talent-triggers.mjs"
+   ],
    "existingTestFiles": [
     "tests/sim/combat-buff-runtime.test.mjs",
     "tests/sim/combat-capture-pipeline.test.mjs",
     "tests/sim/combat-class-runtime.test.mjs",
     "tests/sim/combat-rank-compiler.test.mjs",
+    "tests/sim/combat-swing-charges.test.mjs",
     "tests/sim/rotation-expansion.test.mjs"
    ],
    "verifiedCombatTest": null,
@@ -35612,15 +35615,14 @@
     "kinds": [],
     "dpsRemainingRules": 1,
     "outOfScopeRules": 0,
-    "dpsClassification": "missing",
+    "dpsClassification": "implemented-unverified",
     "reasons": []
    },
-   "reachesCombatInput": false,
-   "classification": "missing",
+   "reachesCombatInput": true,
+   "classification": "implemented-unverified",
    "disputedHint": false,
    "flags": [
-    "pending-rule",
-    "no-combat-hook"
+    "pending-rule"
    ]
   },
   {
@@ -40645,6 +40647,7 @@
     "tests/sim/combat-rogue-cooldowns.test.mjs",
     "tests/sim/combat-scoped-equipment.test.mjs",
     "tests/sim/combat-shapeshift.test.mjs",
+    "tests/sim/combat-swing-charges.test.mjs",
     "tests/sim/combat-talent-triggers.test.mjs",
     "tests/sim/combat-warlock-channels.test.mjs",
     "tests/sim/equipment-layout.test.mjs",
@@ -41073,6 +41076,7 @@
    "existingTestFiles": [
     "tests/sim/combat-rank-compiler.test.mjs",
     "tests/sim/combat-rogue-cooldowns.test.mjs",
+    "tests/sim/combat-swing-charges.test.mjs",
     "tests/sim/combat-systems.test.mjs",
     "tests/sim/reference-parity.test.mjs",
     "tests/sim/talent-hook-verification.test.mjs"

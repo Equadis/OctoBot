@@ -34,6 +34,7 @@ const statRead=stat=>ABILITY_STATS_READ.has(stat)||ABILITY_STATS_READ.has(ABILIT
 // Talents whose combat behaviour is verified by a deterministic simulation test in this repository.
 // Each entry names the test that proves it. Add to this list only together with such a test.
 export const VERIFIED_COMBAT_HOOKS={
+ '107':'tests/sim/combat-swing-charges.test.mjs (Flurry, warrior: a melee crit grants the published attack speed for 3 swings at every rank; one automatic swing consumed each, the granting swing is not consumed, abilities and equipment procs do not consume; the expiry is an explicit input because the description states none)',
  '222':'tests/sim/talent-hook-verification.test.mjs (Elemental Devastation: owner landed melee crit grants the published spell hit per rank for 10 s, then expires; other events do nothing)',
  '381':'tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)',
  '382':'tests/sim/talent-hook-verification.test.mjs (Bestial Discipline: pet focus per tick and special cooldown at every rank equal the published values)',
