@@ -23,7 +23,7 @@ import {abilityKey} from '../../docs/sim/core/rotations/registry.mjs';
 import {validateTalents} from '../../docs/sim/core/talents.mjs';
 import {CLASS_OPTIONS} from '../../docs/sim/core/class-options.mjs';
 import {verifyTalentInCombat} from './combat-verification.mjs';
-import {classifyFinding,INTEGRATION_FIXES} from './talent-findings.mjs';
+import {classifyFinding,INTEGRATION_FIXES,findingScope,PENDING_SCOPE} from './talent-findings.mjs';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..','..');
 export const CLASSES=['warrior','paladin','hunter','rogue','priest','shaman','mage','warlock','druid'];
@@ -45,7 +45,14 @@ export const VERIFIED_COMBAT_HOOKS={
  '255':'tests/sim/talent-hook-verification.test.mjs (Stable Shields: charges and cooldown between activations at every rank for every shield)',
  '276':'tests/sim/combat-talent-triggers.test.mjs (Primal Fury: Bear Form melee crit Rage chance via the trigger framework and Cat Form combo point chance in the compiled Claw and Rake, at every rank)',
  '280':'tests/sim/combat-talent-triggers.test.mjs (Ancient Brutality: Bear Form dodge Rage per second for 5 s with a 9 s internal cooldown via the trigger framework, and Cat bleed tick Energy in the compiled Rake and Rip, at every rank)',
- '308':'tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: Powershift mana cost reduction at every rank; Powershift is the only shapeshift the engine casts)',
+ '15':'tests/sim/talent-hook-verification.test.mjs (Hot Streak: cast proc plan per rank and runtime stacking, 1 s per stack, five stacks, with the chance forced to 1)',
+ '347':'tests/sim/talent-hook-verification.test.mjs (Nightfall: cast proc plan per rank and runtime instant guaranteed Shadow Bolt, with the chance forced to 1; the duration is an explicit policy input)',
+ '22':'tests/sim/talent-hook-verification.test.mjs (Frostbite: Chill abilities that land freeze for 5 s with the published chance at every rank)',
+ '147':'tests/sim/talent-hook-verification.test.mjs (Improved Expose Armor: compiled armour reduction per combo point rises by the published percentage at every rank)',
+ '332':'tests/sim/talent-hook-verification.test.mjs (Improved Soul Fire: Soul Shard refund chance at every rank, +10% Fire damage for 30 s, Soul Fire only)',
+ '283':'tests/sim/combat-carnage.test.mjs (Carnage: Swipe and Savage Bite healing fraction at every rank, and Ferocious Bite refresh chance per combo point, refresh of the owner Rake and Rip, and the extra combo point, with an explicit tick-phase policy)',
+ '286':'tests/sim/combat-shapeshift.test.mjs (Furor: chance, 10 Rage on Bear and 40 Energy on Cat from the description, at every rank; caps and overflow; Powershift shares the same code)',
+ '308':'tests/sim/talent-hook-verification.test.mjs (Natural Shapeshifter: shapeshift mana reduction at every rank for Powershift and scripted shifts; also swept in tests/sim/combat-shapeshift.test.mjs)',
  '272':'tests/sim/talent-hook-verification.test.mjs (Open Wounds: compiled Rip damage multiplier and Claw per-owned-bleed bonus at every rank equal the published percentages)',
  '462':'tests/sim/talent-hook-verification.test.mjs (Redoubt: hit-triggered block chance, bonus, 10 s duration and 5 block charges at every rank equal the published values)',
  '468':'tests/sim/talent-hook-verification.test.mjs (Shield Specialization: block value factor, mana-on-block chance, 2% maximum mana and 5 s internal cooldown at every rank equal the published values)',
@@ -103,7 +110,9 @@ function scanHooks(id){
  const a=new RegExp(`talents\\??\\.?\\[\\s*['"\`]?${id}['"\`]?\\s*\\]`),b=new RegExp(`hunterRank\\(build,\\s*${id}\\b`);
  // A declarative spec in combat-talent-triggers.mjs names its talent as `talentId:<id>`.
  const c=new RegExp(`\\btalentId\\s*:\\s*${id}\\b`);
- return COMBAT_SOURCES.filter(([,text])=>a.test(text)||b.test(text)||c.test(text)).map(([f])=>f);
+ // combat-cast-procs.mjs reads ranks through selected(<id>).
+ const d=new RegExp(`\\bselected\\(\\s*${id}\\s*\\)`);
+ return COMBAT_SOURCES.filter(([,text])=>a.test(text)||b.test(text)||c.test(text)||d.test(text)).map(([f])=>f);
 }
 function scanTests(name,id){
  const quoted=[`'${name}'`,`"${name}"`,`\`${name}\``,name.replace(/'/g,'’')];
@@ -249,6 +258,20 @@ export function buildTalentAudit(){
    // Compiled-combat comparison: every rule is applied and the compiled action changed by exactly the published amount at every rank.
    if(cv.status==='confirmed'&&unapplied===0&&applied>0)classification='verified-functioning';
    if(cv.status==='mismatch')classification='conflicting-or-disputed';
+   // DPS scope view (M9): never changes `classification`, only reports which unimplemented effects are outside the DPS scope.
+   const ruleScopes=ruleStates.map(st=>{
+    if(st.state.startsWith('applied'))return 'applied';
+    if(st.state==='pending')return PENDING_SCOPE[`${c}:${t.name}`]?.kind??'dps';
+    const f=findings.find(x=>x.stat===st.stat&&JSON.stringify(x.scope)===JSON.stringify(st.scope));
+    return f?findingScope(f):'dps';
+   });
+   const outOfScope=ruleScopes.filter(x=>x==='utility'||x==='deferred-role'),dpsRemaining=ruleScopes.filter(x=>x==='dps').length;
+   const scopeKinds=[...new Set(outOfScope)].sort();
+   const scope=outOfScope.length===0?'in-dps-scope':(applied===0&&dpsRemaining===0)?'outside-dps-scope':'mixed';
+   let dpsClassification=classification;
+   if(scope==='outside-dps-scope')dpsClassification='outside-dps-scope';
+   else if(scope==='mixed'&&dpsRemaining===0&&classification==='partial')dpsClassification='implemented-unverified';
+   const scopeReasons=[...new Set([...(PENDING_SCOPE[`${c}:${t.name}`]?[PENDING_SCOPE[`${c}:${t.name}`].why]:[]),...findings.filter(f=>findingScope(f)!=='dps').map(f=>f.why)])];
    rows.push({
     classId:c,tree:tree(t.tree),treeIndex:t.tree,id:t.id,name:t.name,spellIds:t.spellIds,maxRanks:t.maxRanks,
     tier:t.row,column:t.column,pointsRequiredInTree:t.row*5,
@@ -260,6 +283,7 @@ export function buildTalentAudit(){
     verifiedCombatTest:VERIFIED_COMBAT_HOOKS[id]??null,
     combatVerification:{status:cv.status,reason:cv.reason??null,fieldsChecked:cv.statsChecked,abilitiesChecked:[...new Set(cv.abilities.filter(a=>a.checks).map(a=>a.ability))]},
     findings,
+    scope:{status:scope,kinds:scopeKinds,dpsRemainingRules:dpsRemaining,outOfScopeRules:outOfScope.length,dpsClassification,reasons:scopeReasons},
     reachesCombatInput:reachesCombat,
     classification,disputedHint:disputed,flags
    });
@@ -283,6 +307,21 @@ export function summarise(rows){
  return classes;
 }
 
+/** DPS scope view (M9): the 476-talent denominator is unchanged; this adds a second, separate view. */
+export function summariseScope(rows){
+ const count=f=>rows.filter(f).length,dpsRows=rows.filter(r=>r.scope.status!=='outside-dps-scope');
+ const byDps=k=>dpsRows.filter(r=>r.scope.dpsClassification===k).length;
+ return {
+  totalTalents:rows.length,
+  outsideDpsScope:{total:count(r=>r.scope.status==='outside-dps-scope'),utility:count(r=>r.scope.status==='outside-dps-scope'&&r.scope.kinds.includes('utility')&&!r.scope.kinds.includes('deferred-role')),deferredRole:count(r=>r.scope.status==='outside-dps-scope'&&r.scope.kinds.includes('deferred-role'))},
+  mixed:{total:count(r=>r.scope.status==='mixed'),dpsEffectsAllImplemented:count(r=>r.scope.status==='mixed'&&r.scope.dpsRemainingRules===0)},
+  inDpsScope:count(r=>r.scope.status==='in-dps-scope'),
+  dpsDenominator:dpsRows.length,
+  dpsView:{verified:byDps('verified-functioning'),unverified:byDps('implemented-unverified'),partial:byDps('partial'),missing:byDps('missing'),conflicting:byDps('conflicting-or-disputed')},
+  // Validation against OctoWoW is a separate metric from implementation: nothing is validated yet.
+  validatedAgainstOctoWoW:0
+ };
+}
 export function summariseFindings(rows){
  const byState={},byDisposition={},byDimension={};let total=0;
  for(const r of rows)for(const f of r.findings){
@@ -319,6 +358,16 @@ export function markdown(report){
   '## Per-class coverage','',
   '| Class | Talents | Verified | Unverified | Partial | Missing | Reach combat input | Hard-wired combat hooks | Talents with pending rules |','|---|---|---|---|---|---|---|---|---|');
  for(const c of CLASSES){const s=summary[c],b=s.byClassification;out.push(`| ${c} | ${s.talents} | ${b['verified-functioning']||0} | ${b['implemented-unverified']||0} | ${b.partial||0} | ${b.missing||0} | ${s.reachesCombat} | ${s.withHook} | ${s.pendingTalents} |`);}
+  const ss=report.scopeSummary;
+ out.push('','## DPS scope view','',
+  'A second view of the same 476 talents. It never changes the classification above and never removes a talent from the count. `utility` effects (crowd control, slows, silences, immunities, movement) do not change damage dealt to a stationary target. `deferred-role` effects (survivability, healing received, threat, pushback) are kept for future tanking and healing simulations. Indirect DPS effects (buff provider strength, resource generation, pet damage, enemy damage debuffs, area geometry) stay in scope. A talent with any DPS-relevant effect still unimplemented stays in scope as partial or missing. The decisions are in `tools/sim/talent-findings.mjs` (`PENDING_SCOPE`, `findingScope`).','',
+  '| Scope | Talents |','|---|---|',
+  `| In DPS scope (every effect DPS-relevant) | ${ss.inDpsScope} |`,
+  `| Mixed (some effects outside DPS scope) | ${ss.mixed.total} (${ss.mixed.dpsEffectsAllImplemented} with every DPS effect implemented) |`,
+  `| Outside DPS scope, utility | ${ss.outsideDpsScope.utility} |`,
+  `| Outside DPS scope, deferred role | ${ss.outsideDpsScope.deferredRole} |`,
+  `| Total | ${ss.totalTalents} |`,'',
+  `DPS-scope implementation view over ${ss.dpsDenominator} talents: ${ss.dpsView.verified} verified, ${ss.dpsView.unverified} implemented but unverified, ${ss.dpsView.partial} partial, ${ss.dpsView.missing} missing. Validated against OctoWoW: ${ss.validatedAgainstOctoWoW}.`);
  out.push('','## Integrity flags (talents affected)','','| Flag | Talents | Meaning |','|---|---|---|');
  const meaning={'pending-rule':'A rule is declared pending in the audit data: the mechanic is not implemented','unattached-scope':'The rule\'s scope matches no ability profile, so it can never be applied','recorded-not-computed':'The stat is recorded but never read by the ability calculator','rule-effect-not-observed':'A sheet-type rule produced no observable change','claims-sheet-but-not-observed':'Planner coverage says "sheet" but no output changes','conditional-not-modelled':'Planner coverage says proc or conditional: not modelled','sheet-only':'Changes sheet rows or pet data but no combat snapshot field, hook or compiled ability','planner-estimate-only':'Applied in ability estimates only for abilities with no compiled combat rank','prerequisite-in-same-or-higher-tier':'The prerequisite sits in the same or a higher tier than the talent (an OctoWoW layout feature; acyclic and enforced by validateTalents)','scaling-non-monotonic':'Observed effect does not grow with rank','no-combat-hook':'No combat module reads this talent by ID','scaling-differs-from-parameter':'Observed scaling differs from the published per-rank parameter','custom-id-range':'Spell IDs in the custom OctoWoW range: no vanilla reference','disputed-hint':'Notes mention a conflict or disputed source'};
  const flagCount={};for(const r of rows)for(const f of r.flags)if(!f.startsWith('data-issue'))flagCount[f]=(flagCount[f]||0)+1;
@@ -348,7 +397,7 @@ export function buildReport(){
  const {rows,unknownHookIds}=buildTalentAudit();
  return {schema:'octosim-talent-audit-v1',talentCount:rows.length,treeCount:new Set(rows.map(r=>r.classId+':'+r.treeIndex)).size,
   note:'Observed evidence only. UI support is separate from combat implementation; see TALENT-AUDIT.md.',
-  summary:summarise(rows),findingSummary:summariseFindings(rows),integrationFixes:INTEGRATION_FIXES,unknownHookIds,rows};
+  summary:summarise(rows),scopeSummary:summariseScope(rows),findingSummary:summariseFindings(rows),integrationFixes:INTEGRATION_FIXES,unknownHookIds,rows};
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){

@@ -82,6 +82,7 @@ export class PeriodicEffects{
  #effects=new Map();
  constructor(timeline){this.timeline=timeline;}
  has(id){return this.#effects.has(keyOf(id));}
+ list(){return [...this.#effects.values()].map(e=>this.#public(e));}
  #cancel(e){if(e.tickTicket!==null)this.timeline.cancel(e.tickTicket);if(e.expiryTicket!==null)this.timeline.cancel(e.expiryTicket);}
  remove(id){keyOf(id);const e=this.#effects.get(id);if(!e)return false;this.#cancel(e);this.#effects.delete(id);return true;}
  #public(e){return {id:e.id,appliedAt:e.appliedAt,expiresAt:e.expiresAt,nextTick:e.nextTick,tickIndex:e.tickIndex,intervalMs:e.intervalMs,snapshot:structuredClone(e.snapshot)};}

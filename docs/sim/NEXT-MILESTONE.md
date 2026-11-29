@@ -1,8 +1,44 @@
 # OctoSim next combat-engine milestone
 
-Written 28 November 2026 against `feat/octosim-merge-main` (PR #79). Figures come from `node tools/sim/audit-talents.mjs`, `docs/sim/data/talents/audit-report.json` and the existing audit scripts. Run Simulation stays disabled. Nothing here is a claim that any DPS number matches OctoWoW.
+Written 28 November 2026: batch 1 against PR #79, batch 2 on feat/octosim-batch2. Figures come from `node tools/sim/audit-talents.mjs`, `docs/sim/data/talents/audit-report.json` and the existing audit scripts. Run Simulation stays disabled. Nothing here is a claim that any DPS number matches OctoWoW.
 
-## Batch 1 status (28 November 2026)
+## Batch 2 status (28 November 2026, branch `feat/octosim-batch2`)
+
+Talent counts over the original 476: **97 verified, 160 implemented but unverified, 61 partial, 158 missing** (batch 1 ended at 90 / 164 / 61 / 161 on main). Verified means consistent with the published talent data, not validated against OctoWoW: 0 talents are validated.
+
+| Task | Result |
+|---|---|
+| M1 | 7 more talents verified: Furor, Carnage, Frostbite, Improved Expose Armor, Improved Soul Fire, Hot Streak, Nightfall (each with a rank sweep that fails when the hook's number is changed). The audit now recognises hooks read through `selected(<id>)`, which moved Hot Streak, Searing Light and Purifying Flames from "missing" to "implemented but unverified". **62 hooked talents remain unverified**; the table below says why and what was and was not examined. |
+| Furor and shapeshifting | Done as a reusable model: `docs/sim/core/combat-druid-shapeshift.mjs` (Furor Rage on Bear and Energy on Cat from the description, Natural Shapeshifter factor, explicit energy and rage retention policy per shift, explicit combo point policy, scripted `formChanges`, `requiredForm` gating of actions and autos). Powershift now shares the Furor code and keeps the same seeded random stream (all earlier tests unchanged). Not built: rotation-driven shifting (needs new registry abilities and per-form compilation). The mana cost fraction and retention rules are explicit inputs, never defaults; T-SHIFT in `IN-GAME-TESTING.md` measures them. |
+| M9 | Done: a separate DPS scope view over the same 476 talents (`scopeSummary` and a `scope` field per talent in `audit-report.json`; decisions in `tools/sim/talent-findings.mjs`). 63 talents are outside DPS scope (24 utility, 39 deferred role, all retained), 27 are mixed (18 of them have every DPS effect implemented), 386 are fully in scope. DPS-scope view over 413 talents: 97 verified, 177 unverified, 43 partial, 96 missing. The classification and the 476 denominator are unchanged. A guard test (`tests/sim/talent-scope.test.mjs`) keeps indirect DPS effects (buff strength, resource generation, pets, enemy damage debuffs, area geometry) in scope. |
+| Carnage | Investigated: the repository holds only the talent text, which does not state how a refreshed bleed treats its tick phase. The engine already requires an explicit refresh policy for every re-applied periodic effect, so Carnage takes that policy as an explicit scenario input (`encounter.carnagePolicy.refreshPolicy`: `restart` or `preserve-next-tick`) with no default. Implemented: `docs/sim/core/combat-druid-carnage.mjs` (chance per combo point, refresh of the owner's Rake and Rip on that target to their full duration, extra combo point added after the Bite spends). In-game test T-CARNAGE decides the policy. |
+| M8 | Done up to the first live run: OctoCombatCapture 0.2.0, combat text parser, normalizer into the existing log schema, analysis with confidence intervals and expectation checks, install script, CI step, and `docs/sim/IN-GAME-TESTING.md` (checklist, exact setups, rogue end-to-end ladder). The addons have not run in the game; the first live run (test T0) is the next step. |
+
+### The 62 hooked talents still unverified
+
+Examined this batch and blocked, with the reason:
+
+| Talent | Reason |
+|---|---|
+| Holy Reach, Flame Throwing | Range part is implemented; the radius part has no geometry in the engine (area targets come from explicit target lists). |
+| Improved Fade, Vampiric Touch, Improved Mend Pet, Blessed Strikes, Righteous Strikes, Feral Aggression | Only part of the description has an implementation (threat return, party mana, dispel, healing power share, Zealous Defense, Roar and Bite parts). Each needs its missing half before a sweep is honest. |
+| Blood Frenzy | Enrage instant Rage needs an Enrage ability the engine does not have. |
+| Call of Earth | Interruption-avoidance half is deferred role (M9). |
+| Improved Molten Blast | Compiles only with a long explicit policy (refresh basis, bonus per second, outcomes); the description does not give those. |
+| Flash Freeze, Icicles | Flash Freeze's 80% Icicle shortening is applied inside the Icicles runtime, not by the talent module; needs an Icicles scenario sweep. |
+| Searing Light | Which damaging Holy and Discipline spells trigger it is a list assembled by hand; the talent data has no spell-school mapping to verify it. |
+| Vengeance, Frenzy, Purifying Flames | Hooks are inside the damage-resolution path; need a runtime scenario per rank (not written). |
+
+Not individually examined (ability-type talents whose numbers are in the description text rather than in rank parameters, so a rank sweep does not apply; they need an "ability description harness" that compares compiled damage, cost, cooldown and duration with the numbers in the text): Master Strike, Sweeping Strikes, Shield Slam, Improved Shield Slam, Daybreak, Improved Seal of the Crusader, Scent of Blood, Bestial Wrath, Intimidation, Kill Command, Endless Quiver, Scatter Shot, Piercing Shots, Carve, Lacerate, Noxious Assault, Cloaked in Shadows, Shadow of Death, Mark for Death, Inner Focus, Chastise, Holy Nova, Vampiric Embrace, Shadowform, Elemental Mastery, Earthquake, Lightning Strike, Elemental Weapons, Arcane Rupture, Presence of Mind, Accelerated Arcana, Arcane Power, Blast Wave, Combustion, Cold Snap, Ice Barrier, Improved Drains, Soul Siphon, Siphon Life, Malediction, Dark Harvest, Power Overwhelming, Shadowburn, Feral Instinct, Swiftmend. Some of these (Combustion, Arcane Power, Cloaked in Shadows) are pure functions that could be swept next; the rest need scenarios.
+
+### Remaining blockers
+
+- In-game evidence: everything in `IN-GAME-TESTING.md` (tick-phase rule for Carnage, shapeshift retention and cost, base stats for the 19 level-60 rows, attack tables, regeneration, proc rates).
+- Radius geometry and an Enrage ability (Holy Reach, Flame Throwing, Blood Frenzy).
+- Rotation-driven shapeshifting and per-form compilation.
+- An ability description harness for the ability-type talents.
+
+## Batch 1 status (28 November 2026, merged in PR #79)
 
 | Task | Result |
 |---|---|
