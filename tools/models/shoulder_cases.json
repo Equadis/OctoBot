@@ -1,0 +1,338 @@
+[
+ {
+  "name": "netherwind-epaulets-black-right",
+  "note": "ours, symmetric: the reported black right shoulder",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 47087
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "runecloth-shoulders",
+  "note": "ours, symmetric",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 13867
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "combatant-lamellar-pauldrons",
+  "note": "ours, asymmetric: right pauldron carries the eagle (column 4)",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 33585
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "combatant-plate-shoulderguards",
+  "note": "ours, asymmetric",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 33405
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "herods-shoulder",
+  "note": "ours, right model only (no left texture)",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 7718
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": false
+ },
+ {
+  "name": "twains-shoulder",
+  "note": "Zam, asymmetric textures",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 4728
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "acid-etched-pauldrons",
+  "note": "Zam, asymmetric textures",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 13533
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "lieutenant-commanders-plate-pauldrons",
+  "note": "Zam, asymmetric textures",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 16432
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "field-medics-lamellar-pauldrons",
+  "note": "Zam, asymmetric textures",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 33615
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "bonespike-shoulder",
+  "note": "Zam, Textures but no Textures2",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 12588
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": false
+ },
+ {
+  "name": "ironforge-guards-shoulders",
+  "note": "Zam, symmetric",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 50305
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "earthslag-shoulders",
+  "note": "Zam, symmetric",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 11632
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": true
+ },
+ {
+  "name": "tacticians-mail-spaulders",
+  "note": "ours, one pauldron by design",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 33495
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": false
+ },
+ {
+  "name": "zandalar-illusionists-mantle",
+  "note": "ours, one pauldron by design",
+  "race": 1,
+  "gender": 0,
+  "gear": {
+   "3": 19845
+  },
+  "views": [
+   {
+    "name": "front"
+   },
+   {
+    "name": "back",
+    "azimuth": 1.5708
+   },
+   {
+    "name": "zoomback",
+    "azimuth": 1.5708,
+    "zoom": 2.2
+   }
+  ],
+  "bothSides": false
+ }
+]

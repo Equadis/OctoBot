@@ -10,11 +10,14 @@
   },
   "50106": {
    "m": "textures/bakednpctextures/necrohumanshop.blp",
-   "f": "character/human/female/humanfemaleskin00_103evil.blp",
+   "f": "character/human/female/humanfemaleskin00_101.blp",
    "basis": "visual",
    "confidence": "medium",
-   "note": "Necromancy I; pale violet skin and purple marks match the pictures (the female link is the weaker one)",
-   "checked": "2026-11-22"
+   "note": "Necromancy I: pale violet skin and purple marks for the man. The woman is pale grey with dark smoky eye make-up and a dark tear streak, which only HumanFemaleSkin00_101 has (corrected 2026-11-30; HumanFemaleSkin00_103Evil, linked to her before, has glowing purple eyes and is the Arcane Binder's)",
+   "checked": "2026-11-30",
+   "corrected": {
+    "f": "2026-11-30: was HumanFemaleSkin00_103Evil (the Arcane Binder's)"
+   }
   },
   "50290": {
    "f": "textures/bakednpctextures/azothahumanshop.blp",
@@ -33,8 +36,9 @@
    "m": "character/human/male/humanmaleskin00_105wizardarcane.blp",
    "basis": "name+visual",
    "confidence": "medium",
-   "note": "violet 'WizardArcane' for the man. The woman in the picture is pale; the baked blue-paint texture is not (it rendered tan), so no female texture is linked",
-   "checked": "2026-11-22"
+   "note": "Arcane Binder: violet 'WizardArcane' for the man. The woman has glowing purple eyes and purple lips on tan skin, which only HumanFemaleSkin00_103Evil has (added 2026-11-30)",
+   "checked": "2026-11-30",
+   "f": "character/human/female/humanfemaleskin00_103evil.blp"
   },
   "81210": {
    "m": "textures/bakednpctextures/deathknighthumanshop.blp",
@@ -46,8 +50,12 @@
    "m": "character/human/male/humanmale_magic.blp",
    "basis": "visual",
    "confidence": "medium",
-   "note": "Dalaran Legacy; the file is called Magic",
-   "checked": "2026-11-22"
+   "note": "Dalaran Legacy: the file is called Magic for the man. The woman is tan with a cyan band across the eyes, which the baked shop texture bluefemhumanmageshop has; HumanFemaleSkin00_104Sorceress has the same face and a cyan bra (added 2026-11-30)",
+   "checked": "2026-11-30",
+   "f": "textures/bakednpctextures/bluefemhumanmageshop.blp",
+   "alternates": [
+    "character/human/female/humanfemaleskin00_104sorceress.blp"
+   ]
   },
   "83091": {
    "m": "character/human/male/humanmaleskin00_103necroblue.blp",
@@ -68,19 +76,28 @@
    "m": "textures/bakednpctextures/wildhammershop2.blp",
    "basis": "ordinal",
    "confidence": "medium",
-   "checked": "2026-11-22"
+   "checked": "2026-11-30",
+   "f": "character/dwarf/female/dwarffemaleskin00_12.blp",
+   "note": "Wildhammer II: ordinal link for the man. The woman has purple eye shadow, blue slashes on both shoulders and a glyph band on the forearm (DwarfFemaleSkin00_12, added 2026-11-30)"
   },
   "50251": {
    "m": "textures/bakednpctextures/wildhammershop3.blp",
    "basis": "ordinal",
    "confidence": "medium",
-   "checked": "2026-11-22"
+   "checked": "2026-11-30",
+   "f": "character/dwarf/female/dwarffemaleskin00_13.blp",
+   "note": "Wildhammer III: ordinal link for the man. The woman has a blue mask across the eyes and slanted stripes on the forearms (DwarfFemaleSkin00_13, added 2026-11-30)"
   },
   "50252": {
    "m": "textures/bakednpctextures/wildhammershop4.blp",
    "basis": "ordinal",
    "confidence": "medium",
-   "checked": "2026-11-22"
+   "checked": "2026-11-30",
+   "f": "character/dwarf/female/dwarffemaleskin00_15.blp",
+   "note": "Wildhammer IV: ordinal link for the man. The woman has Greek-key bands on the arms and dark eye paint (DwarfFemaleSkin00_15, added 2026-11-30); DwarfFemaleSkin00_14 is a look-alike",
+   "alternates": [
+    "character/dwarf/female/dwarffemaleskin00_14.blp"
+   ]
   },
   "50205": {
    "m": "textures/bakednpctextures/darkironshop.blp",
@@ -110,7 +127,9 @@
    "m": "textures/bakednpctextures/demonelfshop.blp",
    "basis": "name",
    "confidence": "high",
-   "checked": "2026-11-22"
+   "checked": "2026-11-30",
+   "f": "character/nightelf/female/nightelffemaleskin00_103metamorph.blp",
+   "note": "Night Elf: Demon: black skin for both sexes. The woman's NightElfFemaleSkin00_103Metamorph is the only black Night Elf woman (added 2026-11-30)"
   },
   "61105": {
    "m": "character/nightelf/male/nightelfmaleskin00_102illidan.blp",
@@ -132,8 +151,9 @@
    "m": "textures/bakednpctextures/natureelfshop3.blp",
    "basis": "visual",
    "confidence": "medium",
-   "note": "Nature II: pale grey-green skin; checked against renders, the shop3 and shop2 order is the reverse of the file numbers",
-   "checked": "2026-11-22"
+   "note": "Nature II: pale grey-green skin for the man (checked against renders, the shop3 and shop2 order is the reverse of the file numbers). The woman has green skin with leaf marks (nelf_dryad1, added 2026-11-30); the woman of Nature I is the pink nelf_dryad0",
+   "checked": "2026-11-30",
+   "f": "character/nightelf/female/nelf_dryad1.blp"
   },
   "83100": {
    "m": "textures/bakednpctextures/natureelfshop2.blp",
@@ -159,8 +179,9 @@
    "m": "textures/bakednpctextures/spiritwalkertaurenshop.blp",
    "basis": "name",
    "confidence": "medium",
-   "note": "Spirit Walker: the pale blue-white tauren of the single shop picture; the shop also has brown male and female pictures for this item that no texture here matches",
-   "checked": "2026-11-22"
+   "note": "Spirit Walker: the pale blue-white tauren of the old single shop picture, a baked shop texture for the man. The woman is her own CharSections row next to the man's TaurenMaleSkin00_19 (added 2026-11-30). The current shop pictures show brown fur under a sunset light, so this skin is the one whose match is weakest",
+   "checked": "2026-11-30",
+   "f": "character/tauren/female/taurenfemaleskin00_19.blp"
   },
   "81206": {
    "m": "character/bloodelf/male/bloodelfmaleskin00_106darkranger.blp",
@@ -315,6 +336,23 @@
    ],
    "note": "Dreadskull Clan III: grey skin with yellow glowing eyes; look-alikes",
    "checked": "2026-11-22"
+  },
+  "61106": {
+   "m": "textures/bakednpctextures/dreadlordelfshop1.blp",
+   "basis": "visual",
+   "confidence": "low",
+   "note": "Necromancy II: pale lavender-grey skin like the shop picture, whose gold eye glow is lighting. NightElfMaleSkin00_103Dreadlord has the same skin and gold trunks, so it is a look-alike",
+   "alternates": [
+    "character/nightelf/male/nightelfmaleskin00_103dreadlord.blp"
+   ],
+   "checked": "2026-11-30"
+  },
+  "50223": {
+   "m": "character/orc/male/orcmaleskin00_106chaos.blp",
+   "basis": "visual",
+   "confidence": "medium",
+   "note": "Dreadskull Clan I: red skin with green glowing eyes and a green mouth glow, which only OrcMaleSkin00_106Chaos has (the Burning Blade man is dark red with dark eyes)",
+   "checked": "2026-11-30"
   }
  }
 }

@@ -283,3 +283,9 @@ and `--backup <folder>`; a restore from a `--backup` folder is allowed; a hand-m
 hook that blocks raw `wrangler r2 object put|delete` and `wrangler deploy|rollback|delete` unless the command carries `OCTOBOT_OWNER_CONFIRMED=<build>`, and blocks any write to the permission file)
 and `CLAUDE.md` (a session may add the flag or marker only when the owner's own chat message tells it to publish that build). They stop mistakes and automated sessions acting on a button answer, not
 the owner, and a session that does not start in this repository does not load the hook. `--hold-version` uploads everything except `version.json`, so the new build can be tested before it is switched on.
+
+## Skin inventory and shoulder textures (2026-11-30)
+
+`SKIN_AND_SHOULDER_AUDIT.md` is the audit: the 64 expected skins (`skin_baseline.json`) against the build (`skin_inventory.py` writes `skin_audit.json` and `SKIN_AUDIT.md`), the
+root cause of the black right shoulder (a shoulder record needs `Textures2`; `custom_props.py` now fills it from ItemDisplayInfo column 4 and `patch_shoulders.py` repairs a built folder), and
+the headless regression `equipment_regression.mjs` (`shoulder_cases.json` lists the cases). Nothing in it is uploaded without the usual guards.

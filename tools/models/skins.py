@@ -67,13 +67,16 @@ def discover(client, itemcache):
         except ValueError:
             return ''
     textures = {}                                              # normalised client path -> record
+    linkable = {}                                              # the selectable skin rows: a shop skin may use one, but none is a skin of its own
     for r in sections:
-        if r[3] == 0 and r[9] & 1 and r[1] in RACES:           # section 0 = skin, flag 1 = not selectable at creation
-            for slot, offset in ((1, 6), (2, 7)):
-                path = text(r[offset])
-                if path and slot == 1:
-                    textures[norm(path)] = {'kind': 'charsections', 'race': r[1], 'sex': r[2], 'path': path, 'second': text(r[7]) or None,
-                                            'rowId': r[0], 'colour': r[5], 'archive': client.which(path)}
+        if r[3] == 0 and r[1] in RACES and text(r[6]):         # section 0 = skin
+            path = text(r[6])
+            record = {'kind': 'charsections', 'race': r[1], 'sex': r[2], 'path': path, 'second': text(r[7]) or None,
+                      'rowId': r[0], 'colour': r[5], 'archive': client.which(path)}
+            if r[9] & 1:                                       # flag 1 = not selectable at creation
+                textures[norm(path)] = record
+            else:
+                linkable[norm(path)] = record | {'selectable': True}
     extras, estr = C.read_dbc(client.read('DBFilesClient\\CreatureDisplayInfoExtra.dbc'))
     displays, _ = C.read_dbc(client.read('DBFilesClient\\CreatureDisplayInfo.dbc'))
     by_extra = {d[3]: d for d in displays}
@@ -96,7 +99,7 @@ def discover(client, itemcache):
             if client.has(path):
                 found[suffix or '-'] = path
         thumbs[token] = found
-    return {'tokens': tokens, 'textures': textures, 'thumbs': thumbs}
+    return {'tokens': tokens, 'textures': textures, 'linkable': linkable, 'thumbs': thumbs}
 
 
 def load_links():
@@ -115,7 +118,7 @@ def catalogue(found, links):
         for sex, key in enumerate(('m', 'f')):
             if not link.get(key):
                 continue
-            record = textures.get(norm(link[key]))
+            record = textures.get(norm(link[key])) or found.get('linkable', {}).get(norm(link[key]))
             if not record:
                 missing.append(f'{SEX_NAMES[sex]} texture {link[key]} is not in the client')
                 continue
@@ -141,7 +144,8 @@ def catalogue(found, links):
             'id': f'skin-{token_id}', 'name': item['name'], 'source': 'OctoWoW client (patch archives, item cache)', 'tokenItemId': token_id,
             'tokenSpellId': TOKEN_SPELL, 'races': races, 'category': RACES[races[0]] if len(races) == 1 else 'Other',
             'genders': sorted(wanted or have), 'mechanism': 'texture', 'variants': variants, 'candidates': candidates,
-            'mapping': {'basis': link.get('basis') if variants else None, 'confidence': confidence, 'note': link.get('note'), 'alternates': link.get('alternates', [])},
+            'mapping': {'basis': link.get('basis') if variants else None, 'confidence': confidence, 'note': link.get('note'), 'alternates': link.get('alternates', []),
+                        'corrected': link.get('corrected', {})},
             'thumbnails': thumbs[token_id], 'missing': missing, 'status': status,
             'verification': {'automated': bool(variants), 'visual': f"render compared with the shop picture by eye on {link['checked']} (not in game)"
                              if variants and link.get('checked') else 'none'}})
