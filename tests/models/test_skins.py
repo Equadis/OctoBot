@@ -43,7 +43,7 @@ class ArchivePrecedence(unittest.TestCase):
             for name in ('patch-V.mpq', 'patch-3.mpq', 'texture.MPQ'):
                 open(os.path.join(folder, name), 'wb').write(b'not an archive')
             self.assertEqual(octo_mpq.Client(folder).archives, [])   # nothing valid, and the mod is never even tried
-            self.assertEqual([p for p in os.listdir(folder) if octo_mpq.archive_rank(p)[1]], ['patch-3.mpq', 'texture.MPQ'])
+            self.assertEqual(sorted(p for p in os.listdir(folder) if octo_mpq.archive_rank(p)[1]), ['patch-3.mpq', 'texture.MPQ'])   # listdir order depends on the filesystem
 
 
 class ItemCache(unittest.TestCase):
