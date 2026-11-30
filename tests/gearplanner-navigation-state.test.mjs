@@ -59,7 +59,7 @@ test('class tiles follow the dashboard card layout and the gear columns share on
  assert.match(css,/@media\(min-width:1200px\)\{[^}]*\.gear-workspace\{align-items:stretch\}[\s\S]*?contain:size/);
  assert.match(css,/\.character-summary #gear-stats\{flex:1 1 0;min-height:0;[^}]*overflow-y:auto/,'stats scroll inside the class panel');
  assert.match(css,/\.gear-preview\{overflow-y:auto/);
- assert.match(css,/#item-selector \.item-results\{background:var\(--bg-control\);[^}]*scrollbar-color:#66758c #1b293c/,'item list matches the Dressing Room');
+ assert.match(css,/#item-selector \.item-results\{background:var\(--bg-control\);[^}]*scrollbar-color:var\(--eq-border-strong\) var\(--eq-panel\)/,'item list matches the Dressing Room');
  assert.match(css,/\.slot \.item-name\.ah-name-clip\{[^}]*white-space:nowrap/);
  assert.match(code,/item-name ah-name-clip/);
 });

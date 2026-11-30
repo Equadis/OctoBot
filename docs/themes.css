@@ -1,0 +1,100 @@
+/* Shared Equadis themes: Bubbles (default), Dark and Light.
+   Values are taken from EqUpdater 3.0's skins/bubbles, skins/minimal-dark and skins/minimal-light theme.json.
+   (Qt writes colours as #AARRGGBB; they are converted to rgba() here.)
+   This file is the single source for both equadis.dev and OctoBot: equadis.dev copies it at build time. */
+:root,
+:root[data-theme="bubbles"]{
+  color-scheme:dark;
+  --eq-bg:#06132d;
+  --eq-panel:#081a35;          /* EqUpdater panel #e6081a35 */
+  --eq-dialog:#0a1f3d;         /* dialog #ff0a1f3d */
+  --eq-raised:#0a1f3d;
+  --eq-input:#06132d;
+  --eq-border:#18385f;
+  --eq-border-strong:#3a5f8a;  /* button border / scrollbar */
+  --eq-text:#eee9dc;
+  --eq-text-dim:#91a3bd;
+  --eq-accent:#c99a3d;
+  --eq-accent-light:#e4bd67;
+  --eq-link:#e4bd67;
+  --eq-danger:#d17a7a;
+  --eq-ok:#79bf73;
+  --eq-new:#ff3b3b;
+  --eq-scrim:rgba(2,10,26,.63);  /* #a0020a1a */
+  --eq-button:#2b4a6e;
+  --eq-button-hover:#355a84;
+  --eq-button-pressed:#1f3a5a;
+  --eq-button-disabled:#16253a;
+  --eq-button-hover-border:#d7b56c;
+  --eq-primary:#4d8049;        /* PLAY button */
+  --eq-primary-hover:#5b9155;
+  --eq-primary-pressed:#396637;
+  --eq-on-primary:#fff;
+  --eq-tip:rgba(2,10,26,.97);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --eq-bg:#121316;
+  --eq-panel:#1a1c20;
+  --eq-dialog:#1a1c20;
+  --eq-raised:#24272d;
+  --eq-input:#121316;
+  --eq-border:#2c2f36;
+  --eq-border-strong:#3d414a;
+  --eq-text:#e6e8eb;
+  --eq-text-dim:#8f96a1;
+  --eq-accent:#7aa2f7;
+  --eq-accent-light:#a9c1fb;
+  --eq-link:#7aa2f7;
+  --eq-danger:#f07178;
+  --eq-ok:#7bd88f;
+  --eq-new:#f07178;
+  --eq-scrim:rgba(0,0,0,.6);
+  --eq-button:#24272d;
+  --eq-button-hover:#2e323a;
+  --eq-button-pressed:#1d1f24;
+  --eq-button-disabled:#1a1c20;
+  --eq-button-hover-border:#7aa2f7;
+  --eq-primary:#3b6fd4;
+  --eq-primary-hover:#4a80e8;
+  --eq-primary-pressed:#325fba;
+  --eq-on-primary:#fff;
+  --eq-tip:rgba(18,19,22,.97);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --eq-bg:#eef0f3;
+  --eq-panel:#ffffff;
+  --eq-dialog:#ffffff;
+  --eq-raised:#e3e6eb;
+  --eq-input:#ffffff;
+  --eq-border:#cfd3da;
+  --eq-border-strong:#aeb4be;
+  --eq-text:#1f2329;
+  --eq-text-dim:#5d6572;
+  --eq-accent:#2563c9;
+  --eq-accent-light:#4a85e6;
+  --eq-link:#1f5bbf;
+  --eq-danger:#c93c3c;
+  --eq-ok:#238a4a;
+  --eq-new:#c93c3c;
+  --eq-scrim:rgba(0,0,0,.4);
+  --eq-button:#e3e6eb;
+  --eq-button-hover:#d6dae1;
+  --eq-button-pressed:#c9ced6;
+  --eq-button-disabled:#eceef1;
+  --eq-button-hover-border:#2563c9;
+  --eq-primary:#2563c9;
+  --eq-primary-hover:#3874de;
+  --eq-primary-pressed:#1d52a8;
+  --eq-on-primary:#fff;
+  --eq-tip:rgba(255,255,255,.98);
+}
+
+/* Theme selector: small, top-right, scrolls with the page. */
+.eq-theme-select{position:absolute;top:6px;right:8px;z-index:60;font:12px/1 Arial,Helvetica,sans-serif}
+.eq-theme-select select{height:24px;padding:0 4px;background:var(--eq-button);color:var(--eq-text);border:1px solid var(--eq-border-strong);border-radius:0;font:inherit;cursor:pointer;transition:border-color .15s,color .15s}
+.eq-theme-select select:hover,.eq-theme-select select:focus-visible{border-color:var(--eq-button-hover-border);color:var(--eq-accent-light);outline:none}
+.eq-theme-select option{background:var(--eq-dialog);color:var(--eq-text)}
+html{scrollbar-color:var(--eq-border-strong) var(--eq-bg)}
+@media(prefers-reduced-motion:reduce){.eq-theme-select select{transition:none}}

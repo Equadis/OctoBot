@@ -8,7 +8,7 @@ const theme=read('site-theme.css');
 
 test('the (i) icon is one shared muted grey style, with no gold variants left',()=>{
  assert.match(theme,/\.info-i\{[^}]*color:var\(--muted\)/);
- assert.match(theme,/\.info-i:hover,\.info-i:focus-visible\{border-color:#c0ccda;color:#e5e9ef/);
+ assert.match(theme,/\.info-i:hover,\.info-i:focus-visible\{border-color:var\(--eq-text-dim\);color:var\(--eq-text\)/);
  for(const page of ['outfitter/outfitter.css','world-info.css'])assert.doesNotMatch(read(page),/\.info-i[^{]*\{[^}]*(#f4d65c|#9d8a35|#c9ae33)/,page);
 });
 test('Gear Planner: plain toolbar labels, no BETA tag, shared Under Construction banner on both views',()=>{

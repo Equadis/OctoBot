@@ -9,9 +9,9 @@ const read=p=>readFileSync(new URL(p,root),'utf8');
 const theme=read('site-theme.css');
 
 test('the three base colours are shared tokens with the specified values',()=>{
- assert.match(theme,/--bg-page:#101727;--bg-panel:#1b293c;--bg-control:#182333;/);
+ assert.match(theme,/--bg-page:var\(--eq-bg\);--bg-panel:var\(--eq-panel\);--bg-control:var\(--eq-input\);/);
  assert.match(theme,/--panel:var\(--bg-panel\)/,'existing panel users follow the token');
- assert.match(theme,/background:var\(--bg-page\);color:#e5e9ef/);
+ assert.match(theme,/background:var\(--bg-page\);color:var\(--eq-text\)/);
 });
 test('pages no longer hard-code competing page, panel or control backgrounds',()=>{
  const files=execFileSync('git',['ls-files','docs'],{cwd:new URL('../',import.meta.url),encoding:'utf8'}).split('\n').filter(f=>/\.(css|html)$/.test(f)&&!/social|sim\/data/.test(f));
@@ -28,8 +28,8 @@ test('pages no longer hard-code competing page, panel or control backgrounds',()
  assert.match(read('home.css'),/\.home-card\{[^}]*background:var\(--bg-panel\)/);
 });
 test('intentional state colours are untouched',()=>{
- assert.match(read('auction-house/auction.css'),/\.ah-btn\[aria-pressed=true\],\.ah-btn\[aria-expanded=true\]\{background:#3a3827/);
- assert.match(read('home.css'),/\.home-card:hover,\.home-card:focus-visible\{border-color:#9d8a35;background:#243346/);
+ assert.match(read('auction-house/auction.css'),/\.ah-btn\[aria-pressed=true\],\.ah-btn\[aria-expanded=true\]\{background:color-mix\(in srgb,var\(--eq-accent\) 18%,var\(--eq-panel\)\)/);
+ assert.match(read('home.css'),/\.home-card:hover,\.home-card:focus-visible\{border-color:var\(--eq-accent\);background:var\(--eq-raised\)/);
  assert.match(read('world-info.css'),/\.state-tag\.online\{background:#1e3b33/);
 });
 test('the animated ellipsis is one shared 80 BPM animation: 4 frames of 750 ms, zero to three dots, no fading',()=>{
