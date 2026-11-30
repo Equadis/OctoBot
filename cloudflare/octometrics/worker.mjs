@@ -199,7 +199,7 @@ async function summary(env,realm){
   const monitoring={lastEventAt:Number.isFinite(latestAny)?new Date(latestAny).toISOString():null,collectorFresh:Number.isFinite(latestAny)&&now0-latestAny<=180000};
   return {realm,population,raids,buffs,lastDrops,dropDiagnostics,listeners,monitoring,sessions,heads,unattributedDrops:drops.unknown,darkmoon};
 }
-export default {
+const handler={
   async fetch(request,env){
     const url=new URL(request.url);
     if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors(request)});
@@ -323,4 +323,21 @@ export default {
     const outcomes=await Promise.allSettled([auctionCleanup({...env,DB:env.AUCTION_DB??env.DB}),worldChatCleanup({...env,DB:env.WORLD_CHAT_DB??env.DB})]);
     for(const outcome of outcomes)if(outcome.status==="rejected")console.warn("Independent cleanup failed",String(outcome.reason).slice(0,200));
   }
+};
+
+// The dashboard is served from GitHub Pages and from equadis.dev. Every route above answers with the GitHub Pages
+// origin; this single choke point echoes the caller's origin instead when it is on the allowlist.
+const ORIGINS=new Set(["https://equadis.github.io","https://equadis.dev"]);
+export function withAllowedOrigin(request,response){
+  const origin=request.headers.get("Origin");
+  if(!origin||origin===ALLOWED_ORIGIN||!ORIGINS.has(origin))return response;
+  if(response.headers.get("Access-Control-Allow-Origin")!==ALLOWED_ORIGIN)return response;
+  const headers=new Headers(response.headers);
+  headers.set("Access-Control-Allow-Origin",origin);
+  headers.append("Vary","Origin");
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+}
+export default {
+  async fetch(request,env,ctx){return withAllowedOrigin(request,await handler.fetch(request,env,ctx));},
+  scheduled:handler.scheduled
 };

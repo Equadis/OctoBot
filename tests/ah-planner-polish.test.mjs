@@ -71,8 +71,8 @@ test('a bid that just repeats the stack or unit price shows an en dash; the "(st
 
 test('item icons have a rarity-coloured border and glow, like the Dressing Room and Gear Planner slots',()=>{
   const css=read('auction-house/auction.css'),planner=read('sim/combat-layout.css');
-  assert.match(css,/\.ah-icon\{width:32px;height:32px;object-fit:cover;border:1px solid var\(--item-quality,#536277\);border-radius:3px;/);
-  assert.match(css,/box-shadow:0 0 5px color-mix\(in srgb,var\(--item-quality,#536277\) 60%,transparent\)/);
+  assert.match(css,/\.ah-icon\{width:32px;height:32px;object-fit:cover;border:1px solid var\(--item-quality,var\(--eq-border-strong\)\);border-radius:3px;/);
+  assert.match(css,/box-shadow:0 0 5px color-mix\(in srgb,var\(--item-quality,var\(--eq-border-strong\)\) 60%,transparent\)/);
   assert.match(planner,/border-color:var\(--item-quality\);box-shadow:0 0 5px color-mix\(in srgb,var\(--item-quality\) 60%,transparent\)/,'the same glow recipe as the planner');
 });
 
@@ -165,7 +165,7 @@ test('the Collector card is gone and the scan card is wired to the timers',()=>{
 
 test('Auction House yellow text is the site yellow (--gold), not its own shade',()=>{
   const css=read('auction-house/auction.css'),theme=read('site-theme.css');
-  assert.match(theme,/--gold:#efce47/);
+  assert.match(theme,/--gold:var\(--eq-accent-light\)/);
   for(const rule of [/\.ah-kpi strong\{[^}]*color:var\(--gold\)/,/\.ah-stats dd\{[^}]*color:var\(--gold\)/,/\.ah-status\{color:var\(--gold\)/,/\.ah-expand\{color:var\(--gold\)/])
     assert.match(css,rule);
   for(const old of ['#e9d175','#d4c485'])assert.ok(!css.includes(old),'retired one-off yellow '+old);

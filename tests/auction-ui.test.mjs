@@ -266,7 +266,7 @@ test('the page uses American English and the shared palette instead of one-off c
   for(const phrase of ['Add to favorites','Remove from favorites','No favorites yet','Catalog coverage unavailable'])assert.ok(script.includes(phrase),phrase);
   for(const phrase of ['to favourites','No favourites yet','Catalogue coverage'])assert.ok(!script.includes(phrase),phrase);
   for(const old of ['#172232','#46546a'])assert.ok(!css.includes(old),'retired one-off shade '+old);
-  assert.match(css,/\.ah-btn\[aria-pressed=true\][^{]*\{[^}]*#3a3827[^}]*#f4d65c/,'pressed buttons use the active navigation colours');
+  assert.match(css,/\.ah-btn\[aria-pressed=true\][^{]*\{[^}]*--eq-accent-light/,'pressed buttons use the active navigation colours');
   assert.match(html,/lang="en-US"/);
 });
 
@@ -305,7 +305,7 @@ test("Auction House KPIs order scan status, item count, active auctions and hist
   if(i)assert.ok(html.indexOf('id="'+ids[i-1]+'"')<html.indexOf('id="'+id+'"'));
  }
  assert.match(html,/<small id="last-scan">/);
- assert.match(css,/\.ah-kpi small\{font-size:11px;color:#9fadbf;/);
+ assert.match(css,/\.ah-kpi small\{font-size:11px;color:var\(--eq-text-dim\);/);
  assert.ok(js.includes("count(s.total_historical_auctions)"));
  assert.ok(js.includes("'Last scan: '+dateTime(s.completed_at)"));
  assert.ok(js.includes("last.className=lastScanClass"));

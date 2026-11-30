@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>OctoBot storage bridge</title>
+<meta name="robots" content="noindex">
+<script>
+/* Read-only bridge for the one-time move to equadis.dev. It answers only equadis.dev, shares only octobot-* and octosim.*
+   keys (saved builds, outfits, preferences) and never writes or deletes anything. */
+(function(){
+  var TARGET='https://equadis.dev';
+  window.addEventListener('message',function(e){
+    if(e.origin!==TARGET||!e.data||e.data.type!=='octobot-migrate-request')return;
+    var out={};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(octobot-|octosim\.)/.test(k))out[k]=localStorage.getItem(k);}}catch(err){}
+    e.source.postMessage({type:'octobot-migrate-data',entries:out},TARGET);
+  });
+})();
+</script>

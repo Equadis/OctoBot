@@ -200,3 +200,13 @@ test('DMF summary distinguishes sightings, silent accounts and stale connections
   assert.equal(older.fresh,false);
   assert.ok(older.lastConfirmedAt);
 });
+
+test('CORS: equadis.dev is allowed alongside GitHub Pages; other origins keep the default',async()=>{
+  const {withAllowedOrigin}=await import('../worker.mjs');
+  const base=()=>new Response('{}',{headers:{'Access-Control-Allow-Origin':'https://equadis.github.io',Vary:'Origin'}});
+  const ask=origin=>withAllowedOrigin(new Request('https://m.test/api/summary',{headers:origin?{Origin:origin}:{}}),base());
+  assert.equal(ask('https://equadis.dev').headers.get('access-control-allow-origin'),'https://equadis.dev');
+  assert.equal(ask('https://equadis.github.io').headers.get('access-control-allow-origin'),'https://equadis.github.io');
+  assert.equal(ask('https://evil.example').headers.get('access-control-allow-origin'),'https://equadis.github.io');
+  assert.equal(ask(null).headers.get('access-control-allow-origin'),'https://equadis.github.io');
+});
