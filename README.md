@@ -573,3 +573,10 @@ The original uploaded snapshot is preserved as imported observations. New readin
 record the UTC retrieval time; the official page says its counter refreshes about
 every minute. There is no claim of population coverage before the first supplied
 reading or of authoritative uptime. Collection failures retain prior data intact.
+
+## Hosting
+
+The website (`docs/`) is served from GitHub Pages and from <https://equadis.dev/octobot/>. equadis.dev builds its copy from this repository
+(see Equadis/equadis.dev, `docs/DEPLOYMENT.md`), so there is only one source. `docs/themes.css` holds the shared Bubbles / Dark / Light tokens
+(taken from EqUpdater 3.0's skins) and `docs/theme.js` applies the stored choice (`localStorage` key `equadis-theme`) before first paint.
+Saved builds and preferences are origin-specific; `docs/storage-migrate.js` copies them once from GitHub Pages to equadis.dev without overwriting anything.

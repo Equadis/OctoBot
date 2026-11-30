@@ -1,0 +1,29 @@
+name: Notify equadis.dev
+
+# equadis.dev builds its /octobot/ copy from this repository's docs/ folder. Code changes trigger a deploy there.
+# Measurement files that CI commits every few minutes are excluded: the Worker reads those live from this repo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '!docs/live.json'
+      - '!docs/online-history.json'
+      - '!docs/status/latest.json'
+      - '!docs/status/history.json'
+      - '!docs/history/**'
+      - '!docs/**/*.md'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger equadis.dev deployment
+        env:
+          GH_TOKEN: ${{ secrets.EQUADIS_DEV_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "EQUADIS_DEV_DISPATCH_TOKEN is not set; skipping (see equadis.dev docs/DEPLOYMENT.md)"; exit 0; fi
+          gh api repos/Equadis/equadis.dev/dispatches -f event_type=octobot-updated -f "client_payload[ref]=${GITHUB_SHA}"
