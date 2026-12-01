@@ -78,3 +78,22 @@ export function scheduleFormChanges(e,actor,classState,changes,durationMs){
     e.timeline.schedule(c.atMs,P.cast,()=>{if(e.unit(actor).alive)applyShapeshift(e,actor,classState,c.model);});
   }
 }
+
+/**
+ * Rotation-driven shifting. These two abilities are runtime actions (not registry abilities): a rotation row names one, the
+ * existing priority system and its conditions (formIs, energy, rage, manaPercent, comboPoints, ...) decide when it fires, and
+ * applyShapeshift does the rest. The action must carry the whole explicit shapeshift model (mana, cost fraction, retention and
+ * combo policy, ranks) and an explicit GCD length (0 means the shift is off the global cooldown; nothing is assumed).
+ */
+export const SHIFT_ABILITIES=Object.freeze({
+  'druid:shift-to-cat':Object.freeze({id:'druid:shift-to-cat',name:'Shift to Cat Form',toForm:'Cat'}),
+  'druid:shift-to-bear':Object.freeze({id:'druid:shift-to-bear',name:'Shift to Bear Form',toForm:'Bear'})
+});
+export function validateShiftAction(a,playerId){
+  const def=SHIFT_ABILITIES[a.abilityId];
+  if(!def)throw new Error('Not a shift ability: '+a.abilityId);
+  if(a.rank!==null||a.spellId!==null||a.actorId!==playerId||a.kind!=='instant'||a.castMs!==0||a.cooldownMs!==0||a.targets?.length!==1||a.targets[0]!=='self'||a.effects?.length!==0||a.costs?.length!==0)throw new Error('Invalid rotation shift action: rankless instant self action with no effects, no listed costs and no cooldown required');
+  if(!Number.isSafeInteger(a.gcdMs)||a.gcdMs<0)throw new Error('Explicit global cooldown (0 or more ms) required on a shift action; none is assumed');
+  if(!a.shapeshiftModel||a.shapeshiftModel.toForm!==def.toForm)throw new Error('Shift action needs a shapeshiftModel with toForm '+def.toForm);
+  return validateShapeshift(a.shapeshiftModel);
+}

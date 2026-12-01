@@ -2,6 +2,52 @@
 
 Written 28 November 2026: batch 1 against PR #79, batch 2 on feat/octosim-batch2. Figures come from `node tools/sim/audit-talents.mjs`, `docs/sim/data/talents/audit-report.json` and the existing audit scripts. Run Simulation stays disabled. Nothing here is a claim that any DPS number matches OctoWoW.
 
+## Batch 3 status (29 November 2026, branch `feat/octosim-batch3`)
+
+Talent counts over the original 476: **101 verified, 158 implemented but unverified, 61 partial, 156 missing** (batch 2: 97 / 160 / 61 / 158). DPS-specific view over 413 talents: **101 verified, 175 unverified, 43 partial, 94 missing** (batch 2: 97 / 177 / 43 / 96). Both audits are kept. Verified means consistent with the published data, not validated against OctoWoW: 0 talents are validated.
+
+| Task | Result |
+|---|---|
+| 1. Ability description harness | New reusable harness (`tools/sim/ability-harness.mjs`, `ability-claims.mjs`, `ability-executors.mjs`, report `docs/sim/ABILITY-LEDGER.md`, data `docs/sim/data/talents/ability-ledger.json`). It applies to the **43** ability-type talents that link to an engine reference rank (not the ~45 estimated). Every number of each published description becomes a claim (132 claims: 110 DPS scope, 13 utility, 9 deferred role); each claim is compared with the engine's structured evidence record and, where an executor exists, with what the engine actually does. **3 abilities are engine-confirmed** (Combustion, Swiftmend, Chastise; 10 claims confirmed by running the real engine mechanism), 1 has an evidence conflict (Holy Nova: description 27 to 31 damage, evidence record 29 to 33), **39 are ledger-only** with their blockers listed per ability (no executor yet, and the engine's own "explicit policy required" message). Executors check a constant inside the engine (`encoded`) or that an explicit input is used correctly (`input-bound`); inputs the description does not state are listed as research inputs, never evidence. A changed description number fails its check. |
+| 2. DPS mechanics | One new shared mechanic: **swing-charge haste** (Flurry, warrior verified; shaman Flurry implemented but unverified). Charges are a counter aura that gates a single-stack haste aura; one automatic main or off hand swing consumes one charge (a miss counts), the swing that grants them does not, ability hits and equipment procs do not. The descriptions give no expiry, so `chargeExpiryMs` is an explicit scenario input; without it the talent is reported as not modelled in the adapter limitations (`encounter.swingChargePolicy.expiryMs`) and nothing is defaulted. The shaman text says only "critical strike", and only melee crits trigger it here (open). Blockers recorded below. |
+| 3. Equipment (M6) | Measured, then extended. See "Equipment coverage" below. |
+| 4. Rotation-driven shifting | Done at the runtime scenario level: two actions, `druid:shift-to-cat` and `druid:shift-to-bear` (`SHIFT_ABILITIES`), chosen by the existing rotation priority list and its conditions (`formIs`, `energy`, `rage`, `manaPercent`, `comboPoints`). Each carries the whole explicit shapeshift model (mana, cost fraction, Furor and Natural Shapeshifter ranks, energy and rage retention policy, combo policy) and an explicit GCD length (0 allowed, nothing assumed); a shift into the current form or without enough mana is not available. Form-gated actions and automatic attacks, resource transitions, Furor, Natural Shapeshifter and combo policy are tested (`tests/sim/combat-shift-rotation.test.mjs`, 7 tests). Not done: the Gear Planner adapter still compiles one form per build (`build.classOptions.form`), so a planner export cannot yet describe a Cat and Bear rotation; Powershift (Cat to Cat) stays its own action. These actions are runtime-only: they are not in the rotation registry, so the UI is unchanged. |
+| 5. Rogue validation | `tools/sim/rogue-validation.mjs` with `docs/sim/ROGUE-VALIDATION.md`: takes a planner build as a reference-adapter request (or an explicit scenario), normalized logs, measured character stats, measured duration and target, observed ability usage and resource behaviour; produces simulated-versus-observed comparisons for total damage, DPS, white attacks, ability damage, poison damage, hit, crit and outcome distributions, resource gained and spent, ability counts and proc frequencies. Measured parameters, research assumptions and engine limitations are separate lists in the report. It never alters a coefficient. Tested on synthetic logs only (10 tests): no real capture exists yet, so no comparison has been run against OctoWoW. |
+
+### Equipment coverage (M6)
+
+Measured with `tools/sim/audit-equipment-coverage.mjs`, which runs every unique effect line of every item, set bonus and enchant through the real parser (`docs/sim/EQUIPMENT-COVERAGE.md`, `docs/sim/data/items/equipment-runtime-coverage.json`). The 789 estimate is not the real population: there are **691 unique event, conditional or unmapped lines** (634 item, 57 set).
+
+- Before this batch: 79 lines mapped (11.4%). After: **135 mapped (19.5%), 556 unmapped.** Six recurring shapes were added, each onto an effect kind the equipment runtime already executes: physical, fire and other absorbs, periodic restoration, damage with an unstated school, ranged life steal, bleed and corruption totals over a duration, and the fiery ball (direct plus over-time) shape.
+- Enchants: **10 event enchants (5 families, main and off hand), all 10 compiled by the enchant runtime**; all need an explicit rate, magnitude and provenance policy, and none is live verified.
+- What a mapped line still needs: a proc rate (63 lines), an internal cooldown (67) and an item cooldown (12) are not in any tooltip, so they stay explicit inputs. The school of "Wounds the target" lines, the tick interval of "over N sec" totals and the leech basis are also explicit per-request inputs (`requiresSchool`, `requiresInterval`, `requiresLeech`), never defaults. Mapped means the line compiles into an executable effect; it does not mean the rate, cooldown or damage is verified.
+- Remaining 556: long tail (560 distinct shapes, only 45 recur). The largest unmapped recurring shapes are struck-damage reflection (14 lines), stuns, disarms and silences (utility), attribute-lowering debuffs, and combined damage-and-slow effects.
+
+### Part 2 blockers, individually
+
+Evidence-blocked (the description omits a number the mechanic needs; implementing it needs an explicit input, not a guess):
+
+- Deep Wounds (warrior 64) and Ignite (mage 3): the descriptions give a total over 6 and 4 seconds with no tick interval, no stacking rule and no refresh rule. Same situation as the Carnage tick-phase policy: implementable once explicit inputs are supplied.
+- Omen of Clarity (druid 310) and Vindication (paladin 438), Seal of Command (paladin 441): the chance is not stated.
+- Swift Aspects (hunter 373): the effect is stated, but "Aspect of the Hawk or Wolf active" needs an aspect state the engine does not model.
+
+Engine-blocked (the evidence is sufficient, the engine lacks a piece):
+
+- Hack and Slash (rogue 123) and Master of Arms (warrior 67): events carry the hand but not the weapon type (axe, sword, mace), and the talent trigger path has no extra-attack effect.
+- Stormstrike (shaman 264): needs an off hand extra attack plus a two-charge Nature damage bonus; extra attacks exist only in the equipment runtime.
+- Clearcasting talents (Elemental Focus 223, Arcane Concentration 42): a next-cast cost modifier consumed at cost payment does not exist as an aura (Presence of Mind only waives cast time).
+- Nature's Grace (druid 316): a next-cast cast-time reduction after a spell crit; the cast-time policy is per action, not per aura.
+- Seal Fate (rogue 144), Cold Blood (142), Remorseless Attacks (129): need a combo point API on crit events, a guaranteed-crit aura for abilities (it exists for equipment only) and a kill event with a rewarded-kill rule.
+
+Supported by the evidence and not done in this batch (the next batch can do them with the shared swing-charge and trigger framework): Nature's Grace, Elemental Focus and Arcane Concentration once a cost-modifier aura is added, and the crit-triggered periodic effects once explicit interval and refresh policies are agreed.
+
+### Test results
+
+- Sim suite: `node --test tests/sim/*.test.mjs`: 796 tests, 794 pass, 0 fail, 2 skipped (batch 2 ended at 767).
+- Python: 25 tests, all green.
+- Browser smoke (local Chrome, nine class planners, both workers, build-change invalidation, public gate): passed. Run Simulation is still disabled.
+- Root tests: 313 pass, 20 fail, the same 20 that fail on `main`.
+
 ## Batch 2 status (28 November 2026, branch `feat/octosim-batch2`)
 
 Talent counts over the original 476: **97 verified, 160 implemented but unverified, 61 partial, 158 missing** (batch 1 ended at 90 / 164 / 61 / 161 on main). Verified means consistent with the published talent data, not validated against OctoWoW: 0 talents are validated.

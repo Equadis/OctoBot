@@ -16,7 +16,9 @@ export const TRIGGER_EVENTS=Object.freeze({
   // The owner lands a critical strike with a main or off hand melee contact (white swing or ability, not an equipment proc).
   'owner-melee-crit':(owner,ev)=>ev.actorId===owner&&ev.landed===true&&ev.critical===true&&ev.school==='physical'&&['mainhand','offhand'].includes(ev.hand)&&!ev.equipmentProc,
   // An attack against the owner was dodged.
-  'owner-dodged':(owner,ev)=>ev.targetId===owner&&ev.outcome==='dodge'&&!ev.equipmentProc
+  'owner-dodged':(owner,ev)=>ev.targetId===owner&&ev.outcome==='dodge'&&!ev.equipmentProc,
+  // The owner's automatic main or off hand swing resolved (hit, miss, dodge or critical): the unit a "next N swings" charge counts.
+  'owner-white-swing':(owner,ev)=>ev.actorId===owner&&ev.white===true&&['mainhand','offhand'].includes(ev.hand)&&!ev.equipmentProc
 });
 
 /**
@@ -53,6 +55,18 @@ export const TALENT_TRIGGER_SPECS=Object.freeze([
   })
 ]);
 
+/**
+ * Swing-charge haste (Flurry). Granted by `event`, consumed one per automatic swing (owner-white-swing). The descriptions state a
+ * percentage and a number of swings but no expiry, so the expiry is an explicit scenario input (`chargeExpiryMs`), never a default.
+ * Warrior text says "melee critical strike"; the shaman text says only "critical strike" and is applied to melee crits only (open).
+ */
+const flurry=({talentId,classId,description})=>Object.freeze({talentId,classId,event:'owner-melee-crit',
+  swingCharges:Object.freeze({id:'talent:flurry',name:'Flurry',stat:'meleeHasteFactor',mode:'multiplyPct',param:0,charges:Object.freeze({group:1})}),description});
+export const SWING_CHARGE_SPECS=Object.freeze([
+  flurry({talentId:107,classId:'warrior',description:/attack speed by \d+% for your next (\d+) swings after dealing a melee critical strike\./i}),
+  flurry({talentId:260,classId:'shaman',description:/attack speed by \d+% for your next (\d+) swings after dealing a critical strike\./i})
+]);
+
 const rankOf=(build,spec)=>{
   if(build.classId!==spec.classId)return 0;
   if(spec.requires&&build.classOptions?.[spec.requires.option]!==spec.requires.equals)return 0;
@@ -66,18 +80,20 @@ const rankOf=(build,spec)=>{
  * @param build a validated build ({classId,talents,classOptions})
  * @param talentData the class talent JSON ({talents:[{id,maxRanks,rankParameters,descriptions}]})
  */
-export function talentTriggerPlan(build,talentData,specs=TALENT_TRIGGER_SPECS){
-  const plan=[];
+export function talentTriggerPlan(build,talentData,specs=[...TALENT_TRIGGER_SPECS,...SWING_CHARGE_SPECS],{chargeExpiryMs}={}){
+  const plan=[];Object.defineProperty(plan,'skipped',{value:[],enumerable:false});
   for(const spec of specs){
     const rank=rankOf(build,spec);if(!rank)continue;
     const talent=talentData?.talents?.find(t=>t.id===spec.talentId);
     if(!talent)throw new Error(`Talent ${spec.talentId} is not in the supplied talent data`);
     if(rank>talent.maxRanks)throw new Error(`Rank ${rank} exceeds the maximum for talent ${spec.talentId}`);
     const read=index=>{const value=talent.rankParameters?.[index]?.[rank-1];if(!Number.isFinite(value))throw new Error(`Talent ${spec.talentId} has no published parameter ${index} at rank ${rank}`);return value;};
-    const groups=spec.resource||spec.periodicResource?(()=>{const m=String(talent.descriptions?.[rank-1]??'').match(spec.description);if(!m)throw new Error(`Talent ${spec.talentId} rank ${rank}: description no longer matches the trigger spec`);return m;})():null;
+    const groups=spec.resource||spec.periodicResource||spec.swingCharges?(()=>{const m=String(talent.descriptions?.[rank-1]??'').match(spec.description);if(!m)throw new Error(`Talent ${spec.talentId} rank ${rank}: description no longer matches the trigger spec`);return m;})():null;
     const group=ref=>{const value=Number(groups[ref.group]);if(!Number.isFinite(value)||value<=0)throw new Error(`Talent ${spec.talentId} rank ${rank}: description group ${ref.group} is not a positive number`);return value;};
+    if(spec.swingCharges&&!(Number.isSafeInteger(chargeExpiryMs)&&chargeExpiryMs>0)){plan.skipped.push({talentId:spec.talentId,reason:'swing charges have no stated expiry; supply an explicit chargeExpiryMs'});continue;}
     const entry={talentId:spec.talentId,rank,event:spec.event,chance:spec.chanceParam===undefined?null:read(spec.chanceParam)/100};
     if(spec.aura)entry.aura={id:spec.aura.id,name:spec.aura.name,kind:spec.aura.kind,durationMs:spec.aura.durationMs,maxStacks:spec.aura.maxStacks,modifiers:spec.aura.modifiers.map(m=>({stat:m.stat,mode:m.mode,value:read(m.param)}))};
+    if(spec.swingCharges){const w=spec.swingCharges;entry.swingCharges={id:w.id,name:w.name,stat:w.stat,mode:w.mode,value:read(w.param),charges:group(w.charges),durationMs:chargeExpiryMs};}
     if(spec.resource)entry.resource={resource:spec.resource.resource,amount:spec.resource.amount.group!==undefined?group(spec.resource.amount):read(spec.resource.amount.param),source:spec.resource.source};
     if(spec.periodicResource){const p=spec.periodicResource;entry.periodicResource={id:p.id,resource:p.resource,perTick:read(p.perTick.param),intervalMs:p.intervalMs,durationMs:group(p.duration)*1000,cooldownMs:group(p.cooldown)*1000,source:p.source};}
     plan.push(entry);
@@ -101,6 +117,17 @@ export function applyTalentTriggers(e,ownerId,ev,plan){
   const fired=[];
   for(const entry of plan??[]){
     const matches=TRIGGER_EVENTS[entry.event];if(!matches)throw new Error(`Unknown trigger event ${entry.event}`);
+    if(entry.swingCharges){
+      // Two auras: the haste (one stack, never multiplied by the charge count) and the charge counter that gates it.
+      // Consume first: the swing that grants the charges is not one of the "next" swings.
+      const w=entry.swingCharges,counter={id:w.id+'-charges',targetId:ownerId,ownerId,kind:'buff'},haste={id:w.id,targetId:ownerId,ownerId,kind:'buff'};
+      if(TRIGGER_EVENTS['owner-white-swing'](ownerId,ev)){e.auras.consume(counter);if(!e.auras.active(ownerId,'buff').some(a=>a.id===counter.id))e.auras.remove(haste,'charges-spent');}
+      if(!matches(ownerId,ev))continue;
+      const shared={durationMs:w.durationMs,stackPolicy:'replace',refreshPolicy:'refresh'};
+      e.auras.apply({...counter,name:w.name+' charges',...shared,maxStacks:w.charges,stacks:w.charges,modifiers:[]});
+      e.auras.apply({...haste,name:w.name,...shared,maxStacks:1,stacks:1,modifiers:[{stat:w.stat,mode:w.mode,value:w.value}]});
+      fired.push(entry);continue;
+    }
     if(!matches(ownerId,ev))continue;
     if(entry.periodicResource){
       // The internal cooldown is checked before anything is rolled or started, and starts only when the effect fires.

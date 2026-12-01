@@ -23,6 +23,7 @@ import {abilityKey} from '../../docs/sim/core/rotations/registry.mjs';
 import {validateTalents} from '../../docs/sim/core/talents.mjs';
 import {CLASS_OPTIONS} from '../../docs/sim/core/class-options.mjs';
 import {verifyTalentInCombat} from './combat-verification.mjs';
+import {buildAbilityLedgers} from './ability-harness.mjs';
 import {classifyFinding,INTEGRATION_FIXES,findingScope,PENDING_SCOPE} from './talent-findings.mjs';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..','..');
@@ -33,6 +34,7 @@ const statRead=stat=>ABILITY_STATS_READ.has(stat)||ABILITY_STATS_READ.has(ABILIT
 // Talents whose combat behaviour is verified by a deterministic simulation test in this repository.
 // Each entry names the test that proves it. Add to this list only together with such a test.
 export const VERIFIED_COMBAT_HOOKS={
+ '107':'tests/sim/combat-swing-charges.test.mjs (Flurry, warrior: a melee crit grants the published attack speed for 3 swings at every rank; one automatic swing consumed each, the granting swing is not consumed, abilities and equipment procs do not consume; the expiry is an explicit input because the description states none)',
  '222':'tests/sim/talent-hook-verification.test.mjs (Elemental Devastation: owner landed melee crit grants the published spell hit per rank for 10 s, then expires; other events do nothing)',
  '381':'tests/sim/talent-hook-verification.test.mjs (Unleashed Fury: pet damage multiplier at every rank equals the published percentage)',
  '382':'tests/sim/talent-hook-verification.test.mjs (Bestial Discipline: pet focus per tick and special cooldown at every rank equal the published values)',
@@ -139,6 +141,8 @@ function legalityChecks(d,t){
 }
 
 export function buildTalentAudit(){
+ // Ability description harness: ledger per ability-type talent; engine-confirmed ones count like a named verified combat test.
+ const abilityLedgers=new Map(buildAbilityLedgers().map(l=>[`${l.classId}:${l.talentId}`,l]));
  COMBAT_SOURCES=[...sources('docs/sim/core',/^combat-.*\.mjs$/),...sources('docs/sim/core',/^pet-audit\.mjs$/)];
  TEST_SOURCES=sources('tests/sim',/\.test\.mjs$/).filter(([f])=>!/talent-audit\.test\.mjs$/.test(f));
  const compiled={};for(const r of REFERENCE_RANKS)(compiled[r.classId]??=new Set()).add(r.abilityId);
@@ -207,7 +211,8 @@ export function buildTalentAudit(){
    const hookFiles=scanHooks(id);
    // A pending rule describes an event-driven mechanic; an unattached or never-computed rule is a stat the planner calculator ignores. Each counts as applied
    // only when VERIFIED_COMBAT_HOOKS names a deterministic combat test for this talent, and the test must cover every part of the description.
-   const hookVerified=Boolean(VERIFIED_COMBAT_HOOKS[id])&&hookFiles.length>0;
+   const abilityLedger=abilityLedgers.get(`${c}:${t.id}`)??null;
+   const hookVerified=(Boolean(VERIFIED_COMBAT_HOOKS[id])||abilityLedger?.status==='engine-confirmed')&&hookFiles.length>0;
    const ruleStates=rules.map(rule=>{
     const scopes=Array.isArray(rule.scope)?rule.scope:rule.scope?[rule.scope]:[];
     let state;
@@ -254,7 +259,7 @@ export function buildTalentAudit(){
    else if(snapPaths.size>0&&cov.status==='sheet'&&['proportional-to-published-parameter','proportional-within-rounding'].includes(scaling))classification='verified-functioning';
    else if(snapPaths.size===0&&petPaths.size>0&&ruleStates.every(x=>x.state==='applied-sheet')&&['proportional-to-published-parameter','proportional-within-rounding'].includes(scaling))classification='verified-functioning';
    else classification='implemented-unverified';
-   if(VERIFIED_COMBAT_HOOKS[id]&&unapplied===0&&hookFiles.length)classification='verified-functioning';
+   if(hookVerified&&unapplied===0)classification='verified-functioning';
    // Compiled-combat comparison: every rule is applied and the compiled action changed by exactly the published amount at every rank.
    if(cv.status==='confirmed'&&unapplied===0&&applied>0)classification='verified-functioning';
    if(cv.status==='mismatch')classification='conflicting-or-disputed';
@@ -280,7 +285,8 @@ export function buildTalentAudit(){
     rules:ruleStates,
     observed:{snapshotPaths:[...snapPaths].sort(),sheetRows:[...rowPaths].sort(),petPaths:[...petPaths].sort(),affectedAbilities:affected,rankScaling:scaling,variants:[...observedVariants]},
     combatHookFiles:hookFiles,existingTestFiles:testFiles,
-    verifiedCombatTest:VERIFIED_COMBAT_HOOKS[id]??null,
+    verifiedCombatTest:VERIFIED_COMBAT_HOOKS[id]??(abilityLedger?.status==='engine-confirmed'?'ability description harness (tools/sim/ability-harness.mjs): every DPS claim of the published description confirmed against the engine':null),
+    abilityLedger:abilityLedger?{status:abilityLedger.status,abilityId:abilityLedger.abilityId,claims:abilityLedger.claims.length,dpsClaims:abilityLedger.scopeCounts.dps,engineConfirmedClaims:abilityLedger.claims.filter(x=>x.engineConfirmed).length,evidenceDiffers:abilityLedger.evidenceSummary.differs,openBlockers:abilityLedger.blockers.length}:null,
     combatVerification:{status:cv.status,reason:cv.reason??null,fieldsChecked:cv.statsChecked,abilitiesChecked:[...new Set(cv.abilities.filter(a=>a.checks).map(a=>a.ability))]},
     findings,
     scope:{status:scope,kinds:scopeKinds,dpsRemainingRules:dpsRemaining,outOfScopeRules:outOfScope.length,dpsClassification,reasons:scopeReasons},
