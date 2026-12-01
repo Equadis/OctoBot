@@ -1,0 +1,45 @@
+{
+ "_about": "The expected character-skin inventory from the OctoWoW in-game skin catalogue (supplied by the maintainer, 2026-11-30), excluding default appearances. Names are as supplied; where the client's own item name differs, 'clientNames' maps the supplied name to the client's. 64 race/gender entries.",
+ "clientNames": {
+  "Mark of Mag'har Heritage": "Mark of the Mag'har Heritage",
+  "Mark of Necromancy II": "Mark of the Necromancy II"
+ },
+ "skins": {
+  "Human": {
+   "male": ["Mark of Death I", "Mark of Frost Affinity", "Mark of the Dalaran Legacy", "Mark of Fel Power", "Mark of the Arcane Binder", "Mark of Necromancy I"],
+   "female": ["Mark of the Dalaran Legacy", "Mark of Azotha", "Mark of the Arcane Binder", "Mark of Necromancy I", "Mark of the Scarlet Crusade"]
+  },
+  "Dwarf": {
+   "male": ["Mark of Death II", "Mark of the Earthen Dwarves", "Mark of the Dark Iron Clan", "Mark of the Wildhammer Clan I", "Mark of the Wildhammer Clan II", "Mark of the Wildhammer Clan III", "Mark of the Wildhammer Clan IV"],
+   "female": ["Mark of the Dark Iron Clan", "Mark of the Wildhammer Clan I", "Mark of the Wildhammer Clan II", "Mark of the Wildhammer Clan III", "Mark of the Wildhammer Clan IV"]
+  },
+  "Night Elf": {
+   "male": ["Mark of Nature I", "Mark of Nature II", "Mark of Nature III", "Night Elf: Demon", "Mark of the Demon Hunter", "Mark of Necromancy II"],
+   "female": ["Mark of Nature I", "Mark of Nature II", "Night Elf: Demon", "Mark of the Demon Hunter"]
+  },
+  "Gnome": {
+   "male": ["Mark of Necromancy III", "Mark of Radioactive Fallout"],
+   "female": ["Mark of Necromancy III", "Mark of Radioactive Fallout"]
+  },
+  "High Elf": {
+   "male": ["Mark of Magic Addiction", "Mark of the Dark Ranger"],
+   "female": ["Mark of Magic Addiction", "Mark of the Dark Ranger"]
+  },
+  "Orc": {
+   "male": ["Orc: Blackrock II", "Mark of the Dreadskull Clan I", "Mark of the Dreadskull Clan II", "Mark of the Dreadskull Clan III", "Mark of the Blackrock Clan II", "Mark of Mag'har Heritage", "Mark of the Burning Blade", "Mark of Blackrock Clan I"],
+   "female": ["Mark of the Blackrock Clan II", "Mark of the Burning Blade"]
+  },
+  "Undead": {
+   "male": ["Mark of Darkness"],
+   "female": ["Mark of Darkness", "Undead: Blood Widow"]
+  },
+  "Tauren": {
+   "male": ["Mark of the Grim Totem", "Mark of the Spirit Walker"],
+   "female": ["Mark of the Grim Totem", "Mark of the Spirit Walker"]
+  },
+  "Troll": {
+   "male": ["Mark of Zul'Farrak Curse", "Mark of the Frozen Trolls", "Mark of the Dark Trolls"],
+   "female": ["Mark of Zul'Farrak Curse", "Mark of the Frozen Trolls", "Mark of the Dark Trolls"]
+  }
+ }
+}

@@ -9,7 +9,7 @@ import path from 'node:path';
 import {launch} from './cdp.mjs';
 
 const args=process.argv.slice(2),flag=name=>{const i=args.indexOf(name);return i>=0?args[i+1]:null;};
-const [base,out]=args.filter((a,i)=>!a.startsWith('--')&&!['--ids','--race','--gender'].includes(args[i-1]));
+const [base,out]=args.filter((a,i)=>!a.startsWith('--')&&!['--ids','--race','--gender','--wait'].includes(args[i-1]));
 if(!out){console.error('usage: node tools/models/render_skins.mjs <server base url> <out folder> [--ids a,b] [--race N] [--gender 0|1] [--unlabelled-only] [--default]');process.exit(2);}
 fs.mkdirSync(out,{recursive:true});
 const ids=flag('--ids')?.split(','),onlyRace=flag('--race')?Number(flag('--race')):null,onlyGender=flag('--gender')!==null?Number(flag('--gender')):null;
@@ -34,7 +34,7 @@ try {
     await browser.eval(`location.hash='outfit='+encodeURIComponent(${JSON.stringify(outfit)}); 1`);
     // wait until the model of this body is up with this skin applied and has stopped loading
     const ready=await browser.waitFor(`(()=>{const o=window.__outfitter;return !!o&&!!o.actor()&&o.outfit().race===${job.race}&&o.outfit().gender===${job.gender}&&${job.id?`o.outfit().skin===${JSON.stringify(job.id)}`:'true'}&&document.getElementById('model-status').hidden})()`,40000);
-    await browser.sleep(1800);                                  // textures arrive after the actor exists
+    await browser.sleep(Number(flag('--wait')||1800));                                  // textures arrive after the actor exists
     const box=await browser.eval('(()=>{const r=document.querySelector(".model-wrap").getBoundingClientRect();return {x:r.x,y:r.y+scrollY,width:r.width,height:r.height}})()');
     fs.writeFileSync(path.join(out,`${job.id||'default'}__${job.race}-${job.gender}.png`),await browser.screenshot(box));
     if(!ready)console.log('not ready:',job);

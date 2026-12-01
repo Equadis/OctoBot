@@ -13,7 +13,7 @@ OBJ = 'Item/ObjectComponents/'
 
 
 class FakeInfo:
-    NAMES = {1: 'LShoulder_A.mdx', 2: 'RShoulder_A.mdx', 3: 'Shoulder_A_Blue', 4: 'Sword_A.mdx', 5: 'Sword_A_Red'}
+    NAMES = {1: 'LShoulder_A.mdx', 2: 'RShoulder_A.mdx', 3: 'Shoulder_A_Blue', 4: 'Sword_A.mdx', 5: 'Sword_A_Red', 6: 'Shoulder_A_Blue_Eagle', 7: 'shoulder_a_blue'}
 
     def __init__(self, rows):
         self.rows = rows
@@ -50,9 +50,9 @@ def make(files, rows):
     return b
 
 
-def row(c1=0, c2=0, c3=0):
+def row(c1=0, c2=0, c3=0, c4=0):
     values = [0] * 23
-    values[1], values[2], values[3] = c1, c2, c3
+    values[1], values[2], values[3], values[4] = c1, c2, c3, c4
     return tuple(values)
 
 
@@ -62,7 +62,7 @@ class WithoutGameFiles(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_shoulders_get_a_left_and_right_model_and_one_shared_texture(self):
+    def test_shoulders_get_a_left_and_right_model_and_a_texture_for_each(self):
         b = make([OBJ + 'Shoulder/LShoulder_A.m2', OBJ + 'Shoulder/RShoulder_A.m2', OBJ + 'Shoulder/Shoulder_A_Blue.blp'], {10: row(1, 2, 3)})
         record, files = b.shoulder(10, 4)
         entries = record['ModelFiles']['10']
@@ -72,6 +72,29 @@ class WithoutGameFiles(unittest.TestCase):
         self.assertEqual(list(record['Textures']), ['2'])
         self.assertEqual(record['Item']['InventoryType'], 3)
         self.assertEqual(len(files), 6)
+
+    def test_the_right_shoulder_is_textured_so_the_viewer_does_not_draw_it_black(self):
+        # The viewer textures the second model from Textures2. A record without it left the right pauldron untextured (drawn black).
+        b = make([OBJ + 'Shoulder/LShoulder_A.m2', OBJ + 'Shoulder/RShoulder_A.m2', OBJ + 'Shoulder/Shoulder_A_Blue.blp'], {10: row(1, 2, 3)})
+        record, _ = b.shoulder(10, 4)
+        self.assertEqual(record['Textures2'], record['Textures'])              # no separate right texture named: the same file
+        self.assertTrue(record['Textures2']['2'])
+        same_name = make([OBJ + 'Shoulder/LShoulder_A.m2', OBJ + 'Shoulder/RShoulder_A.m2', OBJ + 'Shoulder/Shoulder_A_Blue.blp'], {10: row(1, 2, 3, 7)})
+        record, _ = same_name.shoulder(10, 4)                                    # column 4 names the same texture in other letters
+        self.assertEqual(record['Textures2'], record['Textures'])
+
+    def test_an_asymmetric_shoulder_keeps_its_own_right_texture(self):
+        files = [OBJ + 'Shoulder/LShoulder_A.m2', OBJ + 'Shoulder/RShoulder_A.m2', OBJ + 'Shoulder/Shoulder_A_Blue.blp', OBJ + 'Shoulder/Shoulder_A_Blue_Eagle.blp']
+        record, _ = make(files, {10: row(1, 2, 3, 6)}).shoulder(10, 4)
+        self.assertNotEqual(record['Textures2']['2'], record['Textures']['2'])
+        self.assertEqual(len({record['Textures']['2'], record['Textures2']['2']}), 2)
+
+    def test_a_missing_right_texture_file_falls_back_to_the_left_one_and_is_reported(self):
+        files = [OBJ + 'Shoulder/LShoulder_A.m2', OBJ + 'Shoulder/RShoulder_A.m2', OBJ + 'Shoulder/Shoulder_A_Blue.blp']
+        b = make(files, {10: row(1, 2, 3, 6)})
+        record, _ = b.shoulder(10, 4)
+        self.assertEqual(record['Textures2'], record['Textures'])
+        self.assertIn('Shoulder_A_Blue_Eagle', b.missing_textures)
 
     def test_a_shoulder_with_one_side_missing_has_no_record(self):
         b = make([OBJ + 'Shoulder/LShoulder_A.m2'], {10: row(1, 2, 3)})
@@ -135,6 +158,7 @@ class AgainstZamsRecords(unittest.TestCase):
         self.assertEqual([e['ExtraData'] for e in record['ModelFiles']['31024']], [0, 1])
         self.assertEqual(sorted(record['ComponentModels']), ['0', '1'])
         self.assertEqual(list(record['Textures']), ['2'])
+        self.assertEqual(list(record['Textures2']), ['2'])
         for display, inventory, klass, sub in ((30606, 21, 2, 8), (20552, 26, 2, 2)):    # Thunderfury, a bow
             record, _ = b.prop(display, inventory, klass, sub)
             self.assertEqual([e['ExtraData'] for e in record['ModelFiles'][str(display)]], [-1])

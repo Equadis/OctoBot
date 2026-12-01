@@ -7,7 +7,7 @@ missing.json comes from find_missing_displays.py. For each display id this write
 
 How a record is built (checked against Zam's records for Pauldrons of Might, Thunderfury and a bow: same number of models, same ExtraData for
 left and right, same texture type):
-  * ItemDisplayInfo.dbc names a left and a right model (columns 1 and 2) and a texture (column 3). Shoulders: Item\\ObjectComponents\\Shoulder\\<name>.m2
+  * ItemDisplayInfo.dbc names a left and a right model (columns 1 and 2) and a texture (column 3; the right shoulder's own texture is column 4). Shoulders: Item\\ObjectComponents\\Shoulder\\<name>.m2
     for each side, ExtraData 0 and 1. Weapons, shields and ranged: Item\\ObjectComponents\\Weapon\\ or ...\\Shield\\<name>.m2, one model, ExtraData -1.
   * The model's own "object skin" slot (texture type 2) is filled from the display's texture, written as Textures {"2": id}. Textures the model
     names itself (spell glows, reflections) are converted and shared.
@@ -69,8 +69,8 @@ class PropBuilder:
         name = self.info.string(offset) if offset else ''
         return name.rsplit('.', 1)[0] if name else ''
 
-    def _item_texture(self, display_id, folders):
-        name = self._name(3, display_id)
+    def _item_texture(self, display_id, folders, column=3):
+        name = self._name(column, display_id)
         if not name:
             return None
         for folder in folders:
@@ -80,9 +80,10 @@ class PropBuilder:
         self.missing_textures.append(name)
         return None
 
-    def _record(self, display_id, inventory_type, item_class, subclass, entries, texture):
+    def _record(self, display_id, inventory_type, item_class, subclass, entries, texture, texture2=None):
         return {
-            'Model': 0, 'Textures': {str(OBJECT_SKIN_TYPE): texture} if texture else None, 'Textures2': None, 'TextureFiles': None,
+            'Model': 0, 'Textures': {str(OBJECT_SKIN_TYPE): texture} if texture else None,
+            'Textures2': {str(OBJECT_SKIN_TYPE): texture2} if texture2 else None, 'TextureFiles': None,
             'ModelFiles': {str(display_id): entries},
             'Item': {'Flags': 0, 'InventoryType': inventory_type, 'ItemClass': item_class, 'ItemSubClass': subclass, 'HideGeosetMale': None,
                      'HideGeosetFemale': None, 'GeosetGroup': [0] * 6, 'AttachGeosetGroup': [0] * 6, 'GeosetGroupOverride': 0, 'ItemVisual': 0, 'ParticleColor': None},
@@ -104,7 +105,12 @@ class PropBuilder:
             ids, out = result
             files.update(out)
             entries.append({'FileDataId': ids['model'], 'Gender': 2, 'Class': 0, 'Race': 0, 'ExtraData': side})
-        record = self._record(display_id, SHOULDER_SLOT, 4, subclass, entries, self._item_texture(display_id, ('Shoulder',)))
+        # ItemDisplayInfo.dbc gives the left model its texture in column 3 and the right model its own in column 4 (the same name for nearly every
+        # shoulder, a different one for a few, such as the gold PvP plate whose right pauldron carries the eagle). The viewer textures the second
+        # model from Textures2, so a record without it leaves the right pauldron with no texture and the viewer draws it black.
+        left = self._item_texture(display_id, ('Shoulder',))
+        right = self._item_texture(display_id, ('Shoulder',), column=4) or left
+        record = self._record(display_id, SHOULDER_SLOT, 4, subclass, entries, left, right)
         record['ComponentModels'] = {'0': display_id, '1': display_id}
         return record, files
 
