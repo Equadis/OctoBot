@@ -28,13 +28,12 @@
     var doc = nav.ownerDocument, current = nav.getAttribute('data-current');
     while (nav.firstChild) nav.removeChild(nav.firstChild);
     GROUPS.forEach(function (group) {
-      var box = doc.createElement('details');
-      box.open = true;
+      var box = doc.createElement('div');
       box.className = 'nav-group';
       box.setAttribute('role', 'group');
       box.setAttribute('aria-label', group.label);
-      var heading = doc.createElement('summary');
-      heading.className = 'collapse-toggle nav-group-title';
+      var heading = doc.createElement('div');                      // a heading, not a control: the groups are always open
+      heading.className = 'nav-group-title';
       heading.textContent = group.label;
       box.appendChild(heading);
       var links = doc.createElement('div');
