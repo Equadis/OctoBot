@@ -94,3 +94,33 @@ test('the Auction House page loads its auction module and shared viewer counter'
   assert.match(html,/<script src="\.\.\/viewer-presence\.js\?v=[^"]+" defer><\/script>/);
   assert.doesNotMatch(html,/ah-maintenance-notice/);
 });
+
+test('the navigation groups are permanently open: headings are plain text, with no arrow, details or collapse control',()=>{
+  const nav=el('nav');nav.attrs['data-current']='sim';render(nav,'');
+  assert.equal(nav.children.length,4);
+  for(const g of nav.children){
+    assert.equal(g.tag,'div',g.attrs['aria-label']);                       // not <details>
+    assert.equal(g.open,undefined);
+    const title=g.children.find(c=>c.className==='nav-group-title');
+    assert.ok(title,'the heading is still there');
+    assert.equal(title.tag,'div');                                        // not <summary>
+    assert.ok(!/collapse/.test(title.className));
+  }
+  assert.doesNotMatch(source,/summary|details|collapse-toggle|localStorage/);
+  const css=readFileSync(new URL('site-theme.css',docs),'utf8');
+  assert.doesNotMatch(css,/nav-group:not\(\[open\]\)/);
+  assert.match(css,/\.page-nav \.nav-group-title\{font-size:12px;font-weight:600/);          // the heading look is unchanged
+  assert.match(css,/\.nav-group\+\.nav-group\{[^}]*border-left:1px solid var\(--line\)/);      // and so are the dividers
+});
+
+test('other collapsible panels keep their collapse control (only the navigation was flattened)',()=>{
+  assert.match(readFileSync(new URL('auction-house/auction.js',docs),'utf8'),/el\('summary',title,'collapse-toggle'\)/);
+  assert.match(readFileSync(new URL('site-theme.css',docs),'utf8'),/\.collapse-toggle::after/);
+});
+
+test('the Dressing Room shows the shared Under Construction notice right after the tabs and still has its tools',()=>{
+  const html=page('outfitter');
+  assert.match(html,/data-current="outfitter"><\/nav><script src="\.\.\/site-nav\.js[^"]*"><\/script>\s*<div class="site-construction-banner" role="note"><strong>Under Construction<\/strong>/);
+  for(const id of ['save','share'])assert.match(html,new RegExp('id="'+id+'"'));      // nothing was disabled or removed
+  assert.doesNotMatch(html,/<div class="site-construction-banner"[^>]*>[^]*<\/div>[^]*<div class="site-construction-banner"/);   // one notice
+});
