@@ -20,7 +20,13 @@
 <title>OctoBot · Home</title>
 <link rel="icon" href="favicon.png" type="image/png">
 <!-- Links shared before the home page existed point at /#server=... (the Population graph); send them there. -->
-<script>if(/^#server=/.test(location.hash))location.replace('population/'+location.search+location.hash);</script>
+<script>
+if (location.hostname === 'equadis.github.io') {
+  location.replace('https://equadis.dev/octobot/' + (/^#server=/.test(location.hash) ? 'population/' : '') + location.search + location.hash);
+} else if (/^#server=/.test(location.hash)) {
+  location.replace('population/' + location.search + location.hash);
+}
+</script>
 <link rel="stylesheet" href="themes.css?v=20261201-eq1"><script src="theme.js?v=20261201-eq1"></script><script src="storage-migrate.js?v=20261201-eq1" defer></script><link rel="stylesheet" href="site-theme.css?v=20261201-ui3">
 <script src="site-tooltips.js?v=20261116-tips1" defer></script>
 <link rel="stylesheet" href="home.css?v=20261126-groups">
