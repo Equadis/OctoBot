@@ -779,6 +779,33 @@ describe("WorldClient (against a scripted mock server)", () => {
 
     const settle = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
 
+    it("reports a World join and removal only when they affect this client", async () => {
+      const notices: { channel: string; kind: string }[] = [];
+      const { socket, client } = await connect({
+        onChannelMembership: (channel, kind) => notices.push({ channel, kind }),
+      });
+      const notify = (type: number, target?: bigint) => {
+        const packet = new PacketWriter().u8(type).cString("World");
+        if (target !== undefined) packet.u64LE(target).u64LE(0x123n);
+        socket.pushPacket(WorldOpcode.SMSG_CHANNEL_NOTIFY, packet.toBuffer());
+      };
+      notify(0x02);
+      notify(0x01, 0x99n);
+      notify(0x12, 0x99n);
+      notify(0x12);
+      notify(0x12, 0xabcdn);
+      notify(0x02);
+      notify(0x03);
+      await settle();
+      expect(notices).toEqual([
+        { channel: "World", kind: "joined" },
+        { channel: "World", kind: "left" },
+        { channel: "World", kind: "joined" },
+        { channel: "World", kind: "left" },
+      ]);
+      client.close();
+    });
+
     it("routes a combat log line to onCombat", async () => {
       const events: CombatEvent[] = [];
       const { socket, client } = await connect({ onCombat: (event) => events.push(event) });

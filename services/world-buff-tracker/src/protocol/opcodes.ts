@@ -49,6 +49,7 @@ export enum WorldOpcode {
   SMSG_GUILD_EVENT = 0x92,
   CMSG_MESSAGECHAT = 0x95,
   SMSG_MESSAGECHAT = 0x96,
+  SMSG_CHANNEL_NOTIFY = 0x99,
   /** Request the friends list (empty body). Reply SMSG_FRIEND_LIST starts with a u8 count. */
   CMSG_FRIEND_LIST = 0x66,
   /** The friends list. Body: u8 count, then per friend. Its count = how many friends are on file. */

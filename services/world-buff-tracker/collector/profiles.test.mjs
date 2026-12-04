@@ -6,7 +6,7 @@ test("population and chat jobs have distinct global slots over a minute",()=>{
   const slots = new Map();
   for (const [profile, config] of Object.entries(PROFILES)) {
     for (const kind of ["info", "chat"]) {
-      const job = config[kind];
+      const job = config[kind] ?? (kind === "chat" ? config.optionalChat : undefined);
       if (!job) continue;
       const label = `${profile}.${kind}`;
       for (let second = job.offset; second < 60; second += job.period) {
@@ -20,3 +20,14 @@ test("profile fails closed on wrong account or realm",()=>{assert.throws(()=>get
 test("clock slots do not drift",()=>{assert.equal(nextSlotMs(10001,10,2),12000);assert.equal(nextSlotMs(12000,10,2),22000);});
 
 test("live jobs fail closed if their enablement or private variables are missing",()=>{for(const key of Object.keys(PROFILES)){const p=getProfile({COLLECTOR_PROFILE:key});assert.throws(()=>validateLiveProfile(p,{}),/METRICS_PUSH_TOKEN/);assert.doesNotThrow(()=>validateLiveProfile(p,{METRICS_PUSH_TOKEN:"test-only",RAID_STATE_KEY:"synthetic-key-for-test",WORLD_CHAT_ENABLED:"true",AUCTION_PUSH_TOKEN:"test-only",AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true"}));}assert.throws(()=>validateLiveProfile(getProfile({COLLECTOR_PROFILE:"OBPVEAH"}),{METRICS_PUSH_TOKEN:"test-only"}),/AUCTION_PUSH_TOKEN/);});
+
+test("PvP and Hardcore World Chat can be enabled without changing their other jobs",()=>{
+ for(const key of ["OBPVPSW","OVHCSW"]){
+  const off=getProfile({COLLECTOR_PROFILE:key});
+  const on=getProfile({COLLECTOR_PROFILE:key,WORLD_CHAT_ENABLED:"true"});
+  assert.equal(off.chat,undefined);
+  assert.equal(on.chat.period,10);
+  assert.deepEqual({...on,chat:undefined},off);
+ }
+ assert.equal(getProfile({COLLECTOR_PROFILE:"OBPVEAH",WORLD_CHAT_ENABLED:"true"}).chat,undefined);
+});
