@@ -16,6 +16,16 @@ let showGuilds=true;try{showGuilds=localStorage.getItem("octobot-chat-guilds")!=
 const guildToggle=byId("chat-show-guilds");guildToggle.checked=showGuilds;document.body.classList.toggle("hide-chat-guilds",!showGuilds);
 guildToggle.addEventListener("change",()=>{showGuilds=guildToggle.checked;document.body.classList.toggle("hide-chat-guilds",!showGuilds);try{localStorage.setItem("octobot-chat-guilds",showGuilds?"show":"hide");}catch{}});
 function node(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
+const feedStatus={
+  live:"Live · receiving and storing World chat",
+  receiving:"Receiving World chat · awaiting message upload",
+  quiet:"World channel joined · no recent activity",
+  joining:"Collector connected · waiting for World channel",
+  degraded:"Degraded · check channel membership or upload",
+  unverified:"Heartbeat received · chat delivery unverified",
+  disconnected:"World Chat collector disconnected",
+  waiting:"Waiting for World Chat collector"
+};
 function status(state,text){const e=byId("feed-state");e.dataset.state=state;e.textContent=text;}
 function empty(parent,message){parent.replaceChildren(node("div","chat-empty",message));}
 let focusedPlayer="",knownPlayers=new Set();
@@ -361,10 +371,12 @@ async function poll(){
     const data=await response.json();
     if(token!==generation||data.realm!==realm)return;
     for(const key of ["world","gm","lfg","wtb","wts"])if(!Array.isArray(data[key]))throw Error("Invalid feed");
-    current=data;status(data.status,data.status==="live"?"Live · collector connected":data.status==="stale"?"Collector stale · last known messages":"Waiting for collector");
+    current=data;
+    const state=data.health?data.status:({live:"unverified",stale:"disconnected"}[data.status]??"waiting");
+    status(state,feedStatus[state]??feedStatus.waiting);
     byId("last-updated").textContent="Updated "+new Date(data.generatedAt).toISOString().slice(11,19)+" UTC";
     mergeLiveHistory("world",data.world,false);mergeLiveHistory("gm",data.gm,false);drawHistory("world");drawHistory("gm");drawListings();
-  }catch{if(token===generation)status("error","Feed unavailable · retrying");}
+  }catch{if(token===generation)status("error","Degraded · feed unavailable, retrying");}
   finally{clearTimeout(timeout);requesting=false;if(token!==generation)void poll();}
 }
 select.addEventListener("change",()=>{generation++;controller?.abort();const u=new URL(location.href);u.searchParams.set("realm",select.value);window.history.replaceState(null,"",u);clearTimeout(searchTimer);reset();resetHistory(historyQuery);status("waiting","Connecting…");void poll();});

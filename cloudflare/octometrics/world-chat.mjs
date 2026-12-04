@@ -66,6 +66,42 @@ export async function itemTooltipRoute(url,fetcher=fetch,Rewriter=globalThis.HTM
  }catch{return reply({error:"item database unavailable"},502);}
 }
 
+const HEALTH_STALE_MS = 90_000;
+const RECENT_CHAT_MS = 120_000;
+
+async function readCollectorHealth(db,realm,legacyHeartbeat,now){
+  let reports;
+  try{
+    const [result]=await db.batch([db.prepare(
+      "SELECT reported_ms,channel_joined,join_failed,last_packet_ms,last_message_upload_ms,upload_failed FROM world_chat_health WHERE realm=?"
+    ).bind(realm)]);
+    reports=result.results;
+  }catch(error){
+    // The existing feed can still serve history during a staggered schema rollout.
+    if(!/no such table: (?:main\.)?world_chat_health\b/i.test(String(error?.message??error)))throw error;
+    reports=[];
+  }
+  const latest=key=>reports.reduce((max,row)=>Math.max(max,row[key]??0),0)||null;
+  const lastCollectorAt=latest("reported_ms");
+  const active=reports.filter(row=>now-row.reported_ms<=HEALTH_STALE_MS);
+  const joined=active.filter(row=>row.channel_joined);
+  const receiving=joined.some(row=>row.last_packet_ms!==null&&now-row.last_packet_ms<=RECENT_CHAT_MS);
+  const lastMessageUploadAt=latest("last_message_upload_ms");
+  const operational=active.some(row=>!row.upload_failed);
+  let status="disconnected";
+  if(active.length){
+    if(!joined.length)status=active.some(row=>row.join_failed||row.upload_failed)?"degraded":"joining";
+    else if(!operational||active.some(row=>row.upload_failed||!row.channel_joined))status="degraded";
+    else if(receiving&&lastMessageUploadAt!==null&&now-lastMessageUploadAt<=RECENT_CHAT_MS)status="live";
+    else if(receiving)status="receiving";
+    else status="quiet";
+  }else if(legacyHeartbeat!==null&&now-legacyHeartbeat<=HEALTH_STALE_MS)status="unverified";
+  else if(lastCollectorAt===null&&legacyHeartbeat===null)status="waiting";
+  return {status,collectorConnected:active.length>0,channelJoined:joined.length>0,
+    receivingMessages:receiving,ingestionOperational:operational,lastCollectorAt,
+    lastMessageReceivedAt:latest("last_packet_ms"),lastMessageUploadAt};
+}
+
 export async function worldChatRoute(request,env){
   const url=new URL(request.url);
   if(url.pathname==="/api/world-chat/item-tooltip"&&request.method==="GET")return itemTooltipRoute(url);
@@ -89,6 +125,10 @@ export async function worldChatRoute(request,env){
        !Array.isArray(payload.messages)||payload.messages.length>20)return reply({error:"invalid public channel batch"},400);
     const guilds=payload.guilds??[];
     if(!Array.isArray(guilds)||guilds.length>10)return reply({error:"invalid guild batch"},400);
+    const health=payload.health;
+    if(health!==undefined&&(!health||typeof health.channelJoined!=="boolean"||typeof health.joinFailed!=="boolean"||typeof health.uploadFailed!=="boolean"||
+      !(health.lastPacketAt===null||Number.isSafeInteger(health.lastPacketAt)&&health.lastPacketAt>0&&health.lastPacketAt<=now+5000)))
+      return reply({error:"invalid collector health"},400);
     const statements=receiptSchema(db);
     for(const g of guilds){
       if(!g||typeof g.authorKey!=="string"||!/^[0-9]{1,20}$/.test(g.authorKey)||g.authorKey==="0"||
@@ -120,9 +160,24 @@ export async function worldChatRoute(request,env){
     }
     // One bounded multi-row write keeps the statement/parameter count within D1 limits.
     if(searchRows.length)statements.push(db.prepare("WITH candidates(realm,id,message,observed_ms) AS (VALUES "+searchRows.map(()=>"(?,?,?,?)").join(",")+") INSERT OR IGNORE INTO world_chat_search_text(realm,id,message,observed_ms) SELECT c.realm,c.id,c.message,c.observed_ms FROM candidates c JOIN world_chat_messages m ON m.realm=c.realm AND m.id=c.id").bind(...searchRows.flat()));
-    // Heartbeat is sent only after a valid World packet was seen on this connection.
+    // Preserve the legacy heartbeat for clients that have not yet rolled forward.
     statements.push(db.prepare("INSERT INTO world_chat_heartbeat(realm,observed_ms) VALUES(?,?) ON CONFLICT(realm) DO UPDATE SET observed_ms=MAX(observed_ms,excluded.observed_ms)").bind(payload.realm,now));
-    await db.batch(statements);
+    if(health){
+      statements.push(db.prepare(`INSERT INTO world_chat_health
+        (realm,source,reported_ms,channel_joined,join_failed,last_packet_ms,last_message_upload_ms,upload_failed)
+        VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(realm,source) DO UPDATE SET
+        reported_ms=excluded.reported_ms,channel_joined=excluded.channel_joined,join_failed=excluded.join_failed,last_packet_ms=excluded.last_packet_ms,
+        last_message_upload_ms=COALESCE(excluded.last_message_upload_ms,world_chat_health.last_message_upload_ms),
+        upload_failed=excluded.upload_failed WHERE excluded.reported_ms>=world_chat_health.reported_ms`).bind(
+        payload.realm,payload.account,now,Number(health.channelJoined),Number(health.joinFailed),health.lastPacketAt,
+        searchRows.length?now:null,Number(health.uploadFailed)));
+    }
+    try{await db.batch(statements);}
+    catch(error){
+      const reason=/no such (?:table|column)/i.test(String(error?.message??error))?"schema_missing":"database_error";
+      console.warn("World Chat ingestion failed",payload.realm,reason);
+      return reply({error:"World Chat database unavailable",code:reason},503);
+    }
     return reply({ok:true},202);
   }
   if(url.pathname==="/api/world-chat"&&request.method==="GET"){
@@ -136,7 +191,8 @@ export async function worldChatRoute(request,env){
     ]);
     const last=heartbeat.results[0]?.observed_ms??null;
     const listings=r=>r.results.map(x=>({tag:x.tag,author:x.author,guild:x.guild??null,level:x.level??null,classId:x.class_id??null,...publicChatMessage(x.message),time:x.observed_ms,expiresAt:x.observed_ms+TTL}));
-    return reply({realm,generatedAt:now,lastCollectorAt:last,status:last===null?"waiting":now-last>45000?"stale":"live",world:world.results.map(publicLine).reverse(),gm:gm.results.map(publicLine).reverse(),lfg:listings(lfg),wtb:listings(wtb),wts:listings(wts)});
+    const health=await readCollectorHealth(db,realm,last,now);
+    return reply({realm,generatedAt:now,lastCollectorAt:health.lastCollectorAt??last,status:health.status,health,world:world.results.map(publicLine).reverse(),gm:gm.results.map(publicLine).reverse(),lfg:listings(lfg),wtb:listings(wtb),wts:listings(wts)});
   }
   return reply({error:"method not allowed"},405);
 }

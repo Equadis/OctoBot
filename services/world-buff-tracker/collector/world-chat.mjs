@@ -13,24 +13,46 @@ export function decodeWorldPacket(channel,sender,text,raw){
     return {gm:raw[tag]===3,text:text.trim(),channel:"world",chatType:raw[0]};
   }catch{return null;}
 }
-export function createWorldChat({account,config,log,getWorld}){
-  const sources={"N\u0027Zoth":["OBPVEDMFA","OBPVEDMFH"],"Y\u0027Shaarj":[],"C\u0027Thun":[]};
-  const enabled=process.env.WORLD_CHAT_ENABLED==="true"&&sources[account.realmName]?.includes(account.account.toUpperCase())&&!!config.pushUrl&&!!config.pushToken;
-  let queue=[],timer=null,busy=false,seen=false,stopped=false,lookupCount=0,lastWarn=0,retryAt=0,backoff=10000,lastSuccessfulUpload=0;
+const BATCH_SIZE = 20;
+const MAX_QUEUE = 250;
+const MAX_QUEUE_AGE = 100_000;
+const HEALTH_INTERVAL = 30_000;
+
+export function createWorldChat({account,config,log,getWorld,fetcher=fetch,now=Date.now}){
+  let queue=[],active=false,busy=false,joined=false,joinAt=0,joinDelay=15_000,joinAttempts=0;
+  let lookupCount=0,lastWarn=-Infinity,retryAt=0,backoff=5000,lastSuccessfulUpload=-Infinity;
+  let lastPacketAt=null,uploadFailed=false,healthDirty=true,drops=0;
+  const ingestUrl=new URL("/api/world-chat/ingest",config.pushUrl);
+  function setJoined(value){
+    if(joined===value)return;
+    joined=value;
+    healthDirty=true;
+    log.info(value?"World Chat channel membership confirmed":"World Chat channel membership lost");
+    if(value){joinDelay=15_000;joinAttempts=0;}
+  }
+  function join(){
+    if(joined||now()<joinAt)return;
+    joinAttempts++;
+    if(joinAttempts===2){healthDirty=true;log.warn("World Chat channel join has not been confirmed");}
+    joinAt=now()+joinDelay;
+    joinDelay=Math.min(joinDelay*2,120_000);
+    try{getWorld().joinChannel("world");}
+    catch{log.warn("World Chat channel join request failed");}
+  }
   const names=new Map(),pending=new Map(),guildCache=new Map(),guildRequests=new Map(),guildOut=new Map();
   let guildBusy=false,lastLookup=0;
   function queueGuild(guid,name){
     if(!name||name==="Unknown player")return;
-    if(Date.now()-(guildCache.get(guid)??0)<30*60*1000||guildRequests.has(guid))return;
+    if(now()-(guildCache.get(guid)??0)<30*60*1000||guildRequests.has(guid))return;
     if(guildRequests.size>=500)guildRequests.delete(guildRequests.keys().next().value);
     guildRequests.set(guid,name);
   }
   function observeWho(players){
-    if(!enabled||stopped||!Array.isArray(players))return;
+    if(!active||!Array.isArray(players))return;
     const byName=new Map(players.filter(p=>typeof p.name==="string"&&typeof p.guild==="string").map(p=>[p.name.toLowerCase(),p]));
     for(const [guid,name] of guildRequests){
       if(!byName.has(name.toLowerCase()))continue;
-      const time=Date.now(),profile=byName.get(name.toLowerCase()),guild=profile.guild.slice(0,100);
+      const time=now(),profile=byName.get(name.toLowerCase()),guild=profile.guild.slice(0,100);
       if(guildCache.size>=3000)guildCache.delete(guildCache.keys().next().value);
       guildCache.set(guid,time);guildRequests.delete(guid);
       if(guildOut.size>=250)guildOut.delete(guildOut.keys().next().value);
@@ -38,10 +60,10 @@ export function createWorldChat({account,config,log,getWorld}){
     }
   }
   async function guildTick(){
-    const world=getWorld(),now=Date.now();
-    if(!enabled||stopped||!seen||guildBusy||!world?.isReady||typeof world.whoOnce!=="function"||now-lastLookup<55000||!guildRequests.size)return;
+    const world=getWorld(),time=now();
+    if(!active||!joined||guildBusy||!world?.isReady||typeof world.whoOnce!=="function"||time-lastLookup<55000||!guildRequests.size)return;
     const [guid,name]=guildRequests.entries().next().value;
-    guildBusy=true;lastLookup=now;
+    guildBusy=true;lastLookup=time;
     try{
       const result=await world.whoOnce({playerName:name},5000);
       const match=result?.players?.find(p=>typeof p.name==="string"&&p.name.toLowerCase()===name.toLowerCase());
@@ -49,7 +71,7 @@ export function createWorldChat({account,config,log,getWorld}){
     }catch{}
     finally{
       // No result is not proof of being guildless. Rotate unanswered requests to avoid starvation.
-      if(guildRequests.has(guid)){guildRequests.delete(guid);guildRequests.set(guid,name);}
+      if(active&&guildRequests.has(guid)){guildRequests.delete(guid);guildRequests.set(guid,name);}
       guildBusy=false;
     }
   }
@@ -67,40 +89,95 @@ export function createWorldChat({account,config,log,getWorld}){
     pending.set(guid,p);return p;
   }
   async function flush(){
-    if(!seen||busy||stopped||Date.now()<retryAt)return;
-    busy=true;const now=Date.now();queue=queue.filter(x=>x.time>=now-100000);
-    const messages=queue.splice(0,20);
-    for(const [key,item] of guildOut)if(item.time<now-100000)guildOut.delete(key);
-    const guilds=[...guildOut.entries()].slice(0,10);
-    // Preserve the 45-second live-status window without writing empty batches every five seconds.
-    // A heartbeat at least every 30 seconds leaves margin for network delays.
-    if(!messages.length && !guilds.length && now-lastSuccessfulUpload<30000){busy=false;return;}
+    if(!active||busy)return;
+    join();
+    const time=now();
+    const previousLength=queue.length;
+    queue=queue.filter(line=>line.time>=time-MAX_QUEUE_AGE);
+    drops+=previousLength-queue.length;
+    for(const [key,item] of guildOut)if(item.time<time-MAX_QUEUE_AGE)guildOut.delete(key);
+
+    // After a failed upload, send health independently of the data batch.
+    const sendData=time>=retryAt&&!(uploadFailed&&healthDirty);
+    const messages=sendData?queue.splice(0,BATCH_SIZE):[];
+    const guilds=sendData?[...guildOut.entries()].slice(0,10):[];
+    if(!messages.length&&!guilds.length&&!healthDirty&&time-lastSuccessfulUpload<HEALTH_INTERVAL)return;
     for(const [key] of guilds)guildOut.delete(key);
-    function retryGuilds(){for(const [key,item] of guilds)if(!guildOut.has(key))guildOut.set(key,item);}
+    busy=true;
+    healthDirty=false;
+    const hasData=messages.length>0||guilds.length>0;
+    const report={channelJoined:joined,joinFailed:joinAttempts>1,lastPacketAt,uploadFailed:uploadFailed&&!messages.length};
+    let failure=null,retryable=true;
     try{
-      const url=new URL(config.pushUrl);url.pathname="/api/world-chat/ingest";url.search="";url.hash="";
-      const response=await fetch(url,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+config.pushToken},body:JSON.stringify({realm:account.realmName,account:account.account,channel:"world",messages,guilds:guilds.map(([,item])=>item)}),signal:AbortSignal.timeout(7000)});
-      if(response.ok){backoff=10000;retryAt=0;lastSuccessfulUpload=Date.now();}else{if(response.status>=500||response.status===429){queue=[...messages,...queue].slice(-250);retryGuilds();retryAt=Date.now()+backoff;backoff=Math.min(backoff*2,120000);}if(now-lastWarn>60000){lastWarn=now;log.warn("World Chat alpha: ingest HTTP "+response.status);}}
-    }catch{queue=[...messages,...queue].slice(-250);retryGuilds();retryAt=Date.now()+backoff;backoff=Math.min(backoff*2,120000);}
+      const response=await fetcher(ingestUrl,{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+config.pushToken},
+        body:JSON.stringify({realm:account.realmName,account:account.account,channel:"world",messages,guilds:guilds.map(([,item])=>item),health:report}),
+        signal:AbortSignal.timeout(7000)});
+      if(response.ok){
+        lastSuccessfulUpload=now();
+        if(hasData){
+          retryAt=0;
+          backoff=5000;
+        }
+        if(messages.length){
+          if(uploadFailed)log.info("World Chat message upload recovered");
+          uploadFailed=false;
+        }
+      }else{
+        failure="HTTP "+response.status;
+        retryable=response.status!==400&&response.status!==413;
+      }
+    }catch{failure="request failed";}
     finally{busy=false;}
+    if(!active)return;
+    if(failure){
+      if(messages.length)uploadFailed=true;
+      // A failed health-only report must back off as well.
+      if(!hasData)lastSuccessfulUpload=time;
+      else healthDirty=true;
+      retryAt=now()+backoff;
+      backoff=Math.min(backoff*2,60_000);
+      if(hasData&&retryable){
+        const queued=[...messages,...queue];
+        drops+=Math.max(0,queued.length-MAX_QUEUE);
+        queue=queued.slice(0,MAX_QUEUE);
+        for(const [key,item] of guilds)if(!guildOut.has(key))guildOut.set(key,item);
+      }else drops+=messages.length;
+    }
+    if((failure||drops)&&time-lastWarn>=60_000){
+      log.warn("World Chat: "+[failure,drops?drops+" queued messages dropped":null].filter(Boolean).join(", "));
+      drops=0;
+      lastWarn=time;
+    }
   }
   return {
     start(){
-      if(!enabled)return;
-      const world=getWorld();
-      if(typeof world?.joinChannel!=="function"){log.warn("World Chat alpha: client has no joinChannel support; feed disabled");return;}
-      try{world.joinChannel("world");log.info("World Chat alpha: joined requested public channel; awaiting valid packet");timer={active:true};}
-      catch{log.warn("World Chat alpha: could not join world");}
+      active=true;
+      join();
     },
     flush,guildTick,observeWho,
+    notice(channel,kind){
+      if(!active||channel.toLowerCase()!=="world")return;
+      if(kind==="joined")setJoined(true);
+      if(kind==="left"){
+        setJoined(false);
+        joinAt=Math.max(joinAt,now()+15_000);
+      }
+    },
     receive(channel,guid,text,raw){
-      if(!enabled||stopped||!timer)return;
+      if(!active)return;
       const packet=decodeWorldPacket(channel,guid,text,raw);
       if(!packet||!packet.text||packet.text.length>1200)return;
-      if(!seen)log.info("World Chat alpha: first valid public channel packet received");
-      seen=true;const time=Date.now(),id=randomUUID();
-      void nameFor(guid).then(author=>{if(stopped)return;queueGuild(guid,author);queue.push({id,time,authorKey:guid.toString(),author,message:packet.text,gm:packet.gm,channel:packet.channel,chatType:packet.chatType});if(queue.length>250)queue.shift();});
+      setJoined(true);
+      if(lastPacketAt===null)log.info("World Chat first verified public channel packet received");
+      const time=now(),id=randomUUID();
+      lastPacketAt=time;
+      void nameFor(guid).then(author=>{
+        if(!active)return;
+        queueGuild(guid,author);
+        queue.push({id,time,authorKey:guid.toString(),author,message:packet.text,gm:packet.gm,channel:packet.channel,chatType:packet.chatType});
+        if(queue.length>MAX_QUEUE){queue.shift();drops++;}
+      });
     },
-    stop(){stopped=true;timer=null;queue=[];guildRequests.clear();guildOut.clear();}
+    stop(){active=false;queue=[];guildRequests.clear();guildOut.clear();}
   };
 }

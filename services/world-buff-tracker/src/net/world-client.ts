@@ -89,6 +89,7 @@ export interface WorldClientHandlers {
   onCreatureName?: (entry: number, name: string | null) => void;
   /** A message on a global chat CHANNEL we joined (e.g. Turtle's "LFT" addon-comms channel). The
    *  raw body is passed too, since the channel layout is unconfirmed — the wiring logs it. */
+  onChannelMembership?: (channelName: string, kind: "joined" | "left") => void;
   onChannelMessage?: (channelName: string, senderGuid: bigint, text: string, raw: Buffer) => void;
   /** Result of a friend op / a friend's presence change (SMSG_FRIEND_STATUS): the FriendsResult and
    *  the resolved guid. A fresh add is ADDED_ONLINE/ADDED_OFFLINE — the presence read the broadcast
@@ -503,6 +504,9 @@ export class WorldClient {
         case WorldOpcode.SMSG_WHO:
           this.#handleWho(parseWhoResponseBody(body));
           break;
+        case WorldOpcode.SMSG_CHANNEL_NOTIFY:
+          this.#handleChannelMembership(body);
+          break;
         case WorldOpcode.SMSG_MESSAGECHAT:
           this.#handleChat(body);
           break;
@@ -704,6 +708,25 @@ export class WorldClient {
       this.#logger.debug(
         `world: could not read monster chat [${body.subarray(0, 64).toString("hex")}]: ${(error as Error).message}`,
       );
+    }
+  }
+
+  #handleChannelMembership(body: Buffer): void {
+    const notice = body[0];
+    const end = body.indexOf(0, 1);
+    if (end <= 1) return;
+    const channel = body.toString("utf8", 1, end);
+    if (notice === 0x02) {
+      this.#handlers.onChannelMembership?.(channel, "joined");
+      return;
+    }
+    // Kick/ban notifications are broadcast. Only a notification targeting us
+    // changes our membership.
+    const targetOffset = end + 1;
+    const removed = (notice === 0x12 || notice === 0x14) &&
+      body.length >= targetOffset + 16 && body.readBigUInt64LE(targetOffset) === this.#selfGuid;
+    if (notice === 0x03 || notice === 0x05 || removed) {
+      this.#handlers.onChannelMembership?.(channel, "left");
     }
   }
 

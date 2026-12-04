@@ -2,7 +2,7 @@ import test from "node:test";import assert from "node:assert/strict";
 import {listingKinds,cleanText} from "../world-chat-classify.mjs";
 import {validLine} from "../world-chat.mjs";
 import {decodeWorldPacket as decodeLegacyWorldPacket} from "../collector/dist-metrics/metrics/world-chat.js";
-import {decodeWorldPacket} from "../../../services/world-buff-tracker/collector/world-chat.mjs";
+import {createWorldChat,decodeWorldPacket} from "../../../services/world-buff-tracker/collector/world-chat.mjs";
 test("recruitment aliases, boundaries, multiple raids and trade exclusion",()=>{
   assert.deepEqual(listingKinds("LFM heal ZG / MC / Ony").map(x=>x.tag),["ZG","MC","Ony"]);
   assert.equal(listingKinds("I cleared MC yesterday").length,0);
@@ -55,6 +55,7 @@ function dbAdapter(){
  sql.exec(readFileSync(new URL("../migrations/0005_world_chat_guilds.sql",import.meta.url),"utf8"));
  sql.exec(readFileSync(new URL("../migrations/0006_world_chat_profiles.sql",import.meta.url),"utf8"));
  sql.exec(readFileSync(new URL("../migrations/0007_world_chat_history.sql",import.meta.url),"utf8"));
+ sql.exec(readFileSync(new URL("../migrations/0015_world_chat_health.sql",import.meta.url),"utf8"));
  return {sql,prepare(query){return {bind(...args){return {query,args}}}},async batch(statements){
    sql.exec("BEGIN");try{const out=statements.map(({query,args})=>{
      const stmt=sql.prepare(query);
@@ -87,10 +88,103 @@ test("real SQL lifecycle: auth, dedupe, realms, refresh, independent listings, e
   assert.equal((await read("Y'Shaarj")).world.length,1);
   now+=180000;await send([line(6,"1","LF2M WC")]);data=await read();assert.equal(data.lfg.length,2);
   assert.equal(data.lfg.find(x=>x.author==="Player1").expiresAt,now+300000);
-  now+=120000;data=await read();assert.equal(data.lfg.length,1);assert.equal(data.wtb.length,0);assert.equal(data.status,"stale");
+  now+=120000;data=await read();assert.equal(data.lfg.length,1);assert.equal(data.wtb.length,0);assert.equal(data.status,"disconnected");
   await worldChatCleanup(env);assert.equal(DB.sql.prepare("SELECT COUNT(*) AS n FROM world_chat_listings WHERE observed_ms<?").get(now-300000).n,0);
   now+=180000;assert.equal((await read()).lfg.length,0);
  }finally{Date.now=actual;DB.sql.close();}
+});
+
+test("deployed legacy payload reproduces rejection while the current public packet reaches history",async()=>{
+ const DB=dbAdapter(),env={DB,METRICS_PUSH_TOKEN:"test-only"};
+ const base="https://worker.example/api/world-chat";
+ const actualNow=Date.now;
+ let now=actualNow(),joins=0,forceDatabaseError=false;
+ Date.now=()=>now;
+ const post=(payload)=>worldChatRoute(new Request(base+"/ingest",{method:"POST",headers:{authorization:"Bearer test-only"},body:JSON.stringify(payload)}),env);
+ const read=async path=>(await worldChatRoute(new Request(base+path),env)).json();
+ const realm="N'Zoth",account="OBPVEDMFA";
+ const oldBatch={realm,account,channel:"world",guilds:[]};
+ const legacyMessage={id:"12345678-1234-1234-1234-123456789abc",time:now,author:"Player",authorKey:"42",message:"LFM WC",gm:false};
+ const world={joinChannel(channel){assert.equal(channel,"world");joins++;},resolveName:async()=>"Player"};
+ const chat=createWorldChat({account:{realmName:realm,account},config:{pushUrl:"https://worker.example/api/ingest",pushToken:"test-only"},
+  log:{info(){},warn(){}},getWorld:()=>world,now:()=>now,fetcher:(url,options)=>{
+   assert.equal(url.href,base+"/ingest");
+   const payload=JSON.parse(options.body);
+   if(forceDatabaseError&&payload.messages.length)return new Response(null,{status:503});
+   return post(payload);
+  }});
+ try{
+  const legacy=await post({...oldBatch,messages:[legacyMessage]});
+  assert.equal(legacy.status,400);
+  assert.equal((await legacy.json()).error,"invalid public chat message");
+  assert.equal((await post({...oldBatch,messages:[]})).status,202);
+  assert.equal((await read("")).status,"unverified");
+  assert.equal((await read("/history")).items.length,0);
+
+  chat.start();
+  await chat.flush();
+  assert.equal(joins,1);
+  assert.equal((await read("")).status,"joining");
+  chat.notice("world","joined");
+  await chat.flush();
+  let current=await read("");
+  assert.equal(current.status,"quiet");
+  assert.equal(current.health.ingestionOperational,true);
+  assert.equal(current.health.lastMessageUploadAt,null);
+  now+=31_000;
+  await chat.flush();
+  assert.equal(joins,1);
+  assert.equal((await read("")).status,"quiet");
+
+  const text="LFM WC",channel=Buffer.from("World\0"),message=Buffer.from(text+"\0");
+  const guidAt=5+channel.length+4,raw=Buffer.alloc(guidAt+12+message.length+1);
+  raw[0]=0x0e;
+  channel.copy(raw,5);
+  raw.writeBigUInt64LE(42n,guidAt);
+  raw.writeUInt32LE(message.length,guidAt+8);
+  message.copy(raw,guidAt+12);
+  chat.receive("World",42n,text,raw);
+  await new Promise(resolve=>setImmediate(resolve));
+  forceDatabaseError=true;
+  await chat.flush();
+  now+=1000;
+  await chat.flush();
+  current=await read("");
+  assert.equal(current.status,"degraded");
+  assert.equal(current.health.receivingMessages,true);
+  assert.equal(current.health.ingestionOperational,false);
+  assert.equal(current.health.lastMessageUploadAt,null);
+  forceDatabaseError=false;
+  now+=5000;
+  await chat.flush();
+  current=await read("");
+  assert.equal(current.status,"live");
+  assert.equal(current.health.lastMessageUploadAt,now);
+  assert.equal(current.world.length,1);
+  assert.equal(current.lfg.length,1);
+  assert.equal((await read("/history?q=WC")).items.length,1);
+
+  chat.notice("guild","left");
+  await chat.flush();
+  assert.equal((await read("")).status,"live");
+  chat.notice("World","left");
+  await chat.flush();
+  assert.equal((await read("")).status,"joining");
+  now+=15_000;
+  await chat.flush();
+  assert.equal(joins,2);
+  chat.notice("World","joined");
+  await chat.flush();
+  assert.equal((await read("")).status,"live");
+  chat.stop();
+  now+=91_000;
+  assert.equal((await read("")).status,"disconnected");
+  assert.equal((await read("/history")).items.length,1);
+  now+=7*86_400_000;
+  assert.equal((await read("/history")).items.length,0);
+  await worldChatCleanup(env);
+  assert.equal(DB.sql.prepare("SELECT count(*) AS total FROM world_chat_messages").get().total,0);
+ }finally{Date.now=actualNow;DB.sql.close();}
 });
 
 import {catalog,analyseRecruitment,filterListings} from "../../../docs/world-chat/lfg-catalog.mjs";
