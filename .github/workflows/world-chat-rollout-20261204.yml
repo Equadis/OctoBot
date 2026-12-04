@@ -1,0 +1,112 @@
+name: Approved World Chat production rollout
+on:
+  push:
+    branches: [ops/world-chat-rollout-20261204]
+    paths: [.github/workflows/world-chat-rollout-20261204.yml]
+permissions:
+  contents: read
+concurrency:
+  group: octometrics-production-deploy
+  cancel-in-progress: false
+jobs:
+  worker:
+    if: github.repository == 'Equadis/OctoBot' && github.ref == 'refs/heads/ops/world-chat-rollout-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test cloudflare/octometrics/tests/world-chat*.test.mjs
+      - name: Audit D1 and deploy the approved chat module
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'OCTOBOT_ROLLOUT'
+          import {readFile} from "node:fs/promises";
+          import {execFileSync} from "node:child_process";
+          const token=process.env.CLOUDFLARE_API_TOKEN;
+          if(!token)throw Error("Existing Cloudflare credential is unavailable");
+          const root="https://api.cloudflare.com/client/v4";
+          async function request(path,operation,method="GET",body){
+           const headers={Authorization:"Bearer "+token};
+           if(typeof body==="string")headers["Content-Type"]="application/json";
+           const res=await fetch(root+path,{method,headers,body,signal:AbortSignal.timeout(45_000),redirect:"error"});
+           if(!res.ok)throw Error(operation+" failed (HTTP "+res.status+")");
+           return res;
+          }
+          async function api(path,operation,method,body){
+           const data=await (await request(path,operation,method,body)).json();
+           if(!data.success)throw Error(operation+" failed with API codes "+(data.errors??[]).map(error=>Number(error.code)).join(","));
+           return data.result;
+          }
+          let account=process.env.CLOUDFLARE_ACCOUNT_ID?.trim();
+          if(!account){
+           const accounts=await api("/accounts?per_page=50","Account lookup");
+           if(accounts.length===1)account=accounts[0].id;
+          }
+          if(!/^[a-f0-9]{32}$/i.test(account??""))throw Error("An unambiguous configured account is required");
+          const base="/accounts/"+account;
+          const worker=base+"/workers/scripts/octometrics";
+          const [settings,deployments,schedules]=await Promise.all([
+           api(worker+"/settings","Worker settings"),api(worker+"/deployments","Worker deployment history"),
+           api(worker+"/schedules","Worker schedules")]);
+          const binding=settings.bindings.find(b=>b.name==="WORLD_CHAT_DB")??settings.bindings.find(b=>b.name==="DB");
+          const database=binding?.id??binding?.database_id;
+          if(binding?.type!=="d1"||!/^[a-f0-9-]{36}$/i.test(database??""))throw Error("Cannot resolve live World Chat database");
+          const before=deployments.deployments?.[0];
+          if(!before?.id||before.versions?.length!==1)throw Error("Expected a single current Worker version");
+          const db=base+"/d1/database/"+database;
+          const query=(sql,operation)=>api(db+"/query",operation,"POST",JSON.stringify({sql}));
+          const counts=await query("SELECT h.realm, COUNT(m.id) AS stored, MIN(m.observed_ms) AS oldest_ms, MAX(m.observed_ms) AS newest_ms, h.observed_ms AS heartbeat_ms FROM world_chat_heartbeat h LEFT JOIN world_chat_messages m ON m.realm=h.realm GROUP BY h.realm, h.observed_ms UNION ALL SELECT m.realm, COUNT(m.id), MIN(m.observed_ms), MAX(m.observed_ms), NULL FROM world_chat_messages m WHERE NOT EXISTS (SELECT 1 FROM world_chat_heartbeat h WHERE h.realm=m.realm) GROUP BY m.realm ORDER BY realm","Read production archive aggregates");
+          console.log("Archive aggregates:",JSON.stringify(counts[0]?.results??[]));
+          console.log("Current deployment and version:",before.id,before.versions[0].version_id);
+          console.log("Chat database binding verified:",binding.name);
+          const downloaded=await request(worker+"/content/v2","Download current bundle");
+          if(!downloaded.headers.get("content-type")?.startsWith("multipart/form-data"))throw Error("Current bundle is not multipart");
+          const old=await downloaded.formData();
+          const chat="cloudflare/octometrics/world-chat.mjs",main="cloudflare/octometrics/worker.mjs";
+          const matches=(name)=>[...old.entries()].filter(([key,part])=>key===name||typeof part!=="string"&&part.name===name);
+          const chatMatches=matches(chat);
+          if(chatMatches.length!==1||matches(main).length!==1)throw Error("Current bundle entrypoint or World Chat module is ambiguous");
+          const [chatKey,chatPart]=chatMatches[0];
+          const oldChat=typeof chatPart==="string"?chatPart:await chatPart.text();
+          const patched=await readFile(chat,"utf8");
+          const baseline=execFileSync("git",["show","d4a90b1d:"+chat],{encoding:"utf8"});
+          if(oldChat!==baseline&&oldChat!==patched)throw Error("Current World Chat module differs from verified production baseline");
+          if(oldChat!==patched){
+           const form=new FormData();
+           form.append("metadata",new Blob([JSON.stringify({main_module:main})],{type:"application/json"}),"metadata.json");
+           for(const [key,part] of old){
+            if(key==="metadata")continue;
+            if(key===chatKey)form.append(key,new Blob([patched],{type:"application/javascript+module"}),chat);
+            else {
+             if(typeof part==="string")throw Error("Unexpected non-file module in the deployed bundle");
+             form.append(key,part,part.name);
+            }
+           }
+           await query(await readFile("cloudflare/octometrics/migrations/0015_world_chat_health.sql","utf8"),"Apply additive chat health table");
+           await query("SELECT realm,source,reported_ms,channel_joined,join_failed,last_packet_ms,last_message_upload_ms,upload_failed FROM world_chat_health LIMIT 0","Verify chat health schema");
+           const current=await api(worker+"/deployments","Recheck active deployment");
+           if(current.deployments?.[0]?.id!==before.id)throw Error("Worker changed during preflight");
+           await api(worker+"/content","Replace only the live World Chat module","PUT",form);
+          }
+          const [after,scheduleAfter]=await Promise.all([api(worker+"/settings","Verify Worker settings"),api(worker+"/schedules","Verify Worker schedules")]);
+          const signature=(s)=>JSON.stringify(s.bindings.map(b=>[b.name,b.type,b.id??b.database_id??null]).sort());
+          if(signature(settings)!==signature(after))throw Error("Worker bindings changed");
+          const scheduleSignature=(s)=>JSON.stringify(s.schedules?.map(x=>x.cron).sort());
+          if(scheduleSignature(schedules)!==scheduleSignature(scheduleAfter))throw Error("Worker cron schedules changed");
+          for(const realm of ["N'Zoth","Y'Shaarj","C'Thun"]){
+           const baseUrl="https://octometrics.eqvoice.workers.dev/api/world-chat";
+           const res=await fetch(baseUrl+"?realm="+encodeURIComponent(realm),{cache:"no-store",signal:AbortSignal.timeout(20_000)});
+           const data=await res.json();
+           if(!res.ok||data.realm!==realm||!Object.hasOwn(data,"health"))throw Error("Public World Chat status contract verification failed for "+realm);
+           console.log(realm+": "+data.status+", "+data.world.length+" current public messages");
+          }
+          console.log("World Chat Worker deployed and verified; no collector changes performed.");
+          OCTOBOT_ROLLOUT
