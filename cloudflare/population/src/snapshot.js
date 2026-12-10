@@ -17,11 +17,16 @@ import {statusLatest} from './status.js';
  *   - within an isolate the two D1 reads are done at most once per MEMO_MS however many requests arrive.
  */
 const MEMO_MS=15000;
+// One index seek per realm. A GROUP BY/MAX join scans every stored reading on each request,
+// which is billed by D1 per row and reached billions of rows a day.
+export const LATEST_READINGS_SQL=['all','nzoth','yshaarj','cthun'].map(realm=>
+ "SELECT * FROM (SELECT realm,timestamp_ms,online,source FROM readings WHERE realm='"+realm+"' ORDER BY timestamp_ms DESC LIMIT 1)"
+).join(' UNION ALL ');
 let memo=null;
 export function resetSnapshotMemo(){memo=null;}
 async function populationLatest(env){
  const {results}=await env.DB.prepare(
-  'SELECT r.realm,r.timestamp_ms,r.online,r.source FROM readings r INNER JOIN (SELECT realm,MAX(timestamp_ms) AS latest FROM readings GROUP BY realm) q ON r.realm=q.realm AND r.timestamp_ms=q.latest'
+  LATEST_READINGS_SQL
  ).all();
  const data={};
  for(const row of results||[])data[row.realm]={timestamp:new Date(row.timestamp_ms).toISOString(),online:row.online,source:row.source};

@@ -1,6 +1,6 @@
 import {outfitter} from './outfitter.js';
 import {collectStatus,statusLatest,statusHistory,cleanOldStatus} from './status.js';
-import {snapshotResponse} from './snapshot.js';
+import {snapshotResponse,LATEST_READINGS_SQL} from './snapshot.js';
 /**
  * OctoBot minute-by-minute population recorder.
  * Deployed to Cloudflare Workers with D1. No GitHub token required.
@@ -146,7 +146,7 @@ const worker={
    }
    if(url.pathname==='/api/latest'){
     const {results}=await env.DB.prepare(
-     'SELECT r.realm,r.timestamp_ms,r.online,r.source FROM readings r INNER JOIN (SELECT realm,MAX(timestamp_ms) AS latest FROM readings GROUP BY realm) q ON r.realm=q.realm AND r.timestamp_ms=q.latest'
+     LATEST_READINGS_SQL
     ).all();
     const data={};
     for(const row of results||[])data[row.realm]={timestamp:new Date(row.timestamp_ms).toISOString(),online:row.online,source:row.source};
@@ -164,7 +164,7 @@ const worker={
     return json({realm,readings:rows.map(r=>({timestamp:new Date(r.timestamp_ms).toISOString(),online:r.online,source:r.source})),has_more});
    }
    if(url.pathname==='/api/health'){
-    const row=await env.DB.prepare('SELECT MAX(timestamp_ms) AS last FROM readings').first();
+    const row=await env.DB.prepare('SELECT MAX(timestamp_ms) AS last FROM ('+LATEST_READINGS_SQL+')').first();
     return json({status:row?.last?'ok':'no_observations',last_observation:row?.last?new Date(row.last).toISOString():null,
       collector:'cloudflare-cron-every-minute',source:'official census'});
    }
