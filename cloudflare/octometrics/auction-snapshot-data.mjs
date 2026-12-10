@@ -3,6 +3,9 @@ import {MIN_PRICE_LISTINGS,MIN_OUTLIER_LISTINGS,HIGH_PRICE_MULTIPLIER} from './a
 
 export const PARTITIONS=16;
 export const HISTORY_DAYS=365;
+// Auctions expire within days, so an unlisted ID this old cannot return. The running
+// historical total is stored separately and is unaffected by forgetting it.
+export const SEEN_RETENTION_DAYS=14;
 export const MAX_LISTINGS=60000;
 const price=row=>row.buyout>0?row.buyout/row.quantity:null;
 const average=values=>values.reduce((sum,value)=>sum+value,0)/values.length;
@@ -59,6 +62,9 @@ export function recordSeen(rows,previous,completed){
   counts[prior===undefined?'new':prior===fingerprint?'unchanged':'changed']++;
  }
  for(const id of Object.keys(previous.active??{}))if(!Object.hasOwn(active,id))counts.disappeared++;
+ // Without this the ledger grows until a partition exceeds its byte limit and publication stops.
+ const cutoff=Date.parse(completed)-SEEN_RETENTION_DAYS*86400000;
+ for(const [id,at] of Object.entries(timestamps))if(!Object.hasOwn(active,id)&&Date.parse(at)<cutoff)delete timestamps[id];
  return {firstSeen,counts,ledger:{timestamps,active}};
 }
 

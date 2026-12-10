@@ -67,6 +67,15 @@ For a 31-day month, the combined maximum is 1,488 scan slots. Budget about 260,0
 
 The model excludes unrelated account usage, storage already in D1, restore work, optional raw archives, taxes and any previous overage. At 10,000 sessions it averages roughly 8,400 Worker requests, 294,000 CPU ms, 8,400 Class A operations, and 16,000 Class B operations per day. D1 reads and writes from the new path remain zero. Compare actual account totals and Cloudflare CPU after the pilot. The 60,000 listing cap, 24 MiB decompressed upload cap and 12 MiB uncompressed object cap must be checked against a genuine backup and the live realm sizes. Ledger and 365-day archive growth should be checked independently of the three-version raw storage estimate.
 
+## Operating limits (verified December 2026)
+
+- One scan per realm per UTC hour, claimed by conditional R2 write. Only realms in `AUCTION_COLLECTION_REALMS` (default `N'Zoth`) may claim.
+- A real N'Zoth scan (42,328 listings) takes about 12 minutes of game queries, uploads 0.8 MB gzip, and costs 53 R2 Class A and 35 Class B operations (69 and 51 for the first scan of a UTC day).
+- The seen ledger forgets auctions absent for more than 14 days. The historical total is a separate counter.
+- A bound snapshot bucket without `AUCTION_SNAPSHOT_MODE=true` returns 503 instead of using D1.
+- `.github/workflows/report-auction-budget.yml` publishes account usage twice an hour. `AUCTION_BILLING_START` is any past renewal date.
+- The Cache API has no effect on `workers.dev`; each Worker isolate holds the pointer for 15 seconds and recent catalogues in memory.
+
 ## Configuration
 
 | Setting | Purpose |

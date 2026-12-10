@@ -99,7 +99,7 @@ class Bucket {
 const bucket=new Bucket();
 let now=slot;
 const env={AUCTION_SNAPSHOT_MODE:'true',AUCTION_SNAPSHOTS:bucket,AUCTION_PUSH_TOKEN:'bench',
- AUCTION_ALLOW_EMPTY_HISTORY:'true',AUCTION_BUDGET_REQUIRED:'false',AUCTION_CLOCK:()=>now,
+ AUCTION_ALLOW_EMPTY_HISTORY:'true',AUCTION_COLLECTION_REALMS:"N'Zoth,Y'Shaarj",AUCTION_BUDGET_REQUIRED:'false',AUCTION_CLOCK:()=>now,
  DB:{prepare(){throw Error('Snapshot touched D1');}}};
 const url='https://octometrics.example/api/auction/';
 async function call(path,body){

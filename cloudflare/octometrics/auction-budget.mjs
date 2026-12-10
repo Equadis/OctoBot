@@ -22,6 +22,24 @@ export async function setAuctionBudget(bucket,request,now){
  return {ok:true};
 }
 
+const PUBLIC_KEYS=['worker_requests','worker_cpu_ms','r2_class_b'];
+const publicMemo=new WeakMap();
+// Public computations stop only on a recorded overrun of what they consume. A late
+// report must not take browsing offline; it already stops collection below.
+export async function publicBudgetExceeded(bucket,env,now){
+ let memo=publicMemo.get(bucket);
+ if(!memo||Math.abs(now-memo.at)>=60000){
+  const report=(await getJson(bucket,BUDGET_KEY))?.value;
+  memo={at:now,key:PUBLIC_KEYS.find(key=>{
+   const override=Number(env['AUCTION_BUDGET_'+key.toUpperCase()]);
+   const limit=Number.isSafeInteger(override)&&override>0?Math.min(override,limits[key]):limits[key];
+   return report?.[key]>=limit;
+  })??null};
+  publicMemo.set(bucket,memo);
+ }
+ return memo.key;
+}
+
 export async function verifyAuctionBudget(bucket,env,now){
  if(env.AUCTION_BUDGET_REQUIRED==='false')return;
  const report=(await getJson(bucket,BUDGET_KEY))?.value;
