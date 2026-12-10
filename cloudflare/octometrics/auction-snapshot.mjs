@@ -373,7 +373,9 @@ export async function auctionSnapshotRoute(request,url,env,realm){
   if(route==='expiry-diagnostics')return json(await expiryDiagnostics(bucket,state,latest));
   const requestedVersion=url.searchParams.get('scan_id');
   if(requestedVersion&&(['catalogue','items'].includes(route)||/^(item|history)\//.test(route))){
-   latest=state?.retained?.find(entry=>entry.scan_id===requestedVersion);
+   const match=entry=>entry.scan_id===requestedVersion;
+   // This isolate's pointer can trail a publication another isolate has already announced.
+   latest=state?.retained?.find(match)??(await getJson(bucket,key))?.value.retained?.find(match);
    assert(latest,'auction snapshot changed',409);
   }
   if(route==='catalogue'){

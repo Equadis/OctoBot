@@ -243,6 +243,20 @@ test('a bound bucket without snapshot mode never reaches the D1 auction paths',a
  assert.equal((await go('summary')).status,503);
 });
 
+test('a newly announced scan is served by an isolate still holding the previous pointer',async()=>{
+ const {bucket,go,claim,time}=fixtures();
+ await claim(first);
+ time(now0+4000);
+ await go('scan/complete',{body:complete(first,[row(1)]),compressed:true});
+ await go('summary',{token:null});
+ const key=prefix(nz)+'control';
+ const control=JSON.parse(new TextDecoder().decode(bucket.objects.get(key).bytes));
+ const newer={...control.latest,scan_id:second};
+ await bucket.put(key,JSON.stringify({...control,latest:newer,retained:[newer,...control.retained]}));
+ assert.equal((await go('catalogue?scan_id='+second,{token:null})).status,200);
+ assert.equal((await go('catalogue?scan_id=ahl_never_published_1',{token:null})).status,409);
+});
+
 test('repeat visitors share one R2 read of the pointer and of each catalogue',async()=>{
  const {bucket,go,claim,time}=fixtures();
  await claim(first);
