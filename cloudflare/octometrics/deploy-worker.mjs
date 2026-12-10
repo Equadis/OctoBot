@@ -54,6 +54,12 @@ if(snapshotMode){
 }
 // Inherit every existing binding by name. Strict mode rejects missing inheritance.
 const metadata={main_module:"cloudflare/octometrics/worker.mjs",compatibility_date:settings.compatibility_date,compatibility_flags:settings.compatibility_flags??[],bindings:settings.bindings.map(b=>({type:"inherit",name:b.name})),annotations:{"workers/message":"OctoBot "+(process.env.GITHUB_SHA??"manual").slice(0,12)}};
+// Per-client ceiling on server-side auction queries. Rate Limiting bindings carry no charge.
+if(snapshotMode&&!keepNames.includes('AUCTION_QUERY_LIMITER')){
+ metadata.bindings.push({type:'ratelimit',name:'AUCTION_QUERY_LIMITER',namespace_id:'1001',simple:{limit:20,period:60}});
+ keepNames.push('AUCTION_QUERY_LIMITER');
+ keepNames.sort();
+}
 for(const key of ["limits","logpush","observability","placement","tags","tail_consumers","usage_model","cache_options"])if(settings[key]!=null)metadata[key]=settings[key];
 // Preserve the repository-relative module names, including shared World Chat modules.
 const repoRoot=resolve(fileURLToPath(folder),"../..");

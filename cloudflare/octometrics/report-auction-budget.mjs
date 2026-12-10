@@ -1,8 +1,9 @@
 // Run hourly with an account Analytics:Read token. A failed read leaves the
 // previous report untouched so the collector pauses when that report goes stale.
 import {readFile} from 'node:fs/promises';
+import {billingPeriodStart} from './billing-period.mjs';
 const {CLOUDFLARE_ACCOUNT_ID:account,CLOUDFLARE_ANALYTICS_TOKEN:analyticsToken,
- AUCTION_ADMIN_TOKEN:adminToken,AUCTION_BILLING_START:billingStart,
+ AUCTION_ADMIN_TOKEN:adminToken,AUCTION_BILLING_START:billingAnchor,
  AUCTION_BUDGET_URL:target='https://octometrics.eqvoice.workers.dev/api/auction/budget'}=process.env;
 
 const observed_at=new Date().toISOString(), date=observed_at.slice(0,10);
@@ -13,10 +14,7 @@ const values=(rows,field,kind='sum')=>rows.reduce((sum,row)=>{
 },0);
 async function analytics(){
  if(!/^[a-f0-9]{32}$/i.test(account??'')||!analyticsToken)throw new Error('Missing Cloudflare Analytics access');
- if(!/^\d{4}-\d\d-\d\d$/.test(billingStart??'')||!Number.isFinite(Date.parse(billingStart))||
-   billingStart>date||Date.parse(date)-Date.parse(billingStart)>=31*86400000){
-  throw new Error('Set AUCTION_BILLING_START to the current subscription billing-period start in UTC');
- }
+ const billingStart=billingPeriodStart(billingAnchor,new Date(observed_at));
  const query=`query AuctionBudget($account:string!,$start:Date!,$date:Date!,$from:Time!,$now:Time!,$storage:Time!){
   viewer { accounts(filter:{accountTag:$account}) {
    d1:d1AnalyticsAdaptiveGroups(limit:10000,filter:{date_geq:$start,date_leq:$date}){

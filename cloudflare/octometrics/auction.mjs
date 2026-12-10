@@ -266,6 +266,9 @@ export async function auctionRoute(request,env){
  const realm=url.searchParams.get('realm')??"N'Zoth";
  if(realm!=="N'Zoth"&&realm!=="Y'Shaarj")return bad('auction realm unavailable',400);
  if(env.AUCTION_SNAPSHOT_MODE==='true')return auctionSnapshotRoute(request,url,env,realm);
+ // A bound snapshot bucket means this deployment has migrated. A lost or mistyped mode
+ // variable must never reopen the D1 auction paths.
+ if(env.AUCTION_SNAPSHOTS)return bad('auction snapshot mode is not configured',503);
  env={...env,DB:auctionNamespace(env.DB,realm),AUCTION_REALM:realm};
  if(request.method==='POST'){
    const action=url.pathname.slice('/api/auction/scan/'.length);
@@ -299,6 +302,7 @@ export async function auctionRoute(request,env){
 export async function auctionCleanup(env){
  if(env.AUCTION_API_PAUSED==='true'||env.AUCTION_MAINTENANCE_PAUSED==='true')return;
  if(env.AUCTION_SNAPSHOT_MODE==='true')return auctionSnapshotCleanup(env);
+ if(env.AUCTION_SNAPSHOTS)return;
 
  await cleanupRealm(env.DB,env.AUCTION_PRECOMPUTED==='true');
  // PvP tables are created by migration 0011; deploy the migration before this Worker.

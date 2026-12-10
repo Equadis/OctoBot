@@ -1,0 +1,27 @@
+name: Report Auction House budget
+# The Worker refuses new scans when this report is over a limit or more than two hours old,
+# so a failed or disabled run pauses collection instead of letting it continue unchecked.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: auction-budget-report
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || '823592d7e68e3220a2b75f3f9c72515e' }}
+      CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+      AUCTION_ADMIN_TOKEN: ${{ secrets.AUCTION_ADMIN_TOKEN }}
+      AUCTION_BILLING_START: ${{ vars.AUCTION_BILLING_START }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node cloudflare/octometrics/report-auction-budget.mjs

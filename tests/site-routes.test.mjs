@@ -67,7 +67,10 @@ test('the home page links to available tools and sends old Population links to /
  assert.deepEqual(cards,['population/#server=all','status/','sim/','outfitter/','entity-viewer/','world-info/','world-chat/','auction-house/','guides/'].map(p=>new URL(p,BASE).href));
  assert.match(home,/not the official OctoWoW website/);
  // links that predate the home page (the Discord bot posts /#server=...) are forwarded with their query and fragment
- assert.ok(home.includes("if(/^#server=/.test(location.hash))location.replace('population/'+location.search+location.hash);"));
+ assert.ok(home.includes("else if (/^#server=/.test(location.hash)) {"));
+ assert.ok(home.includes("location.replace('population/' + location.search + location.hash);"));
+ // the legacy GitHub Pages address moves to equadis.dev and keeps the same destination
+ assert.ok(home.includes("location.replace('https://equadis.dev/octobot/' + (/^#server=/.test(location.hash) ? 'population/' : '') + location.search + location.hash);"));
  for(const [,value] of home.matchAll(/\b(?:href|src)="([^"#]+)"/g)){
   if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(value))continue;
   const path=new URL(value,BASE).pathname.replace('/OctoBot/','');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {auctionRoute} from '../auction.mjs';
-import {marketBaseline} from '../auction-snapshot-data.mjs';
+import {marketBaseline,recordSeen} from '../auction-snapshot-data.mjs';
 import {prefix} from '../auction-r2.mjs';
 
 class Bucket {
@@ -42,7 +42,7 @@ function fixtures(){
  let now=now0;
  const env={
   AUCTION_SNAPSHOT_MODE:'true',AUCTION_SNAPSHOTS:bucket,AUCTION_PUSH_TOKEN:'internal',
-  AUCTION_ADMIN_TOKEN:'admin',AUCTION_ALLOW_EMPTY_HISTORY:'true',AUCTION_BUDGET_REQUIRED:'false',AUCTION_CLOCK:()=>now,
+  AUCTION_ADMIN_TOKEN:'admin',AUCTION_ALLOW_EMPTY_HISTORY:'true',AUCTION_COLLECTION_REALMS:"N'Zoth,Y'Shaarj",AUCTION_BUDGET_REQUIRED:'false',AUCTION_CLOCK:()=>now,
   DB:{prepare(){assert.fail('Snapshot route must not query D1');}}
  };
  const go=(path,{body,realm=nz,token='internal',headers={},compressed=false}={})=>{
@@ -227,4 +227,64 @@ test('rolls daily lows into history across UTC midnight and keeps earlier prices
  const history=(await read(go('history/9'))).history;
  assert.deepEqual(history.map(day=>[day.day,day.representative_unit]),[['2026-11-21',80],['2026-11-20',125]]);
  assert.equal((await read(go('summary'))).historical_days,2);
+});
+
+test('only N\'Zoth may claim a scan unless a realm is explicitly allowed',async()=>{
+ const {claim,env}=fixtures();
+ delete env.AUCTION_COLLECTION_REALMS;
+ assert.equal((await claim(first,now0,pvp)).status,403);
+ assert.equal((await claim(first,now0,nz)).status,201);
+});
+
+test('a bound bucket without snapshot mode never reaches the D1 auction paths',async()=>{
+ const {go,claim,env}=fixtures();
+ delete env.AUCTION_SNAPSHOT_MODE;
+ assert.equal((await claim(first)).status,503);
+ assert.equal((await go('summary')).status,503);
+});
+
+test('a newly announced scan is served by an isolate still holding the previous pointer',async()=>{
+ const {bucket,go,claim,time}=fixtures();
+ await claim(first);
+ time(now0+4000);
+ await go('scan/complete',{body:complete(first,[row(1)]),compressed:true});
+ await go('summary',{token:null});
+ const key=prefix(nz)+'control';
+ const control=JSON.parse(new TextDecoder().decode(bucket.objects.get(key).bytes));
+ const newer={...control.latest,scan_id:second};
+ await bucket.put(key,JSON.stringify({...control,latest:newer,retained:[newer,...control.retained]}));
+ assert.equal((await go('catalogue?scan_id='+second,{token:null})).status,200);
+ assert.equal((await go('catalogue?scan_id=ahl_never_published_1',{token:null})).status,409);
+});
+
+test('repeat visitors share one R2 read of the pointer and of each catalogue',async()=>{
+ const {bucket,go,claim,time}=fixtures();
+ await claim(first);
+ time(now0+4000);
+ assert.equal((await go('scan/complete',{body:complete(first,[row(1)]),compressed:true})).status,201);
+ time(now0+30000);
+ const before=bucket.reads;
+ for(let i=0;i<20;i++){
+  assert.equal((await go('summary',{token:null})).status,200);
+  assert.equal((await go('catalogue',{token:null})).status,200);
+ }
+ assert.equal(bucket.reads-before,2);
+});
+
+test('a recorded budget overrun suspends server queries but keeps the snapshot readable',async()=>{
+ const {bucket,go,claim,time}=fixtures();
+ await claim(first);
+ time(now0+4000);
+ await go('scan/complete',{body:complete(first,[row(1)]),compressed:true});
+ await bucket.put('auction/v1/account-budget',JSON.stringify({worker_cpu_ms:24000000}));
+ time(now0+90000);
+ assert.equal((await go('items?owner=15',{token:null})).status,429);
+ assert.equal((await go('catalogue',{token:null})).status,200);
+});
+
+test('the seen ledger forgets long-gone auctions and keeps live and recent ones',()=>{
+ const old=iso(now0-20*86400000), recent=iso(now0-86400000);
+ const {ledger,firstSeen}=recordSeen([row(1)],{timestamps:{1:old,2:old,3:recent}},iso(now0));
+ assert.deepEqual(ledger.timestamps,{1:old,3:recent});
+ assert.equal(firstSeen,0);
 });

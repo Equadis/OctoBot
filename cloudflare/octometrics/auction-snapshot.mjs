@@ -1,7 +1,7 @@
 import {auctionKey, parseSnapshotQuery, querySnapshot} from '../../docs/auction-house/snapshot-query.mjs';
 import {PARTITIONS, MAX_LISTINGS, partitionListings, recordSeen, buildPartition, closeAuctionDay, projectListings, expandProjection} from './auction-snapshot-data.mjs';
 import {AuctionError, AUCTION_HOUR, MAX_SCAN_MS, SLOT_GRACE, MAX_BODY_BYTES, MAX_OBJECT_BYTES, prefix, getJson, requireJson, readJson, putGzip, compareAndPut} from './auction-r2.mjs';
-import {verifyAuctionBudget, setAuctionBudget} from './auction-budget.mjs';
+import {verifyAuctionBudget, setAuctionBudget, publicBudgetExceeded} from './auction-budget.mjs';
 
 const META=['item_name','quality','icon_url','item_level','req_level','class_id','subclass_id','slot_id'];
 const integer=(n,min=0,max=4294967295)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -65,7 +65,7 @@ function status(control,now){
   started_at:live?iso(claim.claimed_at):null,scan_id:control?.latest?.scan_id??null};
 }
 
-async function claimScan(bucket,key,env,body,control,now){
+async function claimScan(bucket,key,env,realm,body,control,now){
  const slot=Math.floor(now/AUCTION_HOUR)*AUCTION_HOUR;
  assert(body.slot===slot&&now-slot<SLOT_GRACE,'outside UTC scan window',409);
  const state=control?.value??{};
@@ -75,6 +75,8 @@ async function claimScan(bucket,key,env,body,control,now){
  assert(previous?.phase!=='finalising'||now-previous.finalising_at>=FINALISE_LEASE,'previous auction scan is still finalising',409);
  assert(state.latest||state.seed||env.AUCTION_ALLOW_EMPTY_HISTORY==='true','auction history import required',503);
  assert(!paused(env,'AUCTION_COLLECTION_PAUSED'),'auction collection paused',503);
+ // Server-side allowlist: an enabled or misconfigured collector cannot add a realm.
+ assert((env.AUCTION_COLLECTION_REALMS??"N'Zoth").split(',').includes(realm),'auction collection disabled for this realm',403);
  await verifyAuctionBudget(bucket,env,now);
  const claim={id:body.scan_id,slot,phase:'scanning',claimed_at:now};
  assert(await compareAndPut(bucket,key,control?.etag,{...state,claim}),'UTC scan slot already claimed',409);
@@ -319,6 +321,8 @@ export async function auctionSnapshotRoute(request,url,env,realm){
  const base=prefix(realm), key=base+'control', route=url.pathname.slice('/api/auction/'.length);
  const isPost=request.method==='POST';
  const internal=isPost||['missing-sellers','missing-metadata','incomplete-metadata','expiry-diagnostics'].includes(route);
+ // A write through this isolate must be visible to its next read.
+ if(isPost)controlMemo.get(bucket)?.delete(key);
  try{
   if(internal&&!['budget','import'].includes(route))assert(env.AUCTION_PUSH_TOKEN&&request.headers.get('authorization')==='Bearer '+env.AUCTION_PUSH_TOKEN,'unauthorised',401);
   if(isPost&&['budget','import'].includes(route)){
@@ -330,7 +334,7 @@ export async function auctionSnapshotRoute(request,url,env,realm){
   if(!internal)assert(!paused(env,'AUCTION_PUBLIC_PAUSED'),'auction public data paused',503);
   assert(request.method==='GET'||isPost,'method not allowed',405);
   assert(url.search.length<=6000,'auction query too large',413);
-  const control=internal?await getJson(bucket,key):await publicControl(bucket,key,request);
+  const control=internal?await getJson(bucket,key):await publicControl(bucket,key,request,now);
   const state=control?.value;
   let latest=state?.latest;
   if(isPost){
@@ -338,7 +342,7 @@ export async function auctionSnapshotRoute(request,url,env,realm){
    assert(['claim','progress','complete','fail','metadata','seller-names'].includes(action),'not found',404);
    const body=await readJson(request.body,request.headers.get('content-encoding'),action==='complete'?MAX_BODY_BYTES:64000);
    assert(idValid(body?.scan_id),'invalid scan_id');
-   if(action==='claim')return json(await claimScan(bucket,key,env,body,control,now),201);
+   if(action==='claim')return json(await claimScan(bucket,key,env,realm,body,control,now),201);
    if(action==='complete'){
     assert(control,'no active auction claim',409);
     return json(await publishScan(bucket,key,env,body,control,now),201);
@@ -369,7 +373,9 @@ export async function auctionSnapshotRoute(request,url,env,realm){
   if(route==='expiry-diagnostics')return json(await expiryDiagnostics(bucket,state,latest));
   const requestedVersion=url.searchParams.get('scan_id');
   if(requestedVersion&&(['catalogue','items'].includes(route)||/^(item|history)\//.test(route))){
-   latest=state?.retained?.find(entry=>entry.scan_id===requestedVersion);
+   const match=entry=>entry.scan_id===requestedVersion;
+   // This isolate's pointer can trail a publication another isolate has already announced.
+   latest=state?.retained?.find(match)??(await getJson(bucket,key))?.value.retained?.find(match);
    assert(latest,'auction snapshot changed',409);
   }
   if(route==='catalogue'){
@@ -381,10 +387,9 @@ export async function auctionSnapshotRoute(request,url,env,realm){
    const cacheKey=new Request(new URL('/__auction-catalogue/'+encodeURIComponent(latest.generation),request.url));
    const hit=await cache?.match(cacheKey);
    if(hit)return hit;
-   const object=await bucket.get(latest.generation+'/catalogue');
-   assert(object,'auction catalogue unavailable',503);
+   const packed=await catalogueBytes(bucket,latest.generation);
    responseHeaders['Content-Encoding']='gzip';
-   const response=new Response(object.body,{headers:responseHeaders,encodeBody:'manual'});
+   const response=new Response(packed,{headers:responseHeaders,encodeBody:'manual'});
    if(cache)try{await cache.put(cacheKey,response.clone());}catch{}
    return response;
   }
@@ -395,13 +400,16 @@ export async function auctionSnapshotRoute(request,url,env,realm){
    const {keys,...parameters}=query;
    const ttl=query.time?15:query.sort==='time_left'?30:300;
    return await versionedResponse(request,latest,route,[parameters,keys?[...keys].sort():null,ttl<300?Math.floor(now/(ttl*1000)):null],ttl,async()=>{
-    if(query.listingFiltered){
-     assert(!paused(env,'AUCTION_LIST_FILTERS_PAUSED'),'new advanced listing queries temporarily paused',503);
-     if(env.AUCTION_QUERY_LIMITER){
-      const ip=request.headers.get('CF-Connecting-IP')??'unknown';
-      const allowed=await env.AUCTION_QUERY_LIMITER.limit({key:'auction-'+ip});
-      assert(allowed.success,'advanced auction query rate limit exceeded',429);
-     }
+    if(query.listingFiltered)assert(!paused(env,'AUCTION_LIST_FILTERS_PAUSED'),'new advanced listing queries temporarily paused',503);
+    const exceeded=await publicBudgetExceeded(bucket,env,now);
+    if(exceeded){
+     console.warn(JSON.stringify({event:'auction_budget_suspended',realm,route,reason:'public queries suspended: '+exceeded}));
+     throw new AuctionError('auction server queries suspended: account budget '+exceeded,429);
+    }
+    if(env.AUCTION_QUERY_LIMITER){
+     const ip=request.headers.get('CF-Connecting-IP')??'unknown';
+     const allowed=await env.AUCTION_QUERY_LIMITER.limit({key:'auction-'+ip});
+     assert(allowed.success,'auction query rate limit exceeded',429);
     }
     const catalogue=await requireJson(bucket,latest.generation+'/catalogue');
     if(!query.listingFiltered)return {...querySnapshot(catalogue,query,{},now),scan_id:latest.scan_id,completed_at:latest.completed_at};
@@ -482,7 +490,31 @@ async function activateImport(bucket,base,key,request,env){
  return {ok:true,scan_id:latest.scan_id};
 }
 
-async function publicControl(bucket,key,request){
+// The Cache API does nothing on workers.dev, so each isolate also keeps the pointer for
+// 15 seconds and the immutable catalogues it has served. Visitor count then no longer
+// sets the number of R2 reads.
+const controlMemo=new WeakMap(), catalogueMemo=new WeakMap();
+const memoFor=(map,bucket)=>map.get(bucket)??map.set(bucket,new Map()).get(bucket);
+async function catalogueBytes(bucket,generation){
+ const memo=memoFor(catalogueMemo,bucket);
+ let packed=memo.get(generation);
+ if(!packed){
+  const object=await bucket.get(generation+'/catalogue');
+  assert(object,'auction catalogue unavailable',503);
+  packed=await new Response(object.body).arrayBuffer();
+  memo.set(generation,packed);
+  while(memo.size>3)memo.delete(memo.keys().next().value);
+ }
+ return packed;
+}
+async function publicControl(bucket,key,request,now){
+ const memo=memoFor(controlMemo,bucket), held=memo.get(key);
+ if(held&&Math.abs(now-held.at)<15000)return held.value;
+ const value=await sharedControl(bucket,key,request);
+ memo.set(key,{at:now,value});
+ return value;
+}
+async function sharedControl(bucket,key,request){
  const cache=globalThis.caches?.default;
  if(!cache)return getJson(bucket,key);
  const cacheKey=new Request(new URL('/__auction-control/'+encodeURIComponent(key),request.url));
