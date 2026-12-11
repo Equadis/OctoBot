@@ -1,0 +1,27 @@
+name: Benchmark collector fleet
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/collector-consolidation]
+    paths:
+      - 'services/world-buff-tracker/collector/testing/**'
+      - '.github/workflows/benchmark-collector-fleet.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: services/world-buff-tracker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:collector
+      - run: node collector/testing/auction-memory.mjs
+      - run: node collector/testing/bench.mjs 300

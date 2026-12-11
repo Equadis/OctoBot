@@ -15,36 +15,40 @@ import type {Logger} from "./logger.js";
 
 
 const sleep=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
-const endpoint=process.env.AUCTION_PUSH_URL?.trim()||"https://octometrics.eqvoice.workers.dev/api/auction/scan";
 const positiveInt=(raw:string|undefined,fallback:number,min:number,max:number)=>{
  const n=raw?Number(raw):fallback;
  if(!Number.isSafeInteger(n)||n<min||n>max)throw new Error("Invalid auction collector numeric configuration");
  return n;
 };
-const liveItemQueries=process.env.AUCTION_LIVE_ITEM_QUERIES==="true";
-const intervalMs=Math.max(250,positiveInt(process.env.AUCTION_QUERY_INTERVAL_MS,500,0,600000));
 const gzipPayload=promisify(gzip);
-const queryTimeoutMs=positiveInt(process.env.AUCTION_QUERY_TIMEOUT_MS,30000,5000,180000);
-const maxPages=positiveInt(process.env.AUCTION_MAX_PAGES,2000,1,20000);
-const token=process.env.AUCTION_PUSH_TOKEN?.trim();
-const uploadUrl=new URL(endpoint);
-const auctionRealm=(process.env.COLLECTOR_PROFILE||process.env.RAILWAY_SERVICE_NAME||"").toUpperCase()==="OBPVEAH"?"N\u0027Zoth":"Y\u0027Shaarj";
-uploadUrl.searchParams.set("realm",auctionRealm);
-if(uploadUrl.protocol!=="https:"||!uploadUrl.pathname.endsWith("/api/auction/scan")||
- uploadUrl.username||uploadUrl.password)throw new Error("AUCTION_PUSH_URL must be an HTTPS /api/auction/scan endpoint");
-function auctionUrl(suffix:string):URL {
- const url=new URL(uploadUrl);url.pathname=url.pathname.replace(/\/scan\/?$/,"")+suffix;return url;
+type Target={token:string;url:URL};
+/** Settings come from the owning collector's environment, never from the process at import time. */
+function auctionSettings(env:NodeJS.ProcessEnv,realm:string){
+ const url=new URL(env.AUCTION_PUSH_URL?.trim()||"https://octometrics.eqvoice.workers.dev/api/auction/scan");
+ url.searchParams.set("realm",realm);
+ if(url.protocol!=="https:"||!url.pathname.endsWith("/api/auction/scan")||url.username||url.password)
+  throw new Error("AUCTION_PUSH_URL must be an HTTPS /api/auction/scan endpoint");
+ return {
+  url,
+  liveItemQueries:env.AUCTION_LIVE_ITEM_QUERIES==="true",
+  intervalMs:Math.max(250,positiveInt(env.AUCTION_QUERY_INTERVAL_MS,500,0,600000)),
+  queryTimeoutMs:positiveInt(env.AUCTION_QUERY_TIMEOUT_MS,30000,5000,180000),
+  maxPages:positiveInt(env.AUCTION_MAX_PAGES,2000,1,20000),
+ };
+}
+function auctionUrl(target:Target,suffix:string):URL {
+ const url=new URL(target.url);url.pathname=url.pathname.replace(/\/scan\/?$/,"")+suffix;return url;
 }
 class UploadError extends Error{constructor(message:string,readonly status:number,readonly retryAfterMs=0){super(message);}}
-async function publish(action:"claim"|"progress"|"complete"|"fail"|"metadata"|"seller-names",payload:Record<string,unknown>):Promise<void>{
- if(!token)throw new Error("AUCTION_PUSH_TOKEN missing");
+async function publish(target:Target,action:"claim"|"progress"|"complete"|"fail"|"metadata"|"seller-names",payload:Record<string,unknown>):Promise<void>{
+ const {token}=target;
  const json=JSON.stringify(payload);
  const packed=action==="complete"?await gzipPayload(json):null;
  const headers={"authorization":"Bearer "+token,"content-type":"application/json",...(packed?{"content-encoding":"gzip"}:{})};
  const attempts=action==="claim"||action==="progress"?2:6;
  for(let attempt=0;attempt<attempts;attempt++){
   try{
-   const response=await fetch(auctionUrl("/scan/"+action),{
+   const response=await fetch(auctionUrl(target,"/scan/"+action),{
      method:"POST",headers,body:packed?new Uint8Array(packed):json,
      signal:AbortSignal.timeout(action==="complete"?90000:action==="claim"?3000:10000)
    });
@@ -62,12 +66,12 @@ let metadataLoadedAt=0;
 let lastCatalogue:ReadonlyMap<number,AuctionItemMetadata>=new Map();
 const recoveredMetadata=new Map<number,AuctionItemMetadata>();
 const lookupAfter=new Map<number,number>();
-async function resolveMissingMetadata(scanId:string,ids:Set<number>,log:Logger,gameLookup?:(id:number)=>Promise<ItemTemplateReply|null>):Promise<void>{
+async function resolveMissingMetadata(target:Target,scanId:string,ids:Set<number>,log:Logger,gameLookup?:(id:number)=>Promise<ItemTemplateReply|null>):Promise<void>{
  // The Worker remembers resolved IDs across restarts. Fall back to local observations
  // if its read endpoint is unavailable, without disrupting the scan.
  try{
-  const url=auctionUrl(gameLookup?"/incomplete-metadata":"/missing-metadata");
-  const response=await fetch(url,{headers:{authorization:"Bearer "+token},signal:AbortSignal.timeout(6000)});
+  const url=auctionUrl(target,gameLookup?"/incomplete-metadata":"/missing-metadata");
+  const response=await fetch(url,{headers:{authorization:"Bearer "+target.token},signal:AbortSignal.timeout(6000)});
   if(response.ok){
    const result=await response.json() as {scan_id?:string;items?:{item_id:number}[]};
    if(result.scan_id===scanId&&Array.isArray(result.items))ids=new Set(result.items.map(row=>row.item_id));
@@ -99,7 +103,7 @@ async function resolveMissingMetadata(scanId:string,ids:Set<number>,log:Logger,g
   await Promise.all(pending.slice(i,i+3).map(recover));
  }
  let persisted=0;
- if(resolved.length)try{await publish('metadata',{scan_id:scanId,items:resolved});persisted=resolved.length;}catch(error){
+ if(resolved.length)try{await publish(target,'metadata',{scan_id:scanId,items:resolved});persisted=resolved.length;}catch(error){
   for(const item of resolved)recoveredMetadata.delete(item.item_id);
   log.warn('Auction metadata persistence failed; will retry: '+String(error));
  }
@@ -119,14 +123,19 @@ async function cachedMetadata(log:Logger):Promise<ReadonlyMap<number,AuctionItem
 }
 
 type Pending<T>={resolve:(value:T)=>void;reject:(error:Error)=>void;timer:ReturnType<typeof setTimeout>};
-let lastAttemptedSlot=-1;
+// Survives reconnects: one claim per account per UTC slot.
+const lastAttemptedSlot=new Map<string,number>();
 export function pvpAuctionEligible(account:{account:string;realmName:string}, env:NodeJS.ProcessEnv=process.env):boolean {
  return account.account==="OBPVPSW"&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
 }
-export function createAuctionSession({account,log,getWorld}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null}):{start:()=>void;stop:()=>void;handlers:WorldClientHandlers}{
- const approved=process.env.AUCTION_COLLECTOR_ENABLED==="true"&&process.env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
- const allowed=auctionRealm==="N\u0027Zoth"?account.account==="OBPVEAH"&&account.realmName===auctionRealm:pvpAuctionEligible(account);
- if(!approved||!allowed)return {start(){},stop(){},handlers:{}};
+export function createAuctionSession({account,log,getWorld,env=process.env}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv}):{start:()=>void;stop:()=>void;handlers:WorldClientHandlers}{
+ const token=env.AUCTION_PUSH_TOKEN?.trim();
+ const approved=env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
+ const allowed=(account.account==="OBPVEAH"&&account.realmName==="N\u0027Zoth")||pvpAuctionEligible(account,env);
+ if(!approved||!allowed||!token)return {start(){},stop(){},handlers:{}};
+ const settings=auctionSettings(env,account.realmName);
+ const {liveItemQueries,intervalMs,queryTimeoutMs,maxPages}=settings;
+ const target:Target={token,url:settings.url};
  const current=()=>{const w=getWorld();if(!w?.isReady)throw new Error("PvP world unavailable");return w;};
  // The existing socket is owned by the metrics supervisor. Only a page timeout
  // closes it, to prevent a delayed page response from being matched to another query.
@@ -140,7 +149,7 @@ export function createAuctionSession({account,log,getWorld}:{account:{account:st
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
- const target="Auctioneer Fitch";
+ const auctioneer="Auctioneer Fitch";
  const stop=()=>{
   finished=true;
   if(ticker)clearInterval(ticker);ticker=null;
@@ -170,7 +179,7 @@ export function createAuctionSession({account,log,getWorld}:{account:{account:st
  };
  const recordFailure=async(scanId:string,error:unknown)=>{
   const reason=(error instanceof Error?error.message:String(error)).slice(0,170);
-  try{await publish("fail",{scan_id:scanId,reason});}
+  try{await publish(target,"fail",{scan_id:scanId,reason});}
   catch{log.warn("Could not record failed auction scan "+scanId);}
   log.warn("Auction scan failed: "+reason);
  };
@@ -191,7 +200,7 @@ export function createAuctionSession({account,log,getWorld}:{account:{account:st
       if(Date.now()-lastProgress>=30000){
        lastProgress=Date.now();
        try{
-        await publish("progress",{scan_id:scanId,pages_done:cursor.page,pages_expected:Math.max(1,Math.ceil((cursor.latestTotal??0)/50))});
+        await publish(target,"progress",{scan_id:scanId,pages_done:cursor.page,pages_expected:Math.max(1,Math.ceil((cursor.latestTotal??0)/50))});
        }catch(error){log.warn("Auction progress update unavailable: "+String(error));}
       }
     }
@@ -207,23 +216,23 @@ export function createAuctionSession({account,log,getWorld}:{account:{account:st
      if(info)metadata[row.item_id]=info;
      else missingIds.add(row.item_id);
     }
-    await publish("complete",{scan_id:scanId,started_at:startedAt,completed_at:completedAt,expected_pages:cursor.page,
+    await publish(target,"complete",{scan_id:scanId,started_at:startedAt,completed_at:completedAt,expected_pages:cursor.page,
      reported_total:cursor.total,final_total:cursor.latestTotal,traversed:cursor.retrieved,final_page_count:finalPageCount,
      items:[...listings.values()].map(({enchant_id,random_property_id,suffix_factor,...row})=>({...row,owner_guid:row.owner_guid==="0"?null:row.owner_guid})),metadata});
-    await resolveMissingMetadata(scanId,missingIds,log,liveItemQueries?queryItem:undefined);
-    await resolveAuctionSellers({url:auctionUrl("/missing-sellers"),token,scanId,
-     resolve:guid=>current().resolveName(guid,3000),publish:payload=>publish("seller-names",payload),log,
+    await resolveMissingMetadata(target,scanId,missingIds,log,liveItemQueries?queryItem:undefined);
+    await resolveAuctionSellers({url:auctionUrl(target,"/missing-sellers"),token,scanId,
+     resolve:guid=>current().resolveName(guid,3000),publish:payload=>publish(target,"seller-names",payload),log,
      active:()=>!finished&&Boolean(getWorld()?.isReady)});
     log.info("Auction live traversal completed: "+cursor.retrieved+" rows, "+listings.size+" unique IDs, "+cursor.page+" pages");
    }catch(error){await recordFailure(scanId,error);}
  };
  const attempt=()=>{
   const now=Date.now(), slot=utcScanSlot(now);
-  if(finished||busy||!auctioneerGuid||slot===null||slot<=lastAttemptedSlot||!getWorld()?.isReady)return;
-  busy=true;lastAttemptedSlot=slot;
+  if(finished||busy||!auctioneerGuid||slot===null||slot<=(lastAttemptedSlot.get(account.account)??-1)||!getWorld()?.isReady)return;
+  busy=true;lastAttemptedSlot.set(account.account,slot);
   const guid=auctioneerGuid;
   const scan={id:"ahl_"+slot.toString(36)+"_"+randomBytes(8).toString("hex"),slot,startedAt:new Date(now).toISOString()};
-  void publish("claim",{scan_id:scan.id,slot}).then(()=>{
+  void publish(target,"claim",{scan_id:scan.id,slot}).then(()=>{
    if(finished||auctioneerGuid!==guid||utcScanSlot(Date.now())!==slot)throw new Error("UTC scan window closed before auction query");
    claim=scan;
    pendingHello=setTimeout(()=>{
@@ -246,7 +255,7 @@ export function createAuctionSession({account,log,getWorld}:{account:{account:st
     for(const change of objects.ownerChanges)if(change.kind==="out-of-range"){if(auctioneerGuid===change.guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===change.guid)knownGuids.delete(entry);}
     for(const entry of watchers.take(objects.units.map(u=>u.entry),15)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
    },
-   onCreatureName(entry,name){if(finished||name!==target)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;log.info("PvP Auctioneer Fitch discovered");attempt();},
+   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;log.info("PvP Auctioneer Fitch discovered");attempt();},
    onObjectDestroyed(guid){if(auctioneerGuid===guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===guid)knownGuids.delete(entry);},
    onAuctionHello(hello){if(!pendingHello||!claim||finished)return;clearTimeout(pendingHello);pendingHello=null;
     const scan=claim;claim=null;
