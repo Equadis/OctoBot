@@ -29,8 +29,12 @@ Health: a `FLEET {...}` log line each minute (ready, reconnects, restarts, queue
 
 Merging this code redeploys all seven existing services, because they watch `services/world-buff-tracker/**`. Do that first and confirm they are healthy.
 
-1. Create service `OBFLEET`: same repository and root directory, start command above, restart policy **Always**.
-   Variables: reference the existing secrets (`${{OBPVEAH.WOW_PASSWORD}}` and so on) so no value is copied by hand. Set `MALLOC_ARENA_MAX=2` and `WOW_LISTENERS=[]`.
+1. Create service `OBFLEET` (`railway add --service OBFLEET`). Variables reference the existing secrets, so no value is copied by hand:
+   `railway variables -s OBFLEET --set "WOW_PASSWORD=${{OBPVEDMFH.WOW_PASSWORD}}"` (likewise `METRICS_PUSH_TOKEN`, `RAID_STATE_KEY`, and `AUCTION_PUSH_TOKEN` once the auction collector moves).
+   Also set `WOW_AUTH_HOST`, `METRICS_PUSH_URL`, `WOW_LISTENERS=[]`, `WORLD_CHAT_ENABLED=true`, `RAILPACK_NODE_VERSION=22`, `MALLOC_ARENA_MAX=2`, `FLEET_PROFILES`, and `WOW_LOGIN_ENABLED=false` until the first old service is switched off.
+   Deploy from a copy of this folder whose `package.json` has `"start": "node --max-old-space-size=192 collector/fleet.mjs"`: `railway up --service OBFLEET --project <id> --environment <id>`. (`railway environment edit` did not apply root directory or start command in CLI 5.75, so the service is an upload rather than a repository link.)
+   Region: `railway service scale --service OBFLEET eu-west=1 us-east=0 iad=0`, matching the other services.
+   Restart policy cannot be set from the CLI: set **Always** in the dashboard (the default stops after 3 failed restarts).
 2. Move one collector at a time, in this order: `OBPVEDMFH`, `OVHCSW`, `OBPVPSW`, `OBPVEDMFA`, `OBPVESW`, `OBPVEORG`, `OBPVEAH`.
    1. Set `WOW_LOGIN_ENABLED=false` on the old service. Wait for `Collector disabled` in its log.
    2. Add the key to `FLEET_PROFILES`. Wait for `Profile ready <KEY>` and `"ready":true`.
