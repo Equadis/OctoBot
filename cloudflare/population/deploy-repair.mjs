@@ -23,13 +23,22 @@ async function api(path,method='GET',body){
   ...(body===undefined?{}:{body:body instanceof FormData?body:JSON.stringify(body)}),signal:AbortSignal.timeout(90000)
  });
  const data=await res.json();
- if(!res.ok||!data.success)throw Error(method+' '+path+' HTTP '+res.status+' codes '+(data.errors??[]).map(e=>e.code).join(',')+' '+(data.errors??[]).map(e=>String(e.message).replaceAll(token,'[redacted]').slice(0,250)).join('; '));
+ if(!res.ok||!data.success){const error=Error(method+' '+path+' HTTP '+res.status+' codes '+(data.errors??[]).map(e=>e.code).join(',')+' '+(data.errors??[]).map(e=>String(e.message).replaceAll(token,'[redacted]').slice(0,250)).join('; '));error.status=res.status;throw error;}
  return data.result;
 }
 async function query(db,sql,params=[]){
- const result=await api(db+'/query','POST',{sql,params});
- if(!Array.isArray(result)||result.some(r=>!r.success))throw Error('D1 query failed');
- return result[0];
+ for(let attempt=0;;attempt++){
+  try{
+   const result=await api(db+'/query','POST',{sql,params});
+   if(!Array.isArray(result)||result.some(r=>!r.success))throw Error('D1 query failed');
+   return result[0];
+  }catch(error){
+   if(error.status!==429||attempt>=5)throw error;
+   const delay=[5000,10000,20000,40000,60000][attempt];
+   console.warn('D1 temporarily overloaded; backing off for '+delay/1000+' s');
+   await sleep(delay);
+  }
+ }
 }
 const [popDb,metricsDb,settings]=await Promise.all([api(target),api(source),api(worker+'/settings')]);
 if(popDb.name!=='octobot-population'||metricsDb.name!=='octometrics')throw Error('Database identity mismatch');
@@ -43,6 +52,7 @@ if(existing&&(existing.type!=='service'||existing.service!=='octometrics'))throw
 if(!settings.compatibility_date)throw Error('Missing production compatibility date');
 const expectedNames=[...new Set([...settings.bindings.map(b=>b.name),'OCTOMETRICS'])].sort();
 let deployAt=Date.now();
+if(process.env.REPAIR_BACKFILL_ONLY==='true')deployAt-=120000;
 if(process.env.REPAIR_BACKFILL_ONLY!=='true'){
  const metadata={main_module:'index.js',compatibility_date:settings.compatibility_date,compatibility_flags:settings.compatibility_flags??[],
   bindings:settings.bindings.map(b=>({type:'inherit',name:b.name})),
@@ -83,12 +93,14 @@ async function waitLive(){
  }
  throw Error('No fresh observations for all realms after deployment');
 }
-async function backfill(end){
- let sourceCount=0,written=0;
+async function backfill(end,begin=START){
+ let sourceCount=0,written=0,rowsRead=0,rowsWritten=0;
  const covered={nzoth:0,yshaarj:0,cthun:0};
- for(let start=START;start<end;start+=60*MIN){
-  const stop=Math.min(end,start+60*MIN);
+ for(let start=begin;start<end;start+=15*MIN){
+  const stop=Math.min(end,start+15*MIN);
+  await sleep(1500);
   const result=await query(source,SOURCE_SQL,[iso(start),iso(stop)]);
+  rowsRead+=result.meta?.rows_read??0;
   const candidates=[];
   for(const r of result.results??[]){
    const t=Date.parse(r.observed_at);
@@ -100,15 +112,18 @@ async function backfill(end){
   if(candidates.length){
    const write=await query(target,INSERT_SQL,[JSON.stringify(candidates)]);
    written+=write.meta?.changes??0;
+   rowsRead+=write.meta?.rows_read??0;
+   rowsWritten+=write.meta?.rows_written??0;
   }
  }
  const verification=await query(target,`SELECT realm,COUNT(DISTINCT CAST(timestamp_ms/60000 AS INTEGER)) AS minutes
- FROM readings WHERE realm IN ('nzoth','cthun','yshaarj') AND timestamp_ms>=? AND timestamp_ms<? GROUP BY realm`,[START,end]);
- console.log('Recovery:',JSON.stringify({from:iso(START),before:iso(end),sourceCount,written,sourceMinutes:covered,storedMinutes:verification.results,expectedMinutes:(end-START)/MIN}));
+ FROM readings WHERE realm IN ('nzoth','cthun','yshaarj') AND timestamp_ms>=? AND timestamp_ms<? GROUP BY realm`,[begin,end]);
+ console.log('Recovery:',JSON.stringify({from:iso(begin),before:iso(end),sourceCount,written,sourceMinutes:covered,storedMinutes:verification.results,expectedMinutes:(end-begin)/MIN,rowsRead,rowsWritten}));
 }
 const first=await waitLive();
 // Recover all completed minutes before the first resumed reading, then recheck boundary later.
-await backfill(Math.min(...realms.map(r=>minute(Date.parse(first[r].timestamp)))));
+const firstEnd=Math.min(...realms.map(r=>minute(Date.parse(first[r].timestamp))));
+async function verifyCycles(){
 let consecutive=1,previous=first;
 for(let i=0;i<60&&consecutive<5;i++){
  await sleep(10000);
@@ -121,6 +136,10 @@ for(let i=0;i<60&&consecutive<5;i++){
  console.log('Consecutive live cycles',consecutive,JSON.stringify(Object.fromEntries(realms.map(r=>[r,data[r]]))));
 }
 if(consecutive<5)throw Error('Five consecutive successful cycles not observed');
-await backfill(Math.min(...realms.map(r=>minute(Date.parse(previous[r].timestamp)))));
-if(!previous.all||Date.now()-Date.parse(previous.all.timestamp)>180000)throw Error('Official census not fresh after repair');
+return previous;
+}
+const [_,previous]=await Promise.all([backfill(firstEnd),verifyCycles()]);
+await backfill(Math.min(...realms.map(r=>minute(Date.parse(previous[r].timestamp)))),firstEnd);
+const final=await latest();
+if(!final.all||Date.now()-Date.parse(final.all.timestamp)>180000)throw Error('Official census not fresh after repair');
 console.log('Verified five consecutive fresh realm collections plus official census.');

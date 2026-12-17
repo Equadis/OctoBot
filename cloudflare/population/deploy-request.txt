@@ -1,1 +1,2 @@
-2026-12-17: restore per-realm live collection using the existing OctoMetrics Service Binding; recover only verified missing observations.
+BACKFILL_ONLY
+2026-12-17: service binding deployed successfully, recover missing verified history via indexed rate-limited batches.

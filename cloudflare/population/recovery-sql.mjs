@@ -3,7 +3,7 @@ WITH ranked AS (
  SELECT CASE realm WHEN 'N''Zoth' THEN 'nzoth' WHEN 'Y''Shaarj' THEN 'yshaarj' WHEN 'C''Thun' THEN 'cthun' END AS realm_id,
  observed_at, json_extract(payload_json,'$.population') AS online,
  ROW_NUMBER() OVER(PARTITION BY realm,substr(observed_at,1,16) ORDER BY observed_at DESC,id DESC) AS rn
- FROM metric_events
+ FROM metric_events INDEXED BY idx_metric_observed
  WHERE observed_at>=? AND observed_at<? AND realm IN ('N''Zoth','Y''Shaarj','C''Thun')
  AND type='server_info' AND json_valid(payload_json)
  AND json_extract(payload_json,'$.valid')=1 AND json_type(payload_json,'$.population')='integer'

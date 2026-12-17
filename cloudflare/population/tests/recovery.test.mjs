@@ -5,7 +5,7 @@ import {SOURCE_SQL,INSERT_SQL} from '../recovery-sql.mjs';
 
 test('recovery selects the latest valid observation per minute; preserves existing minutes and is idempotent',()=>{
  const db=new DatabaseSync(':memory:');
- db.exec("CREATE TABLE metric_events(id INTEGER PRIMARY KEY,type TEXT,realm TEXT,observed_at TEXT,payload_json TEXT); CREATE TABLE readings(realm TEXT,timestamp_ms INTEGER,online INTEGER,source TEXT,PRIMARY KEY(realm,timestamp_ms));");
+ db.exec("CREATE TABLE metric_events(id INTEGER PRIMARY KEY,type TEXT,realm TEXT,observed_at TEXT,payload_json TEXT); CREATE INDEX idx_metric_observed ON metric_events(observed_at); CREATE TABLE readings(realm TEXT,timestamp_ms INTEGER,online INTEGER,source TEXT,PRIMARY KEY(realm,timestamp_ms));");
  const insert=db.prepare('INSERT INTO metric_events VALUES(?,?,?,?,?)');
  const cases=[
   [1,"N'Zoth",'11:14:01',true,100],
