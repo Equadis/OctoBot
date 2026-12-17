@@ -1,0 +1,29 @@
+name: Repair Population Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/population/deploy-request.txt'
+permissions:
+  contents: read
+concurrency:
+  group: population-production-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Population regression tests
+        run: node --test cloudflare/population/tests/*.test.mjs
+      - name: Deploy existing Worker and recover verified missing history
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: node cloudflare/population/deploy-repair.mjs

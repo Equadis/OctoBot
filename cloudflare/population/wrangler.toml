@@ -17,3 +17,10 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "MODELS"
 bucket_name = "octobot-models"
+
+
+# Direct Worker-to-Worker HTTP binding; no public workers.dev request or new service.
+[[services]]
+binding = "OCTOMETRICS"
+service = "octometrics"
+environment = "production"

@@ -231,3 +231,20 @@ and was deliberately not added here.
 
 Deploy with the usual `npx wrangler deploy` when you choose to; until then a launcher gets a 404 and falls back to the GitHub
 Pages files (`live.json`, `status/latest.json`), which GitHub refreshes only when its scheduler runs.
+
+
+## Per-realm collection (2026-12-17 repair)
+
+The scheduled Population Worker reads the existing OctoMetrics summary through
+`OCTOMETRICS`, a Cloudflare Service Binding to the existing `octometrics` Worker.
+Do not revert to public same-account workers.dev HTTP fetches: the scheduled
+request returned HTTP 404 while the public browser/API request remained healthy.
+A missing or failing binding does not prevent the official census from collecting.
+
+The targeted `deploy-population-repair.yml` workflow deploys only the existing
+Population Worker, preserves all existing bindings and settings, and restores
+the 2026-12-17 history from valid source readings without replacing existing
+minutes. It does not run the OctoMetrics deploy script or any Auction House
+migrations. The full summary is retained initially to avoid redeploying the
+source Worker; a future independently tested population-only endpoint can
+reduce its DB reads without altering the public summary contract.

@@ -53,7 +53,7 @@ test('website-wide census writes All Realms only and preserves original count',a
  };}};
  try{
   globalThis.fetch=async()=>new Response('Players online now: <b>1,406</b>',{status:200});
-  const observations=await collect({DB});
+  const observations=await collect({DB,OCTOMETRICS:{fetch:async()=>new Response(JSON.stringify({realms:[]}))}});
   assert.equal(observations.length,1);
   assert.equal(observations[0].realm,'all');
   assert.equal(observations[0].online,1406);
@@ -86,14 +86,22 @@ test('collector stores original observed realm readings without altering the cen
  };}};
  const at=new Date().toISOString();
  try{
-  globalThis.fetch=async url=>String(url).includes('/api/summary')
-   ?new Response(JSON.stringify({realms:[
+  let bindingCalls=0;
+  globalThis.fetch=async url=>{
+   assert.match(String(url),/^https:\/\/octowow\.st\/player-census/);
+   return new Response('Players online now: <b>1,000</b>',{status:200});
+  };
+  const OCTOMETRICS={async fetch(request){
+   bindingCalls++;
+   assert.equal(new URL(request.url).pathname,'/api/summary');
+   return new Response(JSON.stringify({realms:[
     {realm:'nzoth',population:{online:800,at}},
     {realm:'cthun',population:{online:100,at}},
     {realm:'yshaarj',population:{online:100,at}}
-   ]}),{status:200})
-   :new Response('Players online now: <b>1,000</b>',{status:200});
-  const readings=await collect({DB});
+   ]}),{status:200});
+  }};
+  const readings=await collect({DB,OCTOMETRICS});
+  assert.equal(bindingCalls,1);
   assert.deepEqual([...new Set(readings.map(x=>x.realm))],['all','nzoth','cthun','yshaarj']);
   assert.equal(inserted.length,4);
   assert.deepEqual(inserted.map(x=>[x[0],x[2]]),[
@@ -102,4 +110,23 @@ test('collector stores original observed realm readings without altering the cen
   assert.equal(inserted[0][3],'official census');
   assert.ok(inserted.slice(1).every(x=>x[3]==='in-game .server info'));
  }finally{globalThis.fetch=originalFetch;}
+});
+
+
+test('binding failure never falls back to public metrics HTTP or corrupts census',async()=>{
+ const originalFetch=globalThis.fetch,inserted=[];
+ const DB={prepare(){return {bind(...args){this.args=args;return this;},async run(){inserted.push(this.args);return {success:true};}}}};
+ const quiet=console.error;console.error=()=>{};
+ try{
+  globalThis.fetch=async url=>{
+   assert.match(String(url),/^https:\/\/octowow\.st\/player-census/);
+   return new Response('Players online now: <b>1,000</b>');
+  };
+  const results=await collect({DB,OCTOMETRICS:{fetch:async()=>new Response('Not Found',{status:404})}});
+  assert.deepEqual(results.map(x=>x.realm),['all']);
+  assert.equal(inserted.length,1);
+  const missing=await collect({DB});
+  assert.deepEqual(missing.map(x=>x.realm),['all']);
+  assert.equal(inserted.length,2);
+ }finally{globalThis.fetch=originalFetch;console.error=quiet;}
 });

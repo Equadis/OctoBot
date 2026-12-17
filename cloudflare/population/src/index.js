@@ -63,14 +63,18 @@ export function parseMetricsPopulation(payload,now=Date.now()){
  return [...observations.values()];
 }
 async function collectMetrics(env){
- const response=await fetch(METRICS_SUMMARY_URL,{
-  headers:{'Accept':'application/json','Cache-Control':'no-cache'},
-  cf:{cacheTtl:0}
- });
+ // Same-account workers.dev HTTP requests can fail even when the public endpoint is healthy.
+ // A service binding routes directly to the existing Worker; never fall back to public fetch.
+ if(typeof env.OCTOMETRICS?.fetch!=='function')throw Error('OctoMetrics service binding missing');
+ const response=await env.OCTOMETRICS.fetch(new Request(METRICS_SUMMARY_URL,{
+  headers:{'Accept':'application/json','Cache-Control':'no-cache'}
+ }));
  if(!response.ok)throw Error('OctoMetrics HTTP '+response.status);
  const body=await response.text();
  if(body.length>2000000)throw Error('Unexpectedly large OctoMetrics summary');
  const observations=parseMetricsPopulation(JSON.parse(body));
+ const missing=REALMS.filter(id=>id!=='all'&&!observations.some(r=>r.realm===id));
+ if(missing.length)console.warn('OctoMetrics missing or stale realm observations: '+missing.join(', '));
  await Promise.all(observations.map(async reading=>
   env.DB.prepare('INSERT OR IGNORE INTO readings (realm,timestamp_ms,online,source) VALUES (?,?,?,?)')
    .bind(reading.realm,reading.timestamp_ms,reading.online,'in-game .server info').run()
@@ -173,3 +177,4 @@ const worker={
  }
 };
 export default worker;
+
