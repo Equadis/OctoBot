@@ -472,9 +472,10 @@ async function refreshSummary(){
     const s=await request('/api/auction/summary');
     const st=Object.hasOwn(s,'has_catalogue')?s:await request('/api/auction/scan-status').catch(()=>s);
     state.scan={id:s.scan_id??s.completed_at,catalogue:s.has_catalogue===true,completedAt:s.completed_at,
-      scanning:Boolean(st.scanning),startedAt:st.started_at??null,collectorStatus:st.collector_status??null,
+      scanning:Boolean(st.scanning),startedAt:st.started_at??null,collectorStatus:st.collector_status??null,recentFailed:Boolean(st.recent_scan_failed),
       pages:(st.pages_done??0)+' / '+(st.pages_expected??'?')+' pages'};
-    $('last-scan').textContent=s.completed_at?'Last scan: '+dateTime(s.completed_at):'No completed scan';
+    const utc=s.completed_at?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'}).format(new Date(s.completed_at))+' UTC':'No completed scan';
+    $('last-scan').textContent=st.recent_scan_failed?'Recent scan failed – Last scan: '+utc:s.completed_at?'Last scan: '+dateTime(s.completed_at):'No completed scan';
     renderScan();
     $('auction-count').textContent=count(s.auction_count);
     $('historical-auction-count').textContent=count(s.total_historical_auctions);
@@ -492,7 +493,7 @@ function renderScan(){
   const now=Date.now(),sc=state.scan;
   const status=$('scan-progress'),next=scanStatus(sc,now);
   status.textContent=next.text;status.className=next.className;
-  const last=$('last-scan');if(last)last.className=lastScanClass(sc.completedAt,now)||'ah-time-yellow';
+  const last=$('last-scan');if(last)last.className=sc.recentFailed?'ah-time-red':lastScanClass(sc.completedAt,now)||'ah-time-yellow';
   status.title=sc.collectorStatus==='STALE'?'Scan upload has not reported progress recently':sc.scanning?sc.pages:'';
 }
 async function refreshAll(){

@@ -312,3 +312,50 @@ test('PvP Horde has an independently allowlisted slot, namespace, listings and h
  delete env.AUCTION_SNAPSHOT_MODE;
  assert.equal((await go('summary',horde)).status,503);
 });
+
+
+test('daily runs accept a bounded same-slot retry after a failed traversal',async()=>{
+ const {go,time,env}=fixtures();
+ const slot=now0+9*hour;time(slot+60000);env.AUCTION_DAILY_ONLY='true';
+ const body=id=>({scan_id:id,slot,run_mode:'daily'});
+ assert.equal((await go('scan/claim',{body:{scan_id:first,slot}})).status,403);
+ assert.equal((await go('scan/claim',{body:body(first)})).status,201);
+ assert.equal((await go('scan/claim',{body:body(second)})).status,409);
+ assert.equal((await go('scan/fail',{body:{scan_id:first,reason:'short traversal'}})).status,200);
+ assert.equal((await go('scan/claim',{body:body(second)})).status,201);
+ time(slot+65000);
+ const completeBody=complete(second,[row(1,{at:slot+62300})],slot+60000);
+ assert.equal((await go('scan/complete',{body:completeBody})).status,201);
+ assert.equal((await read(go('summary'))).scan_id,second);
+ assert.equal((await read(go('summary'))).recent_scan_failed,false);
+ assert.equal((await go('scan/claim',{body:body('ahl_fixture_third')})).status,409);
+});
+test('three failed daily attempts leave the previous snapshot available and announce the failure',async()=>{
+ const {go,claim,time,env}=fixtures();
+ assert.equal((await claim(first)).status,201);time(now0+5000);
+ assert.equal((await go('scan/complete',{body:complete(first,[row(1)])})).status,201);
+ const slot=now0+9*hour;time(slot+20000);env.AUCTION_DAILY_ONLY='true';
+ for(let i=1;i<=3;i++){
+  const id='ahl_fixture_retry_'+i;
+  assert.equal((await go('scan/claim',{body:{scan_id:id,slot,run_mode:'daily'}})).status,201);
+  assert.equal((await go('scan/fail',{body:{scan_id:id,reason:'timeout'}})).status,200);
+  time(slot+20000+i*10000);
+ }
+ assert.equal((await go('scan/claim',{body:{scan_id:'ahl_fixture_retry_4',slot,run_mode:'daily'}})).status,409);
+ assert.equal((await go('scan/job-failure',{body:{scan_id:'ahl_fixture_failed',slot,run_mode:'daily',attempts:3,reason:'timeout'}})).status,200);
+ const result=await read(go('summary'));
+ assert.equal(result.scan_id,first);assert.equal(result.recent_scan_failed,true);assert.equal(result.failed_attempts,3);assert.equal(result.completed_at,complete(first,[row(1)]).completed_at);
+ assert.equal((await read(go('items'))).total,1);
+});
+test('manual PvP scan is explicitly time-bounded and cannot repeat a completed same-day job',async()=>{
+ const {go,time,env}=fixtures();const slot=now0;
+ time(slot+30000);env.AUCTION_DAILY_ONLY='true';
+ const body={scan_id:first,slot,run_mode:'manual'};
+ assert.equal((await go('scan/claim',{realm:pvp,body})).status,403);
+ env.AUCTION_MANUAL_SCAN_UNTIL=String(slot+3*hour);
+ assert.equal((await go('scan/claim',{realm:pvp,body})).status,201);
+ time(slot+35000);assert.equal((await go('scan/complete',{realm:pvp,body:complete(first,[row(1,{at:slot+32300})],slot+30000)})).status,201);
+ time(slot+hour+30000);
+ assert.equal((await go('scan/claim',{realm:pvp,body:{scan_id:second,slot:slot+hour,run_mode:'manual'}})).status,409);
+ assert.equal((await go('scan/claim',{body:{scan_id:second,slot:slot+hour,run_mode:'manual'}})).status,403);
+});

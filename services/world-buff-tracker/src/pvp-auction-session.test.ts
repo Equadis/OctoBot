@@ -66,4 +66,22 @@ describe("auction session", () => {
     expect(world.auctionHello).toHaveBeenCalledWith(FITCH.guid);
     session.stop();
   });
+  it("uses explicit late slots for one-shot jobs and permits another fresh session after failure",async()=>{
+    const slot=Math.ceil(Date.now()/HOUR)*HOUR+30*HOUR;
+    vi.useFakeTimers({now:slot+60000});
+    const fetchMock=vi.fn(async()=>new Response("{}",{status:201}));vi.stubGlobal("fetch",fetchMock);
+    const env={AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true",AUCTION_PUSH_TOKEN:"token"};
+    const account={account:"PBPVPAHH",realmName:"Y'Shaarj"};
+    for(let i=0;i<2;i++){
+      const onResult=vi.fn();const world={isReady:true,selfGuid:1n,queryCreature:vi.fn(),auctionHello:vi.fn()};
+      const session=createAuctionSession({account,env,getWorld:()=>world as never,log:{debug:vi.fn(),info:vi.fn(),warn:vi.fn(),error:vi.fn()} as never,job:{slot,mode:"manual",onResult}});
+      session.start();session.handlers.onWorldObjects?.({units:[FITCH],ownerChanges:[]} as never);
+      session.handlers.onCreatureName?.(FITCH.entry,"Auctioneer Stampi");
+      await vi.advanceTimersByTimeAsync(10);expect(world.auctionHello).toHaveBeenCalled();
+      session.handlers.onAuctionHello?.({guid:FITCH.guid,houseId:0} as never);
+      await vi.advanceTimersByTimeAsync(10);expect(onResult).toHaveBeenCalledWith(expect.objectContaining({ok:false}));session.stop();
+    }
+    const claims=fetchMock.mock.calls.filter(call=>String((call as unknown[])[0]).includes("/claim"));
+    expect(claims).toHaveLength(2);
+  });
 });
