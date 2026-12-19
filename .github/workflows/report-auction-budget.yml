@@ -1,19 +1,23 @@
 name: Report Auction House budget
 # The Worker refuses new scans when this report is over a limit or more than two hours old,
 # so a failed or disabled run pauses collection instead of letting it continue unchecked.
+# GitHub delays or drops scheduled runs for hours, so one run reports every 30 minutes for five
+# hours and then starts its successor. The schedule only restarts a broken chain.
+# To stop reporting, disable this workflow and cancel the active run.
 on:
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: auction-budget-report
   cancel-in-progress: false
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 345
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || '823592d7e68e3220a2b75f3f9c72515e' }}
       CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
@@ -24,4 +28,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node cloudflare/octometrics/report-auction-budget.mjs
+      - name: Report account usage every 30 minutes
+        id: report
+        run: |
+          status=0
+          for i in $(seq 1 11); do
+            node cloudflare/octometrics/report-auction-budget.mjs && status=0 || { status=1; echo "::warning::usage report $i failed"; }
+            if [ "$i" -lt 11 ]; then sleep 1800; fi
+          done
+          exit $status
+      - name: Start the next reporting run
+        if: ${{ !cancelled() && steps.report.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run report-auction-budget.yml --ref main

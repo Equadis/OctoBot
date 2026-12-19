@@ -5,7 +5,9 @@ on:
       - 'services/world-buff-tracker/**'
       - 'cloudflare/octometrics/**'
       - 'docs/**'
-      - 'tests/site-routes.test.mjs'
+      - 'tests/**'
+      - '.github/workflows/report-auction-budget.yml'
+      - '.github/workflows/auction-collection.yml'
       - '.github/workflows/auction-house-tests.yml'
   workflow_dispatch:
 permissions:
@@ -26,7 +28,7 @@ jobs:
       - name: SQLite integrity and aggregation tests
         run: python3 -m unittest discover -s cloudflare/octometrics/tests -p 'test_auction_sql.py'
       - name: Website link regressions
-        run: node --test tests/site-routes.test.mjs tests/site-nav.test.mjs tests/auction-item-ui.test.mjs tests/auction-ui.test.mjs
+        run: node --test tests/site-routes.test.mjs tests/site-nav.test.mjs tests/auction-item-ui.test.mjs tests/auction-ui.test.mjs tests/auction-independent-sort.test.mjs tests/auction-operations.test.mjs
       - name: Install existing client dependencies
         working-directory: services/world-buff-tracker
         run: npm ci
