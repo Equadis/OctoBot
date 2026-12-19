@@ -33,7 +33,7 @@ test("PvP and Hardcore World Chat can be enabled without changing their other jo
 });
 
 test("Horde AH profile uses its own login and character and no duplicate population or chat polling",()=>{
- const p=getProfile({COLLECTOR_PROFILE:"OBPVPAHH",WOW_ACCOUNT:"OBPVPAHH",WOW_CHARACTER:"PBPVPAHH",WOW_REALM:"Y'Shaarj",WORLD_CHAT_ENABLED:"true"});
- assert.equal(p.account,"OBPVPAHH");assert.equal(p.character,"PBPVPAHH");assert.equal(p.auction,true);assert.equal(p.role,"ah");assert.equal(p.info,undefined);assert.equal(p.chat,undefined);
+ const p=getProfile({COLLECTOR_PROFILE:"OBPVPAHH",WOW_ACCOUNT:"PBPVPAHH",WOW_CHARACTER:"OBPVPAHH",WOW_REALM:"Y'Shaarj",WORLD_CHAT_ENABLED:"true"});
+ assert.equal(p.account,"PBPVPAHH");assert.equal(p.character,"OBPVPAHH");assert.equal(p.auction,true);assert.equal(p.role,"ah");assert.equal(p.info,undefined);assert.equal(p.chat,undefined);
  assert.throws(()=>getProfile({COLLECTOR_PROFILE:"OBPVPAHH",WOW_ACCOUNT:"OBPVPSW"}));
 });

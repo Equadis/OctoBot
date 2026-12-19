@@ -40,7 +40,7 @@ function validateRecord(x){
       x.npc.trim().length>0&&x.npc.length<=100?{ok:true}:no("invalid_sighting");
   }
   if(["server_info","session_online","session_offline","session_error"].includes(x.type)&&x.realm==="N\u0027Zoth"&&((x.role==="ah"&&x.account==="OBPVEAH")||DMF_ROLES[x.role]?.account===x.account))return {ok:true};
-  if(x.realm==="Y'Shaarj"&&x.role==="ah"&&x.account==="OBPVPAHH"&&["session_online","session_offline","session_error"].includes(x.type))return {ok:true};
+  if(x.realm==="Y'Shaarj"&&x.role==="ah"&&x.account==="PBPVPAHH"&&["session_online","session_offline","session_error"].includes(x.type))return {ok:true};
   if(!["sw","org","bb"].includes(x.role)||x.account!==ALLOWED_ACCOUNTS[x.realm][x.role])return no("account_role_mismatch");
   if(x.type==="hardcore_death"){
     return x.role==="sw"&&hardcoreDeathAnnouncement(x.text)&&

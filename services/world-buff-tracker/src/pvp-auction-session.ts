@@ -127,14 +127,14 @@ type Pending<T>={resolve:(value:T)=>void;reject:(error:Error)=>void;timer:Return
 // Survives reconnects: one claim per account per UTC slot.
 const lastAttemptedSlot=new Map<string,number>();
 export function pvpAuctionEligible(account:{account:string;realmName:string}, env:NodeJS.ProcessEnv=process.env):boolean {
- return ["OBPVPSW","OBPVPAHH"].includes(account.account)&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
+ return ["OBPVPSW","PBPVPAHH"].includes(account.account)&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
 }
 export function createAuctionSession({account,log,getWorld,env=process.env}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv}):{start:()=>void;stop:()=>void;handlers:WorldClientHandlers}{
  const token=env.AUCTION_PUSH_TOKEN?.trim();
  const approved=env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
  const allowed=(account.account==="OBPVEAH"&&account.realmName==="N\u0027Zoth")||pvpAuctionEligible(account,env);
  if(!approved||!allowed||!token)return {start(){},stop(){},handlers:{}};
- const horde=account.account==="OBPVPAHH";
+ const horde=account.account==="PBPVPAHH";
  const settings=auctionSettings(env,account.realmName,horde);
  const {liveItemQueries,intervalMs,queryTimeoutMs,maxPages}=settings;
  const target:Target={token,url:settings.url};

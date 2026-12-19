@@ -5,7 +5,7 @@ export function deploymentPlan(){
  return Object.entries(PROFILES).map(([key,p])=>{
   const name=({OBPVEAH:'OBPVESWAH',OBPVPSW:'OBPVPAHA'})[key]??key;
   const horde=key==='OBPVPAHH';
-  const variables={COLLECTOR_PROFILE:key,WOW_ACCOUNT:p.account,WOW_CHARACTER:horde?'PBPVPAHH':p.character??p.account,WOW_REALM:p.realmName,WOW_LISTENERS:"[]",WOW_LOGIN_ENABLED:"false",
+  const variables={COLLECTOR_PROFILE:key,WOW_ACCOUNT:p.account,WOW_CHARACTER:horde?'OBPVPAHH':p.character??p.account,WOW_REALM:p.realmName,WOW_LISTENERS:"[]",WOW_LOGIN_ENABLED:"false",
    WOW_AUTH_HOST:shared("WOW_AUTH_HOST"),WOW_PASSWORD:shared(horde?"OBPVPAHH_WOW_PASSWORD":"WOW_PASSWORD"),METRICS_PUSH_URL:shared("METRICS_PUSH_URL"),METRICS_PUSH_TOKEN:shared("METRICS_PUSH_TOKEN"),RAILPACK_NODE_VERSION:shared("RAILPACK_NODE_VERSION")};
   if(p.raid)variables.RAID_STATE_KEY=shared("RAID_STATE_KEY");
   if(p.chat)variables.WORLD_CHAT_ENABLED="true";

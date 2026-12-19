@@ -47,7 +47,7 @@ describe("auction session", () => {
     vi.stubGlobal("fetch",fetchMock);
     const world={isReady:true,selfGuid:1n,queryCreature:vi.fn(),auctionHello:vi.fn()};
     const env={AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true",AUCTION_PUSH_TOKEN:"token",AUCTIONEER_NAME:"Auctioneer Stampi"};
-    const account={account:"OBPVPAHH",realmName:"Y'Shaarj"};
+    const account={account:"PBPVPAHH",realmName:"Y'Shaarj"};
     expect(pvpAuctionEligible(account,env)).toBe(true);
     expect(pvpAuctionEligible(account,{...env,AUCTION_RULES_APPROVED:"false"})).toBe(false);
     const session=createAuctionSession({account,env,log:{debug:vi.fn(),info:vi.fn(),warn:vi.fn(),error:vi.fn()} as never,getWorld:()=>world as never});
