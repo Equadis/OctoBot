@@ -29,6 +29,10 @@ describe("complete snapshot pagination validation",()=>{
   expect(()=>duplicate.accept(page(2,[1,1]))).toThrow(/Duplicate/);
   expect(duplicate.ids.size).toBe(0);
  });
+ it("says where a live traversal ended short",()=>{
+  const cursor=new AuctionScanCursor(true);cursor.accept(page(120,Array.from({length:50},(_,i)=>i+1)));
+  expect(()=>cursor.accept(page(120,[51,52]))).toThrow("page 2 returned 2 rows, 52 of 120");
+ });
  it("rejects totals above ingestion limits",()=>{
   expect(()=>new AuctionScanCursor().accept(page(1000001,[]))).toThrow(/Invalid/);
  });
