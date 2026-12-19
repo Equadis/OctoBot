@@ -146,6 +146,9 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
  let finished=false,lastQuery=0,busy=false;
  let claim:{id:string;slot:number;startedAt:string}|null=null;
  let auctioneerGuid:bigint|null=null;
+ // NpcWatch names each entry once per session, so a returning auctioneer is recognised by this.
+ let auctioneerEntry:number|null=null;
+ let missedSlot:number|null=null;
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
@@ -228,7 +231,11 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
  };
  const attempt=()=>{
   const now=Date.now(), slot=utcScanSlot(now);
-  if(finished||busy||!auctioneerGuid||slot===null||slot<=(lastAttemptedSlot.get(account.account)??-1)||!getWorld()?.isReady)return;
+  if(finished||busy||slot===null||slot<=(lastAttemptedSlot.get(account.account)??-1)||!getWorld()?.isReady)return;
+  if(!auctioneerGuid){
+   if(missedSlot!==slot){missedSlot=slot;log.warn("Auction slot waiting: "+auctioneer+" is not in view");}
+   return;
+  }
   busy=true;lastAttemptedSlot.set(account.account,slot);
   const guid=auctioneerGuid;
   const scan={id:"ahl_"+slot.toString(36)+"_"+randomBytes(8).toString("hex"),slot,startedAt:new Date(now).toISOString()};
@@ -253,9 +260,11 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
    onWorldObjects(raw){if(finished||!getWorld()?.isReady)return;const w=current();const objects=parseUpdateObject(raw,w.selfGuid??undefined);
     for(const unit of objects.units)knownGuids.set(unit.entry,unit.guid);
     for(const change of objects.ownerChanges)if(change.kind==="out-of-range"){if(auctioneerGuid===change.guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===change.guid)knownGuids.delete(entry);}
+    const returned=auctioneerGuid===null?objects.units.find(unit=>unit.entry===auctioneerEntry):undefined;
+    if(returned){auctioneerGuid=returned.guid;log.info(auctioneer+" is back in view");}
     for(const entry of watchers.take(objects.units.map(u=>u.entry),15)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
    },
-   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;log.info("PvP Auctioneer Fitch discovered");attempt();},
+   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info("PvP Auctioneer Fitch discovered");attempt();},
    onObjectDestroyed(guid){if(auctioneerGuid===guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===guid)knownGuids.delete(entry);},
    onAuctionHello(hello){if(!pendingHello||!claim||finished)return;clearTimeout(pendingHello);pendingHello=null;
     const scan=claim;claim=null;
