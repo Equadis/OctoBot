@@ -40,14 +40,17 @@ describe("auction session", () => {
     expect(fetchMock).toHaveBeenCalled();
     expect(String((fetchMock.mock.calls[0] as unknown[])[0])).toContain("/claim");
   });
-  it("claims the Horde market only after discovering Stampi", async () => {
+  it.each([
+    { login:"PBPVPAHH", auctioneer:"Auctioneer Stampi", faction:"horde" },
+    { login:"OBPVPSW", auctioneer:"Auctioneer Cazarez", faction:null },
+  ])("claims the correct market only after discovering $auctioneer", async ({login,auctioneer,faction}) => {
     const now = Math.ceil(Date.now() / HOUR) * HOUR + 20 * HOUR;
     vi.useFakeTimers({now});
     const fetchMock = vi.fn(async () => new Response("{}",{status:201}));
     vi.stubGlobal("fetch",fetchMock);
     const world={isReady:true,selfGuid:1n,queryCreature:vi.fn(),auctionHello:vi.fn()};
-    const env={AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true",AUCTION_PUSH_TOKEN:"token",AUCTIONEER_NAME:"Auctioneer Stampi"};
-    const account={account:"PBPVPAHH",realmName:"Y'Shaarj"};
+    const env={AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true",AUCTION_PUSH_TOKEN:"token",AUCTIONEER_NAME:auctioneer};
+    const account={account:login,realmName:"Y'Shaarj"};
     expect(pvpAuctionEligible(account,env)).toBe(true);
     expect(pvpAuctionEligible(account,{...env,AUCTION_RULES_APPROVED:"false"})).toBe(false);
     const session=createAuctionSession({account,env,log:{debug:vi.fn(),info:vi.fn(),warn:vi.fn(),error:vi.fn()} as never,getWorld:()=>world as never});
@@ -55,11 +58,11 @@ describe("auction session", () => {
     session.handlers.onWorldObjects?.({units:[FITCH],ownerChanges:[]} as never);
     session.handlers.onCreatureName?.(FITCH.entry,"Auctioneer Fitch");
     expect(fetchMock).not.toHaveBeenCalled();
-    session.handlers.onCreatureName?.(FITCH.entry,"Auctioneer Stampi");
+    session.handlers.onCreatureName?.(FITCH.entry,auctioneer);
     await vi.advanceTimersByTimeAsync(1000);
     const url=new URL(String((fetchMock.mock.calls[0] as unknown[])[0]));
     expect(url.searchParams.get("realm")).toBe("Y'Shaarj");
-    expect(url.searchParams.get("faction")).toBe("horde");
+    expect(url.searchParams.get("faction")).toBe(faction);
     expect(world.auctionHello).toHaveBeenCalledWith(FITCH.guid);
     session.stop();
   });

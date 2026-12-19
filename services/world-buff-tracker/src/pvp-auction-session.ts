@@ -154,9 +154,10 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
- const auctioneer=horde?"Auctioneer Stampi":"Auctioneer Fitch";
- // Refuse a mismatched Horde NPC rather than pointing a faction collector at an arbitrary house.
- if(horde&&env.AUCTIONEER_NAME&&env.AUCTIONEER_NAME!==auctioneer)throw new Error("Invalid Horde auctioneer");
+ const alliance=account.account==="OBPVPSW";
+ const auctioneer=horde?"Auctioneer Stampi":alliance?"Auctioneer Cazarez":"Auctioneer Fitch";
+ // Refuse a mismatched PvP NPC rather than pointing a faction collector at an arbitrary house.
+ if((alliance||horde)&&env.AUCTIONEER_NAME&&env.AUCTIONEER_NAME!==auctioneer)throw new Error("Invalid PvP auctioneer");
  const stop=()=>{
   finished=true;
   if(ticker)clearInterval(ticker);ticker=null;
