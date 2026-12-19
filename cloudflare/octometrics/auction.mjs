@@ -1,4 +1,5 @@
 import {auctionSnapshotRoute,auctionSnapshotCleanup} from "./auction-snapshot.mjs";
+import {HORDE_MARKET} from "./auction-r2.mjs";
 import {buildItemsQuery} from "./auction-query.mjs";
 /* Auction House ingestion and read API.
  * Always publish from the latest COMPLETE scan; never expose partial pages.
@@ -265,7 +266,11 @@ export async function auctionRoute(request,env){
  if(env.AUCTION_API_PAUSED==='true')return bad('Auction House temporarily paused to protect database budget',503);
  const realm=url.searchParams.get('realm')??"N'Zoth";
  if(realm!=="N'Zoth"&&realm!=="Y'Shaarj")return bad('auction realm unavailable',400);
- if(env.AUCTION_SNAPSHOT_MODE==='true')return auctionSnapshotRoute(request,url,env,realm);
+ const faction=url.searchParams.get('faction');
+ if(faction!==null&&(realm!=="Y'Shaarj"||!['alliance','horde'].includes(faction)))return bad('auction faction unavailable',400);
+ const market=faction==='horde'?HORDE_MARKET:realm;
+ if(env.AUCTION_SNAPSHOT_MODE==='true')return auctionSnapshotRoute(request,url,env,market);
+ if(market===HORDE_MARKET)return bad('Horde auction snapshot mode is not configured',503);
  // A bound snapshot bucket means this deployment has migrated. A lost or mistyped mode
  // variable must never reopen the D1 auction paths.
  if(env.AUCTION_SNAPSHOTS)return bad('auction snapshot mode is not configured',503);

@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {PROFILES,getProfile,nextSlotMs,validateLiveProfile} from "./profiles.mjs";
-test("seven distinct accounts and exact job periods",()=>{assert.equal(Object.keys(PROFILES).length,7);assert.equal(new Set(Object.values(PROFILES).map(p=>p.account)).size,7);assert.equal(PROFILES.OBPVESW.raid.period,30);assert.equal(PROFILES.OBPVEORG.raid.period,30);for(const k of ["OBPVEDMFA","OBPVEDMFH"]){assert.equal(PROFILES[k].info.period,20);assert.equal(PROFILES[k].chat.period,5);}for(const k of ["OBPVEAH","OBPVPSW","OVHCSW"])assert.equal(PROFILES[k].info.period,10);});
+test("eight distinct accounts and exact job periods",()=>{assert.equal(Object.keys(PROFILES).length,8);assert.equal(new Set(Object.values(PROFILES).map(p=>p.account)).size,8);assert.equal(PROFILES.OBPVESW.raid.period,30);assert.equal(PROFILES.OBPVEORG.raid.period,30);for(const k of ["OBPVEDMFA","OBPVEDMFH"]){assert.equal(PROFILES[k].info.period,20);assert.equal(PROFILES[k].chat.period,5);}for(const k of ["OBPVEAH","OBPVPSW","OVHCSW"])assert.equal(PROFILES[k].info.period,10);});
 test("population and chat jobs have distinct global slots over a minute",()=>{
   const slots = new Map();
   for (const [profile, config] of Object.entries(PROFILES)) {
@@ -30,4 +30,10 @@ test("PvP and Hardcore World Chat can be enabled without changing their other jo
   assert.deepEqual({...on,chat:undefined},off);
  }
  assert.equal(getProfile({COLLECTOR_PROFILE:"OBPVEAH",WORLD_CHAT_ENABLED:"true"}).chat,undefined);
+});
+
+test("Horde AH profile uses its own login and character and no duplicate population or chat polling",()=>{
+ const p=getProfile({COLLECTOR_PROFILE:"OBPVPAHH",WOW_ACCOUNT:"OBPVPAHH",WOW_CHARACTER:"PBPVPAHH",WOW_REALM:"Y'Shaarj",WORLD_CHAT_ENABLED:"true"});
+ assert.equal(p.account,"OBPVPAHH");assert.equal(p.character,"PBPVPAHH");assert.equal(p.auction,true);assert.equal(p.role,"ah");assert.equal(p.info,undefined);assert.equal(p.chat,undefined);
+ assert.throws(()=>getProfile({COLLECTOR_PROFILE:"OBPVPAHH",WOW_ACCOUNT:"OBPVPSW"}));
 });

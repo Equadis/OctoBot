@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {auctionRoute} from '../auction.mjs';
 import {marketBaseline,recordSeen} from '../auction-snapshot-data.mjs';
-import {prefix} from '../auction-r2.mjs';
+import {prefix,HORDE_MARKET} from '../auction-r2.mjs';
 
 class Bucket {
  objects=new Map();
@@ -45,9 +45,10 @@ function fixtures(){
   AUCTION_ADMIN_TOKEN:'admin',AUCTION_ALLOW_EMPTY_HISTORY:'true',AUCTION_COLLECTION_REALMS:"N'Zoth,Y'Shaarj",AUCTION_BUDGET_REQUIRED:'false',AUCTION_CLOCK:()=>now,
   DB:{prepare(){assert.fail('Snapshot route must not query D1');}}
  };
- const go=(path,{body,realm=nz,token='internal',headers={},compressed=false}={})=>{
+ const go=(path,{body,realm=nz,faction,token='internal',headers={},compressed=false}={})=>{
   const url=new URL('https://octometrics.example/api/auction/'+path);
   url.searchParams.set('realm',realm);
+  if(faction)url.searchParams.set('faction',faction);
   const request=new Request(url,{
    ...(body?{method:'POST',body:compressed?gzipSync(JSON.stringify(body)):JSON.stringify(body)}:{}),
    headers:{...(token?{authorization:'Bearer '+token}:{}),...(compressed?{'content-encoding':'gzip'}:{}),...headers}
@@ -287,4 +288,27 @@ test('the seen ledger forgets long-gone auctions and keeps live and recent ones'
  const {ledger,firstSeen}=recordSeen([row(1)],{timestamps:{1:old,2:old,3:recent}},iso(now0));
  assert.deepEqual(ledger.timestamps,{1:old,3:recent});
  assert.equal(firstSeen,0);
+});
+
+
+test('PvP Horde has an independently allowlisted slot, namespace, listings and history',async()=>{
+ const {go,claim,time,env,bucket}=fixtures();
+ const horde={realm:pvp,faction:'horde'};
+ assert.equal((await go('scan/claim',{...horde,body:{scan_id:second,slot:now0}})).status,403);
+ assert.equal((await claim(first,now0,pvp)).status,201);
+ env.AUCTION_COLLECTION_REALMS+=','+HORDE_MARKET;
+ delete env.AUCTION_ALLOW_EMPTY_HISTORY;
+ assert.equal((await go('scan/claim',{...horde,body:{scan_id:second,slot:now0}})).status,201);
+ time(now0+5000);
+ assert.equal((await go('scan/complete',{realm:pvp,body:complete(first,[row(1,{buy:100})])})).status,201);
+ assert.equal((await go('scan/complete',{...horde,body:complete(second,[row(1,{buy:500})])})).status,201);
+ assert.equal((await read(go('items',{realm:pvp}))).items[0].unit_buyout,100);
+ assert.equal((await read(go('items',{...horde}))).items[0].unit_buyout,500);
+ assert.equal((await read(go('history/9',{...horde}))).history[0].representative_unit,500);
+ assert.equal((await read(go('history/9',{realm:pvp}))).history[0].representative_unit,100);
+ assert.ok(bucket.objects.has(prefix(HORDE_MARKET)+'control'));
+ assert.notEqual(prefix(HORDE_MARKET),prefix(pvp));
+ assert.equal((await go('summary',{realm:nz,faction:'horde'})).status,400);
+ delete env.AUCTION_SNAPSHOT_MODE;
+ assert.equal((await go('summary',horde)).status,503);
 });

@@ -6,6 +6,7 @@ export const PROFILES=Object.freeze({
  OBPVEDMFH:{account:"OBPVEDMFH",realmName:"N'Zoth",role:"dmfh",dmf:"mulgore",info:{period:20,offset:10},chat:{period:5,offset:3,guildOffset:47}},
  OBPVEAH:{account:"OBPVEAH",realmName:"N'Zoth",role:"ah",auction:true,info:{period:10,offset:2}},
  OBPVPSW:{account:"OBPVPSW",realmName:"Y'Shaarj",role:"sw",auction:true,info:{period:10,offset:4},optionalChat:{period:10,offset:5,guildOffset:27}},
+ OBPVPAHH:{account:"OBPVPAHH",realmName:"Y'Shaarj",role:"ah",auction:true},
  OVHCSW:{account:"OBHCSW",realmName:"C'Thun",role:"sw",info:{period:10,offset:9},optionalChat:{period:10,offset:7,guildOffset:37}}
 });
 export function getProfile(env=process.env){

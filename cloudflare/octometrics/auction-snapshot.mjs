@@ -1,6 +1,6 @@
 import {auctionKey, parseSnapshotQuery, querySnapshot} from '../../docs/auction-house/snapshot-query.mjs';
 import {PARTITIONS, MAX_LISTINGS, partitionListings, recordSeen, buildPartition, closeAuctionDay, projectListings, expandProjection} from './auction-snapshot-data.mjs';
-import {AuctionError, AUCTION_HOUR, MAX_SCAN_MS, SLOT_GRACE, MAX_BODY_BYTES, MAX_OBJECT_BYTES, prefix, getJson, requireJson, readJson, putGzip, compareAndPut} from './auction-r2.mjs';
+import {HORDE_MARKET, AuctionError, AUCTION_HOUR, MAX_SCAN_MS, SLOT_GRACE, MAX_BODY_BYTES, MAX_OBJECT_BYTES, prefix, getJson, requireJson, readJson, putGzip, compareAndPut} from './auction-r2.mjs';
 import {verifyAuctionBudget, setAuctionBudget, publicBudgetExceeded} from './auction-budget.mjs';
 
 const META=['item_name','quality','icon_url','item_level','req_level','class_id','subclass_id','slot_id'];
@@ -73,7 +73,8 @@ async function claimScan(bucket,key,env,realm,body,control,now){
  if(previous?.slot===slot&&previous.id===body.scan_id&&previous.phase==='scanning')return {ok:true,duplicate:true};
  assert(!previous||previous.slot<slot,'UTC scan slot already claimed',409);
  assert(previous?.phase!=='finalising'||now-previous.finalising_at>=FINALISE_LEASE,'previous auction scan is still finalising',409);
- assert(state.latest||state.seed||env.AUCTION_ALLOW_EMPTY_HISTORY==='true','auction history import required',503);
+ // A new, explicitly allowlisted Horde market has no pre-existing history to import.
+ assert(state.latest||state.seed||realm===HORDE_MARKET||env.AUCTION_ALLOW_EMPTY_HISTORY==='true','auction history import required',503);
  assert(!paused(env,'AUCTION_COLLECTION_PAUSED'),'auction collection paused',503);
  // Server-side allowlist: an enabled or misconfigured collector cannot add a realm.
  assert((env.AUCTION_COLLECTION_REALMS??"N'Zoth").split(',').includes(realm),'auction collection disabled for this realm',403);
@@ -575,7 +576,7 @@ export async function auctionSnapshotCleanup(env){
  if(!env.AUCTION_SNAPSHOTS||env.AUCTION_MAINTENANCE_PAUSED==='true'||env.AUCTION_GC_ENABLED!=='true')return;
  const bucket=env.AUCTION_SNAPSHOTS, now=Date.now();
  await verifyAuctionBudget(bucket,env,now);
- for(const realm of ["N'Zoth","Y'Shaarj"]){
+ for(const realm of ["N'Zoth","Y'Shaarj",HORDE_MARKET]){
   const base=prefix(realm), scanKey=base+'control', cursorKey=base+'gc-cursor';
   const state=(await getJson(bucket,scanKey))?.value;
   if(!state?.latest)continue;

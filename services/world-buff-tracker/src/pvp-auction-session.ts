@@ -23,9 +23,10 @@ const positiveInt=(raw:string|undefined,fallback:number,min:number,max:number)=>
 const gzipPayload=promisify(gzip);
 type Target={token:string;url:URL};
 /** Settings come from the owning collector's environment, never from the process at import time. */
-function auctionSettings(env:NodeJS.ProcessEnv,realm:string){
+function auctionSettings(env:NodeJS.ProcessEnv,realm:string,horde:boolean){
  const url=new URL(env.AUCTION_PUSH_URL?.trim()||"https://octometrics.eqvoice.workers.dev/api/auction/scan");
  url.searchParams.set("realm",realm);
+ if(horde)url.searchParams.set("faction","horde");else url.searchParams.delete("faction");
  if(url.protocol!=="https:"||!url.pathname.endsWith("/api/auction/scan")||url.username||url.password)
   throw new Error("AUCTION_PUSH_URL must be an HTTPS /api/auction/scan endpoint");
  return {
@@ -126,14 +127,15 @@ type Pending<T>={resolve:(value:T)=>void;reject:(error:Error)=>void;timer:Return
 // Survives reconnects: one claim per account per UTC slot.
 const lastAttemptedSlot=new Map<string,number>();
 export function pvpAuctionEligible(account:{account:string;realmName:string}, env:NodeJS.ProcessEnv=process.env):boolean {
- return account.account==="OBPVPSW"&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
+ return ["OBPVPSW","OBPVPAHH"].includes(account.account)&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
 }
 export function createAuctionSession({account,log,getWorld,env=process.env}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv}):{start:()=>void;stop:()=>void;handlers:WorldClientHandlers}{
  const token=env.AUCTION_PUSH_TOKEN?.trim();
  const approved=env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
  const allowed=(account.account==="OBPVEAH"&&account.realmName==="N\u0027Zoth")||pvpAuctionEligible(account,env);
  if(!approved||!allowed||!token)return {start(){},stop(){},handlers:{}};
- const settings=auctionSettings(env,account.realmName);
+ const horde=account.account==="OBPVPAHH";
+ const settings=auctionSettings(env,account.realmName,horde);
  const {liveItemQueries,intervalMs,queryTimeoutMs,maxPages}=settings;
  const target:Target={token,url:settings.url};
  const current=()=>{const w=getWorld();if(!w?.isReady)throw new Error("PvP world unavailable");return w;};
@@ -152,7 +154,9 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
- const auctioneer="Auctioneer Fitch";
+ const auctioneer=horde?"Auctioneer Stampi":"Auctioneer Fitch";
+ // Refuse a mismatched Horde NPC rather than pointing a faction collector at an arbitrary house.
+ if(horde&&env.AUCTIONEER_NAME&&env.AUCTIONEER_NAME!==auctioneer)throw new Error("Invalid Horde auctioneer");
  const stop=()=>{
   finished=true;
   if(ticker)clearInterval(ticker);ticker=null;
@@ -254,7 +258,7 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
   });
  };
  return {
-  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for Auctioneer Fitch");ticker=setInterval(attempt,1000);ticker.unref?.();},
+  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for "+auctioneer);ticker=setInterval(attempt,1000);ticker.unref?.();},
   stop,
   handlers:{
    onWorldObjects(raw){if(finished||!getWorld()?.isReady)return;const w=current();const objects=parseUpdateObject(raw,w.selfGuid??undefined);
@@ -264,7 +268,7 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
     if(returned){auctioneerGuid=returned.guid;log.info(auctioneer+" is back in view");}
     for(const entry of watchers.take(objects.units.map(u=>u.entry),15)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
    },
-   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info("PvP Auctioneer Fitch discovered");attempt();},
+   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info(auctioneer+" discovered");attempt();},
    onObjectDestroyed(guid){if(auctioneerGuid===guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===guid)knownGuids.delete(entry);},
    onAuctionHello(hello){if(!pendingHello||!claim||finished)return;clearTimeout(pendingHello);pendingHello=null;
     const scan=claim;claim=null;

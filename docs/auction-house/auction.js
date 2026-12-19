@@ -14,15 +14,17 @@ import {auctionSearchFromURL} from '../world-chat/chat-interactions.mjs?v=3';
 const override=new URLSearchParams(location.search).get('api');
 const API=override&&['localhost','127.0.0.1'].includes(location.hostname)?override.replace(/\/$/,''):'https://octometrics.eqvoice.workers.dev';
 const $=id=>document.getElementById(id);
-const REALM=new URLSearchParams(location.search).get('realm')==="Y'Shaarj"?"Y'Shaarj":"N'Zoth";
+const routeParams=new URLSearchParams(location.search);
+const REALM=routeParams.get('realm')==="Y'Shaarj"?"Y'Shaarj":"N'Zoth";
+const HORDE=REALM==="Y'Shaarj"&&routeParams.get('faction')==='horde';
 const realmSelect=$('ah-realm');
 if(realmSelect){
- realmSelect.value=REALM;
- realmSelect.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('realm',realmSelect.value);location.assign(url.toString());});
+ realmSelect.value=HORDE?"Y'Shaarj:Horde":REALM;
+ realmSelect.addEventListener('change',()=>{const url=new URL(location.href),horde=realmSelect.value==="Y'Shaarj:Horde";url.searchParams.set('realm',horde?"Y'Shaarj":realmSelect.value);if(horde)url.searchParams.set('faction','horde');else url.searchParams.delete('faction');location.assign(url.toString());});
 }
 document.title='OctoBot · Auction House';
 const realmHeading=$('ah-realm-heading');if(realmHeading)realmHeading.textContent='Auction House';
-const storage=(()=>{try{const s=window.localStorage;if(REALM==="N'Zoth")return s;return {getItem:key=>s.getItem('pvp:'+key),setItem:(key,value)=>s.setItem('pvp:'+key,value),removeItem:key=>s.removeItem('pvp:'+key)};}catch{return null;}})();
+const storage=(()=>{try{const s=window.localStorage;if(REALM==="N'Zoth")return s;const prefix=HORDE?'pvp-horde:':'pvp:';return {getItem:key=>s.getItem(prefix+key),setItem:(key,value)=>s.setItem(prefix+key,value),removeItem:key=>s.removeItem(prefix+key)};}catch{return null;}})();
 const COLS=11;
 const state={filters:{...DEFAULTS},favSort:{sort:DEFAULTS.sort,dir:DEFAULTS.dir},page:0,limit:50,queryId:0,favId:0,fav:loadFavourites(storage),saved:loadSaved(storage),listingFiltered:false,scan:{completedAt:null,scanning:false,startedAt:null,pages:'',collectorStatus:null},sortTouched:false,busy:0,favFailed:false,itemsFailed:false};
 
@@ -55,7 +57,7 @@ function timeNode(ms,capturedAt){const node=el('span',null,'ah-auction-time');no
 function tickAuctionTimes(){const now=Date.now();for(const node of document.querySelectorAll('.ah-auction-time[data-duration]'))updateTimeNode(node,now);}
 const moneyTd=(row,n)=>{const c=el('td');c.append(moneyNode(n));row.append(c);return c;};
 async function request(path,signal){
-  const url=new URL(API+path);url.searchParams.set('realm',REALM);
+  const url=new URL(API+path);url.searchParams.set('realm',REALM);if(HORDE)url.searchParams.set('faction','horde');
   const r=await fetch(url,{signal,headers:{Accept:'application/json'}});
   if(!r.ok)throw new Error('API HTTP '+r.status);
   return r.json();
