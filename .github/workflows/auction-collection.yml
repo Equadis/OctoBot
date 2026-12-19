@@ -1,0 +1,30 @@
+name: Pause or resume Auction House collection
+# Manual only. Changes two Worker settings; it deploys no code and touches no data.
+on:
+  workflow_dispatch:
+    inputs:
+      collection:
+        description: PvE (N'Zoth) collection
+        type: choice
+        options: [running, paused]
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: octometrics-production-deploy
+  cancel-in-progress: false
+jobs:
+  switch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node cloudflare/octometrics/auction-switches.mjs
+        env:
+          AUCTION_COLLECTION: ${{ inputs.collection }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || '823592d7e68e3220a2b75f3f9c72515e' }}

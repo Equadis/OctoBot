@@ -40,9 +40,6 @@ const snapshotMode=variable('AUCTION_SNAPSHOT_MODE')==='true';
 if(snapshotMode){
  if(!settings.bindings.some(binding=>binding.name==='AUCTION_SNAPSHOTS'&&binding.type==='r2_bucket'))throw Error('Snapshot mode requires the existing AUCTION_SNAPSHOTS R2 binding');
  if(!settings.bindings.some(binding=>binding.name==='AUCTION_ADMIN_TOKEN'))throw Error('Snapshot mode requires an existing AUCTION_ADMIN_TOKEN secret');
- if(variable('AUCTION_COLLECTION_PAUSED')!=='true'&&process.env.OCTOMETRICS_ALLOW_AUCTION_LIVE!=='true'){
-  throw Error('Pause Auction House collection for the first snapshot deployment or explicitly acknowledge a live update');
- }
 }else{
  const tables=await query("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('metric_events','ah_listings','pvp_ah_listings','ah_daily','pvp_ah_daily')");
  if(!Array.isArray(tables)||tables[0]?.results?.length!==5)throw Error("Existing production schema not verified");

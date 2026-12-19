@@ -24,7 +24,7 @@ document.title='OctoBot · Auction House';
 const realmHeading=$('ah-realm-heading');if(realmHeading)realmHeading.textContent='Auction House';
 const storage=(()=>{try{const s=window.localStorage;if(REALM==="N'Zoth")return s;return {getItem:key=>s.getItem('pvp:'+key),setItem:(key,value)=>s.setItem('pvp:'+key,value),removeItem:key=>s.removeItem('pvp:'+key)};}catch{return null;}})();
 const COLS=11;
-const state={filters:{...DEFAULTS},favSort:{sort:DEFAULTS.sort,dir:DEFAULTS.dir},page:0,limit:50,queryId:0,favId:0,fav:loadFavourites(storage),saved:loadSaved(storage),listingFiltered:false,scan:{completedAt:null,scanning:false,startedAt:null,pages:'',collectorStatus:null},sortTouched:false,busy:0,favFailed:false};
+const state={filters:{...DEFAULTS},favSort:{sort:DEFAULTS.sort,dir:DEFAULTS.dir},page:0,limit:50,queryId:0,favId:0,fav:loadFavourites(storage),saved:loadSaved(storage),listingFiltered:false,scan:{completedAt:null,scanning:false,startedAt:null,pages:'',collectorStatus:null},sortTouched:false,busy:0,favFailed:false,itemsFailed:false};
 
 function el(tag,content,className){
   const node=document.createElement(tag);
@@ -35,6 +35,7 @@ function el(tag,content,className){
 }
 const td=(row,value,className)=>{const c=el('td',value,className);row.append(c);return c;};
 const note=message=>{$('ah-status').textContent=message;};
+const ITEMS_FAILED='Auction House results could not be refreshed.';
 /** Gold, silver and copper each in their own colour. */
 const COIN={g:'gold',s:'silver',c:'copper'};
 function moneyNode(n){
@@ -418,9 +419,10 @@ async function refreshItems(){
     const data=await requestItems(params,controller.signal);
     if(id!==state.queryId)return;
     if(!data.items.length&&state.page>0&&data.total>0){state.page=Math.max(0,Math.ceil(data.total/state.limit)-1);return refreshItems();}
+    if(state.itemsFailed){state.itemsFailed=false;note('');}
     renderRows(data);
     state.fav=refreshSnapshots(state.fav,data.items);
-  }catch{if(id===state.queryId)note('Auction House results could not be refreshed.');}
+  }catch{if(id===state.queryId){state.itemsFailed=true;note(ITEMS_FAILED);}}
   finally{busy(-1);}
 }
 async function refreshFavourites(){
@@ -480,7 +482,7 @@ async function refreshSummary(){
     itemCount.title=coverage===null?'Catalog coverage unavailable':
       'Catalog metadata: '+count(s.items_with_metadata)+' of '+count(s.item_count)+' item variants ('+(coverage*100).toFixed(1)+'%)';
     // Only a problem is worth a line of text; a healthy snapshot shows its time in the cards above.
-    note(s.completed_at?'':'No data \u2013 no completed Auction House scan has been verified.');
+    note(s.completed_at?(state.itemsFailed?ITEMS_FAILED:''):'No data \u2013 no completed Auction House scan has been verified.');
   }catch{note('Auction House feed unavailable – no data is being invented.');}
 }
 /** Re-evaluates the scan status card from the last data received; called every second so the timers run. */
@@ -591,7 +593,7 @@ let polling=false;
 async function pollSnapshot(){
   if(document.hidden||polling)return;
   polling=true;
-  try{const before=state.scan.id;await refreshSummary();if(state.scan.id!==before)await Promise.all([refreshItems(),refreshFavourites()]);}finally{polling=false;}
+  try{const before=state.scan.id;await refreshSummary();if(state.scan.id!==before)await Promise.all([refreshItems(),refreshFavourites()]);else if(state.itemsFailed)await refreshItems();}finally{polling=false;}
 }
 setInterval(pollSnapshot,60_000);
 document.addEventListener('visibilitychange',pollSnapshot);
