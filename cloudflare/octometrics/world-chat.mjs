@@ -5,7 +5,8 @@ import {analyseRecruitment,classInfo} from "../../docs/world-chat/lfg-catalog.mj
 const REALMS=new Set(["N'Zoth","Y'Shaarj","C'Thun","Y'Shaarj:Horde"]);
 const SOURCES={"N'Zoth":["OBPVESW","OBPVEDMFA","OBPVEDMFH"],"Y'Shaarj":["OBPVPSW","PBPVPAHH"],"C'Thun":["OBHCSW"]};
 // Keep a short receipt ledger to pair observations one-to-one across independent listeners.
-const DEDUPE_MS=3000, RECEIPT_TTL=300000;
+// Each listener stamps with its own clock: one has been seen 11.2s away from another.
+const DEDUPE_MS=15000, RECEIPT_TTL=300000;
 const receiptSchema=db=>[
  db.prepare("CREATE TABLE IF NOT EXISTS world_chat_receipts (realm TEXT NOT NULL,id TEXT NOT NULL,source TEXT NOT NULL,canonical_id TEXT NOT NULL,observed_ms INTEGER NOT NULL,PRIMARY KEY(realm,id))").bind(),
  db.prepare("CREATE INDEX IF NOT EXISTS world_chat_receipt_match ON world_chat_receipts(realm,canonical_id,source)").bind(),

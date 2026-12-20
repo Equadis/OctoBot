@@ -41,6 +41,29 @@ test("cross-source receipts pair observations one-to-one without suppressing sam
  }finally{sql.close();}
 });
 
+test("a listener with a clock 11 seconds off does not double a message",async()=>{
+ const sql=new DatabaseSync(":memory:");
+ for(const name of ["0004_world_chat","0005_world_chat_guilds","0006_world_chat_profiles","0007_world_chat_history"])
+  sql.exec(readFileSync(new URL("../migrations/"+name+".sql",import.meta.url),"utf8"));
+ const DB={prepare(query){return {bind(...args){return {query,args}}}},async batch(statements){
+  return statements.map(({query,args})=>{const stmt=sql.prepare(query);return /^SELECT/i.test(query)?{results:stmt.all(...args)}:stmt.run(...args);});
+ }};
+ const env={DB,METRICS_PUSH_TOKEN:"test-only"},now=Date.now();
+ const send=async(account,n,time)=>{
+  const response=await worldChatRoute(new Request("https://worker.example/api/world-chat/ingest",{method:"POST",headers:{authorization:"Bearer test-only"},
+   body:JSON.stringify({realm:"N'Zoth",account,channel:"world",messages:[{id:"12345678-1234-1234-1234-"+String(n).padStart(12,"0"),authorKey:"1",author:"Enrie",message:"hello",gm:false,time,channel:"world",chatType:0x0e}]})}),env);
+  assert.equal(response.status,202);
+ };
+ const count=()=>sql.prepare("SELECT COUNT(*) AS n FROM world_chat_messages").get().n;
+ try{
+  await send("OBPVEDMFA",1,now-60000);
+  await send("OBPVEDMFH",2,now-48800);
+  assert.equal(count(),1);
+  await send("OBPVEDMFA",3,now-20000);
+  assert.equal(count(),2,"a later repeat by the player still shows");
+ }finally{sql.close();}
+});
+
 test("legacy overlap is hidden in history and live reads without deleting archive",async()=>{
  const sql=new DatabaseSync(":memory:");
  for(const name of ["0004_world_chat","0005_world_chat_guilds","0006_world_chat_profiles","0007_world_chat_history"])
