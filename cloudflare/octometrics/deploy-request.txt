@@ -1,1 +1,3 @@
 Production deployment retry: verify updated Cloudflare API token permissions and deploy R2 Auction House snapshot routes with collection paused (2026-11-22).
+
+2026-12-20: deploy redundant World Chat collector health fix (no schema or configuration changes).
