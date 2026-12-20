@@ -289,3 +289,12 @@ the owner, and a session that does not start in this repository does not load th
 `SKIN_AND_SHOULDER_AUDIT.md` is the audit: the 64 expected skins (`skin_baseline.json`) against the build (`skin_inventory.py` writes `skin_audit.json` and `SKIN_AUDIT.md`), the
 root cause of the black right shoulder (a shoulder record needs `Textures2`; `custom_props.py` now fills it from ItemDisplayInfo column 4 and `patch_shoulders.py` repairs a built folder), and
 the headless regression `equipment_regression.mjs` (`shoulder_cases.json` lists the cases). Nothing in it is uploaded without the usual guards.
+
+## The eight original races (2026-12-19)
+
+OctoWoW's `patch-5` replaces all sixteen original bodies, with more hair styles, colours, features and skins than the library has. `build_overlay.py`
+converts them all as character ids 1 to 16 (20 bodies with Goblin and High Elf, about 87 MB without helms). The Worker serves each from the bucket when
+present and falls back to the library otherwise. `library_ids.json` holds the library's option names and ids, which the build reuses so saved outfits
+keep their look. Built and checked in the viewer locally, not compared in game; **not uploaded or deployed**. To publish: build with helms, then layer the result on the live set
+(`overlay_patch.py <live folder> <build> <out>`; 2026-12-20: on `3d17559b097507f6` it gave `7ff9c58a8b8d8e09`, 4,788 files added, none replaced),
+then upload and deploy the Worker as in `DEPLOYMENT.md`.

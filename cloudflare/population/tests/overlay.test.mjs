@@ -19,7 +19,7 @@ test('overlay paths are classified by validated id, never by guesswork',()=>{
  assert.equal(overlayKind('textures/9100001.webp'),'file');
  for(const p of ['meta/character/17.json','meta/character/20.json','meta/charactercustomization/18.json'])assert.equal(overlayKind(p),'meta');
  assert.equal(overlayKind('meta/armor/1/31260.json'),'helm');
- for(const p of ['m2/119940.m2','m2/8999999.m2','textures/9100001.png','meta/character/5.json','meta/character/21.json','meta/armor/3/31024.json','skin/9000001.m2','m2/9000000.skin'])assert.equal(overlayKind(p),null,p);
+ for(const p of ['m2/119940.m2','m2/8999999.m2','textures/9100001.png','meta/character/21.json','meta/armor/3/31024.json','skin/9000001.m2','m2/9000000.skin'])assert.equal(overlayKind(p),null,p);
 });
 
 test('without a bucket the original races behave exactly as before, and the converted ones report an error instead of using Zam',async()=>{
@@ -56,7 +56,7 @@ test('character records come from the bucket; a missing record is a 503 and neve
  assert.equal(upstream.length,0,'no request to Zam was made for a converted race');
  await get('meta/character/5.json');
  assert.equal(upstream.length,1);
- assert.ok(!bucket.calls.includes('meta/character/5.json'));
+ assert.ok(bucket.calls.includes('meta/character/5.json'),'the bucket is asked first for an original race, and the library answers when it has none');
 });
 
 test('helm item data gains Goblin and Blood Elf models; Zam hide rules for those races are replaced by the client rules and other races are untouched',()=>{
@@ -209,4 +209,22 @@ test('the appearance states table comes from the bucket only: never from Zam, 40
  assert.equal(none.status,404);
  const noBucket=await outfitter(asset('meta/octobot/appearance-states.json'),async url=>{urls.push(url);throw Error('Zam must not be asked');},{});
  assert.equal(noBucket.status,404);assert.deepEqual(urls,[]);
+});
+
+test('every original race and sex comes from the converted set first; other ids never do',()=>{
+ for(let id=1;id<=16;id++)for(const kind of ['character','charactercustomization'])assert.equal(overlayKind(`meta/${kind}/${id}.json`),'optional',String(id));
+ assert.equal(overlayKind('meta/character/0.json'),null);
+});
+
+test('Undead male comes from the converted set when the bucket holds it, and from the library when it does not',async()=>{
+ const paths=['meta/character/9.json','meta/charactercustomization/9.json'];
+ const own=fakeBucket(new Map(paths.map(p=>[p,'{"own":1}'])));
+ for(const path of paths) {
+  const r=await outfitter(asset(path),noNetwork,{MODELS:own});
+  assert.deepEqual(await r.json(),{own:1},path);
+ }
+ for(const env of [{MODELS:fakeBucket(new Map())},{MODELS:{get:async()=>{throw Error('bucket down');}}},{}]) {
+  const r=await outfitter(asset(paths[1]),async()=>new Response('{"library":1}'),env);
+  assert.equal(r.status,200);assert.deepEqual(await r.json(),{library:1});
+ }
 });

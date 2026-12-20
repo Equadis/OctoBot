@@ -44,14 +44,15 @@ test('a missing converted asset is an explicit error and never a silent fallback
  for(const id of [17,18,19,20]) assert.equal((await get(`meta/character/${id}.json`,{})).status,503,`no bucket bound, id ${id}`);
 });
 
-test('the eight original races are untouched: they come from Zam with the long lifetime, whether or not a bucket is bound',async()=>{
+test('an original race the bucket holds no record for comes from Zam, cached briefly when a bucket is bound',async()=>{
  for(const env of [{},{MODELS:bucketWith()}]) {
   for(let id=1;id<=16;id++) {
    const urls=[];
    const r=await get(`meta/character/${id}.json`,env,async url=>{urls.push(url);return new Response(`{"Model":${id}}`);});
    assert.equal(r.status,200,String(id));assert.equal((await r.json()).Model,id);
    assert.deepEqual(urls,[`https://wow.zamimg.com/modelviewer/classic/meta/character/${id}.json`]);
-   assert.equal(r.headers.get('cache-control'),'public, max-age=604800');
+   // A converted record may replace any of them once a bucket holds one, so with a bucket the answer is kept only briefly.
+   assert.equal(r.headers.get('cache-control'),env.MODELS?'public, max-age=60':'public, max-age=604800');
   }
  }
 });
