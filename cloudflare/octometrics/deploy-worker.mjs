@@ -58,7 +58,7 @@ const metadata={main_module:"cloudflare/octometrics/worker.mjs",compatibility_da
 const rolloutBindings=dailyRollout?{
  AUCTION_DAILY_ONLY:'true',
  AUCTION_COLLECTION_REALMS:[...new Set([...(variable('AUCTION_COLLECTION_REALMS')??"N'Zoth").split(',').filter(Boolean),"Y'Shaarj","Y'Shaarj:Horde"])].join(','),
- AUCTION_MANUAL_SCAN_UNTIL:String(Date.now()+2*3600000)
+ AUCTION_MANUAL_SCAN_UNTIL:'0'
 }:{};
 for(const [name,text] of Object.entries(rolloutBindings)){
  metadata.bindings=metadata.bindings.filter(binding=>binding.name!==name);

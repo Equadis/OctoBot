@@ -31,12 +31,12 @@ function endpoint(env,profile,path){
  if(profile.key==="OBPVPAHH")url.searchParams.set("faction","horde");else url.searchParams.delete("faction");
  return url;
 }
-async function summary(env,profile){
+export async function summary(env,profile){
  const r=await fetch(endpoint(env,profile,"/summary"),{signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw Error("Auction summary HTTP "+r.status);
  return r.json();
 }
-async function finalFailure(env,profile,job,reason,attempts){
+export async function finalFailure(env,profile,job,reason,attempts){
  const r=await fetch(endpoint(env,profile,"/scan/job-failure"),{
   method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+env.AUCTION_PUSH_TOKEN},
   body:JSON.stringify({scan_id:"ahl_"+job.slot.toString(36)+"_"+randomBytes(8).toString("hex"),slot:job.slot,run_mode:job.mode,attempts,reason}),

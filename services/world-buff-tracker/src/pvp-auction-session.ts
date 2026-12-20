@@ -131,7 +131,8 @@ const lastAttemptedSlot=new Map<string,number>();
 export function pvpAuctionEligible(account:{account:string;realmName:string}, env:NodeJS.ProcessEnv=process.env):boolean {
  return ["OBPVPSW","PBPVPAHH"].includes(account.account)&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
 }
-export function createAuctionSession({account,log,getWorld,env=process.env,job}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv;job?:AuctionJob}):{start:()=>void;stop:()=>void;abort:(reason:string)=>Promise<void>;handlers:WorldClientHandlers}{
+export function createAuctionSession({account,log,getWorld,env=process.env,job:fixedJob,nextJob}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv;job?:AuctionJob;nextJob?:()=>AuctionJob|null}):{start:()=>void;stop:()=>void;abort:(reason:string)=>Promise<void>;handlers:WorldClientHandlers}{
+ let job=fixedJob;
  const token=env.AUCTION_PUSH_TOKEN?.trim();
  const approved=env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
  const allowed=(account.account==="OBPVEAH"&&account.realmName==="N\u0027Zoth")||pvpAuctionEligible(account,env);
@@ -155,6 +156,7 @@ export function createAuctionSession({account,log,getWorld,env=process.env,job}:
  // NpcWatch names each entry once per session, so a returning auctioneer is recognised by this.
  let auctioneerEntry:number|null=null;
  let missedSlot:number|null=null;
+ let jobReadyAt=0;
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
@@ -256,9 +258,22 @@ export function createAuctionSession({account,log,getWorld,env=process.env,job}:
    }catch(error){await recordFailure(scanId,error);}
  };
  const attempt=()=>{
-  const now=Date.now(), slot=job?job.slot:utcScanSlot(now);
+  const now=Date.now();
+  // A continuous PvP session maintains its NPC watch even outside the daily job.
+  if(nextJob){
+   if(!job||jobSettled&&now>=job.slot+AUCTION_SCAN_DURATION_MS){
+    if(busy||finished)return;
+    job=nextJob()??undefined;
+    if(!job)return;
+    jobStarted=false;jobSettled=false;published=false;jobClaimedId=null;claimTask=null;failureTask=null;jobReadyAt=now;
+   }
+   if(jobSettled)return;
+   if(!jobStarted&&now>=job.slot+AUCTION_SCAN_DURATION_MS){jobDone(false,"Daily scan window expired");return;}
+  }
+  const slot=job?job.slot:utcScanSlot(now);
   if(finished||busy||slot===null||(job?jobStarted||now>=slot+AUCTION_SCAN_DURATION_MS:slot<=(lastAttemptedSlot.get(account.account)??-1))||!getWorld()?.isReady)return;
   if(!auctioneerGuid){
+   if(nextJob&&now-jobReadyAt>=90000){jobDone(false,"Auctioneer not in view after 90 seconds");return;}
    if(missedSlot!==slot){missedSlot=slot;log.warn("Auction slot waiting: "+auctioneer+" is not in view");}
    return;
   }

@@ -88,7 +88,7 @@ export function createWorldChat({account,config,log,getWorld,fetcher=fetch,now=D
     }).catch(()=>"Unknown player").finally(()=>{lookupCount--;pending.delete(guid);});
     pending.set(guid,p);return p;
   }
-  async function flush(){
+  async function flush(remaining=3){
     if(!active||busy)return;
     join();
     const time=now();
@@ -148,6 +148,8 @@ export function createWorldChat({account,config,log,getWorld,fetcher=fetch,now=D
       drops=0;
       lastWarn=time;
     }
+    // Drain bursts without growing the live queue; the backend batch limit stays 20.
+    if(!failure&&remaining>1&&queue.length>=BATCH_SIZE)await flush(remaining-1);
   }
   return {
     start(){

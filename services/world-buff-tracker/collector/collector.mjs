@@ -1,4 +1,6 @@
 import {randomUUID} from "node:crypto";
+import {createOnlineAuctionJobs} from "./online-auction-jobs.mjs";
+import {createCollectorDeathAlert} from "./death-alert.mjs";
 import {createHardcoreDeathListener} from "./hardcore-deaths.mjs";
 import {connect} from "node:net";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -43,6 +45,17 @@ export async function runCollector({env=process.env,signal=new AbortController()
  // Railway retains stdout; do not grow an unbounded per-container JSONL file.
  const publisher=new EventPublisher("/tmp/octobot-"+profile.key+".jsonl",url.href,token,{append:async()=>{}});
  const emit=(type,details)=>publisher.publish({type,time:new Date().toISOString(),realm:profile.realmName,account:profile.account,role:profile.role,...details});
+ const pvp=profile.realmName==="Y'Shaarj";
+ const onlineAuction=auctionEnabled&&pvp&&env.AUCTION_DAILY_ONLINE==="true";
+ const jobApi=onlineAuction?await import("./auction-job.mjs"):null;
+ const auctionJobs=onlineAuction?createOnlineAuctionJobs({
+  readSummary:()=>jobApi.summary(env,profile),
+  async reportFailure(job,reason,attempts){let last;try{last=await jobApi.summary(env,profile);}catch{}if(Date.parse(last?.completed_at??"")>=job.slot)return;
+   log.warn(jobApi.lastScanMessage(last?.completed_at)+" – "+reason);await jobApi.finalFailure(env,profile,job,reason,attempts);},
+  onSuccess:()=>log.info("Daily auction scan stored; staying online for World Chat"),
+  onError:error=>log.warn("Daily auction schedule: "+String(error))
+ }):null;
+ const ownDeath=pvp?createCollectorDeathAlert({profile,token:env.AUCTION_DEATH_DISCORD_TOKEN?.trim(),log}):null;
  const trackDeaths=["OBPVESW","OBPVPSW","OVHCSW"].includes(profile.key);
  const deaths=trackDeaths?createHardcoreDeathListener(text=>emit("hardcore_death",{text,eventId:randomUUID()})):null;
  const drops=createDropPipeline({publish:e=>publisher.publish(e)});
@@ -88,9 +101,10 @@ export async function runCollector({env=process.env,signal=new AbortController()
    let world,ended=false,ready=false,info=null,infoTimer=null,lastDmf=0;
    const stops=[],health=new ListenerHealth(profile),watch=new NpcWatch(),nearby=new Map(),names=new Map();
    const chat=profile.chat?createWorldChat({account:profile,config:{pushUrl:url.href,pushToken:token},log,getWorld:()=>world}):null;
-   const ah=auctionEnabled?createAuctionSession({account:profile,log,getWorld:()=>world,env}):null;
+   const retry=reason=>{if(ended||stopping)return;log.warn("Daily auction retry: "+reason);void (async()=>{try{if(world?.isReady)await world.logout(30000);}catch{}finally{world?.close();}})();};
+   const ah=auctionEnabled?createAuctionSession({account:profile,log,getWorld:()=>world,env,...(auctionJobs?{nextJob:()=>auctionJobs.take({retry})}:{})}):null;
    const timeout=setTimeout(()=>finish(Error("World login timeout")),30000);
-   function finish(error){if(ended)return;ended=true;clearTimeout(timeout);clearTimeout(infoTimer);for(const stop of stops)stop();chat?.stop();ah?.stop();deaths?.flush();if(ready)onStatus({ready:false,reason:String(error??"closed").slice(0,160)});if(ready)emit("session_offline",{reason:String(error??"closed").slice(0,160)});if(ready&&profile.dmf)emit("dmf_status",{site:profile.dmf,connected:false,queries:watch.asked});if(ready&&profile.buffs){health.disconnected(Date.now(),String(error??"closed"));emit("listener_health",health.snapshot(Date.now(),publisher.stats()));}ready=false;world?.close();s.destroy();error&&!stopping?reject(error):resolve();}
+   function finish(error){if(ended)return;ended=true;clearTimeout(timeout);clearTimeout(infoTimer);for(const stop of stops)stop();chat?.stop();if(!auctionJobs)ah?.stop();deaths?.flush();if(ready)onStatus({ready:false,reason:String(error??"closed").slice(0,160)});if(ready)emit("session_offline",{reason:String(error??"closed").slice(0,160)});if(ready&&profile.dmf)emit("dmf_status",{site:profile.dmf,connected:false,queries:watch.asked});if(ready&&profile.buffs){health.disconnected(Date.now(),String(error??"closed"));emit("listener_health",health.snapshot(Date.now(),publisher.stats()));}ready=false;world?.close();s.destroy();const settled=()=>error&&!stopping?reject(error):resolve();if(auctionJobs&&ah){void ah.abort(String(error??"closed")).catch(e=>log.warn(String(e))).finally(settled);}else settled();}
    function presence(){if(!ready||Date.now()-lastDmf<60000)return;for(const entry of nearby.values()){const npc=names.get(entry);if(npc&&isFaireNpc(npc)){lastDmf=Date.now();emit("dmf_sighting",{site:profile.dmf,npc,source:"onsite",confirmed:true});break;}}}
    function pollInfo(){if(!ready||info)return;info=[];try{world.say(".server info");}catch(error){info=null;throw error;}infoTimer=setTimeout(()=>{const lines=info??[];info=null;const match=lines.join(" ").match(/Players online:\s*(\d+)/i);if(match)emit("server_info",{lines,population:Number(match[1]),source:"server_info",valid:true});else log.warn("No valid server info reply");},6000);}
    async function pollRaid(){if(!ready||!restored)return;let lastWho=0;const areaId=zone==="bwl"?raidConfig.areaId:cfg.watchAreaId;const result=await fetchRoster(async query=>{if(lastWho)await wait(Math.max(0,cfg.whoSliceDelayMs-(Date.now()-lastWho)));if(!ready||ended)throw Error("Raid session disconnected");lastWho=Date.now();return world.whoOnce(query,cfg.whoTimeoutMs);},areaId),at=Date.now(),present=result.players.filter(p=>p.areaId===areaId),complete=result.complete;if(!ready||ended)return;const observation=tracker.observe({present,complete,at});const kills=await reconcileChronicle(observation.events.some(e=>e.kind==='cleared'));if(!ready||ended)return;for(const kill of kills??[]){if(tracker.confirmChronicleKill(kill.uploader,kill.at.getTime(),Date.now()))log.info("Chronicle final boss kill matched to raid");}await persistence.save(tracker);if(!ready||ended)return;const observedState=tracker.sessions();emit("raid_who",{zone:areaId,zoneName:raid.zoneName,playersListed:present.length,serverWhoOnline:result.onlineCount,listCapped:!complete,activity:observedState.sessions.some(x=>x.status!=="ended"),observationOnly:true,clearConfirmed:false});if(observedState.sessions.some(s=>s.id===null)){try{await persistence.number(tracker);await persistence.save(tracker);}catch(error){log.warn(String(error));}}if(!ready||ended)return;const state=tracker.sessions();telemetry?.report(zone,[{label:"crossfaction",sessions:state}],{formAt:threshold,floor:raidConfig.raidLeftFloor},{present:present.length,complete,at});}
@@ -105,7 +119,7 @@ export async function runCollector({env=process.env,signal=new AbortController()
      onMonsterYell(sender,text){if(profile.buffs){health.heardYell(Date.now());drops.handleYell(profile,sender,text,health);}},
      onChannelMessage(...args){chat?.receive(...args);},
      onChannelMembership(...args){chat?.notice(...args);},
-     onWorldObjects(raw){ah?.handlers.onWorldObjects?.(raw);if(!profile.dmf||!world.isReady)return;const update=parseUpdateObject(raw,world.selfGuid??undefined);for(const c of update.ownerChanges)if(c.kind==="out-of-range")nearby.delete(c.guid);const entries=new Map();for(const u of update.units){nearby.set(u.guid,u.entry);entries.set(u.entry,u.guid);}for(const entry of watch.take(entries.keys())){const guid=entries.get(entry);if(guid!==undefined)world.queryCreature(entry,guid);}presence();},
+     onWorldObjects(raw){ah?.handlers.onWorldObjects?.(raw);if((!profile.dmf&&!ownDeath)||!world.isReady)return;const update=parseUpdateObject(raw,world.selfGuid??undefined);if(update.selfHealth!==null)ownDeath?.health(update.selfHealth);if(!profile.dmf)return;for(const c of update.ownerChanges)if(c.kind==="out-of-range")nearby.delete(c.guid);const entries=new Map();for(const u of update.units){nearby.set(u.guid,u.entry);entries.set(u.entry,u.guid);}for(const entry of watch.take(entries.keys())){const guid=entries.get(entry);if(guid!==undefined)world.queryCreature(entry,guid);}presence();},
      onCreatureName(entry,name){ah?.handlers.onCreatureName?.(entry,name);if(profile.dmf&&name){names.set(entry,name);presence();}},
      onObjectDestroyed(guid){ah?.handlers.onObjectDestroyed?.(guid);nearby.delete(guid);},
      onError:finish,onClose:()=>finish(Error("World connection closed"))
