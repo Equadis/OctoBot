@@ -49,6 +49,7 @@ export async function runCollector({env=process.env,signal=new AbortController()
  const onlineAuction=auctionEnabled&&pvp&&env.AUCTION_DAILY_ONLINE==="true";
  const jobApi=onlineAuction?await import("./auction-job.mjs"):null;
  const auctionJobs=onlineAuction?createOnlineAuctionJobs({
+  manualSlot:env.AUCTION_MANUAL_SCAN_SLOT?Number(env.AUCTION_MANUAL_SCAN_SLOT):null,
   readSummary:()=>jobApi.summary(env,profile),
   async reportFailure(job,reason,attempts){let last;try{last=await jobApi.summary(env,profile);}catch{}if(Date.parse(last?.completed_at??"")>=job.slot)return;
    log.warn(jobApi.lastScanMessage(last?.completed_at)+" – "+reason);await jobApi.finalFailure(env,profile,job,reason,attempts);},

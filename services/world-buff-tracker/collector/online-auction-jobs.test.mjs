@@ -24,3 +24,12 @@ test("restart after stored success does not repeat the scan",async()=>{
  const queue=createOnlineAuctionJobs({now:()=>time,readSummary:async()=>({completed_at:"2026-12-20T21:03:00Z"}),reportFailure:()=>assert.fail()});
  assert.equal(queue.take({}),null);await tick();assert.equal(queue.take({}),null);
 });
+
+test("opt-in manual scan is limited to one specified hour and leaves the session online",async()=>{
+ let time=Date.parse("2026-12-20T01:05:00Z"),success=0;
+ const manualSlot=Date.parse("2026-12-20T01:00:00Z");
+ const queue=createOnlineAuctionJobs({now:()=>time,manualSlot,readSummary:async()=>({}),reportFailure:()=>assert.fail(),onSuccess:()=>success++});
+ const take=()=>queue.take({retry:()=>assert.fail()});
+ assert.equal(take(),null);await tick();const job=take();assert.equal(job.mode,"manual");job.onResult({ok:true});assert.equal(success,1);assert.equal(take(),null);
+ time+=3600000;assert.equal(take(),null);
+});
