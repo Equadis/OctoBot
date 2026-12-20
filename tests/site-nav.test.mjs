@@ -31,7 +31,7 @@ test('navigation shows each tool and Guides in the expected groups',()=>{
   ]);
 });
 
-test('Auction House is accessible and marked Under Construction on the home page',()=>{
+test('Auction House is accessible and no longer marked Under Construction on the home page',()=>{
   const nav=el('nav');
   nav.attrs['data-current']='auction-house';
   render(nav,'../');
@@ -42,7 +42,7 @@ test('Auction House is accessible and marked Under Construction on the home page
   const home=readFileSync(new URL('index.html',docs),'utf8');
   const card=home.match(/<a class="home-card" href="auction-house\/">[^\n]*<\/a>/)?.[0];
   assert.ok(card,'Auction House links directly from the home page');
-  assert.match(card,/class="home-construction-icon"[^>]*aria-label="Under Construction"/);
+  assert.doesNotMatch(card,/home-construction-icon|Under Construction/);
 });
 
 test('every page uses the shared script, names itself, and highlights only its own link',()=>{
@@ -93,4 +93,31 @@ test('the Auction House page loads its auction module and shared viewer counter'
   assert.match(html,/<script type="module" src="auction\.js\?v=[^"]+"><\/script>/);
   assert.match(html,/<script src="\.\.\/viewer-presence\.js\?v=[^"]+" defer><\/script>/);
   assert.doesNotMatch(html,/ah-maintenance-notice/);
+});
+
+
+test('dashboard link previews use the matching dashboard card icons',()=>{
+  const home=readFileSync(new URL('index.html',docs),'utf8');
+  const cards=[...home.matchAll(/<a class="home-card" href="([^"]+)"[^>]*><img class="home-card-icon" src="([^"]+)"/g)];
+  assert.equal(cards.length,9);
+  for(const [,href,icon] of cards){
+    const path=href.split('#')[0]+'index.html';
+    const page=readFileSync(new URL(path,docs),'utf8');
+    assert.ok(page.includes('<meta property="og:image" content="'+icon+'">'),path+' uses the dashboard icon');
+    assert.ok(page.includes('<meta name="twitter:image" content="'+icon+'">'),path+' uses the dashboard icon for Twitter too');
+    assert.doesNotMatch(page,/<meta property="og:image:(width|height)" content="(1200|630)">/);
+  }
+});
+
+test('healthy live and quiet World Chat collectors pulse, warnings remain distinct',()=>{
+  const page=readFileSync(new URL('world-chat/index.html',docs),'utf8');
+  const js=readFileSync(new URL('world-chat/world-chat.js',docs),'utf8');
+  const css=readFileSync(new URL('world-chat/world-chat.css',docs),'utf8');
+  assert.doesNotMatch(page,/\(Alpha\)|Alpha:/);
+  assert.match(js,/live:"Collector is live"/);
+  assert.match(js,/quiet:"Collector is live"/);
+  assert.match(js,/degraded:"Degraded · check channel membership or upload"/);
+  assert.match(css,/#feed-state\[data-state=live\],#feed-state\[data-state=quiet\]\{color:[^;]+;animation:chat-feed-live 4s ease-in-out infinite\}/);
+  assert.match(css,/@keyframes chat-feed-live\{0%,100%\{opacity:1\}50%\{opacity:\.5\}\}/);
+  assert.match(css,/prefers-reduced-motion:reduce/);
 });
