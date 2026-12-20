@@ -1,12 +1,12 @@
-"""Builds the viewer's character customisation data (README step 6) for OctoWoW's Goblin and Blood Elf from the client's own tables.
+"""Builds the viewer's character customisation data (README step 6) for OctoWoW's Goblin, Blood Elf and Undead male from the client's own tables.
 
-    python tools/models/customisation.py <Data folder> <race: 9 Goblin | 10 Blood Elf> <sex: 0 male | 1 female> <out json>
+    python tools/models/customisation.py <Data folder> <race: 5 Undead | 9 Goblin | 10 Blood Elf> <sex: 0 male | 1 female> <out json>
 
 Reads DBFilesClient\\CharSections.dbc and CharHairGeosets.dbc (newest archive first) and writes a `meta/charactercustomization` JSON in the shape
 Zam's viewer reads: options Skin Color, Face, Hair Style, Hair Color; each choice holds elements that either switch a geoset (hair style) or
 point a texture target at a texture file. Texture file ids are invented (from FIRST_TEXTURE_ID up) and returned beside the JSON as
 `textures` (client path -> id) so blp.py can write the matching WebPs. The layout blocks (Materials, TextureLayers, TextureSections) are the
-standard character atlas layout, which Zam's own Goblin and Human files share. Facial hair, ears and other options are not built yet.
+standard character atlas layout, which Zam's own Goblin and Human files share.
 Output stays local; nothing derived from client files is published (see the rules in README.md).
 """
 import json
@@ -22,6 +22,7 @@ OPTION_IDS = {'Skin Color': 100, 'Face': 101, 'Hair Style': 102, 'Hair Color': 1
 
 # Texture targets (ChrModelTextureTarget ids used by Zam's layer table)
 T_SKIN, T_SKIN_EXTRA, T_FACE_LOWER, T_FACE_UPPER, T_HAIR, T_SCALP_LOWER, T_SCALP_UPPER, T_PELVIS, T_TORSO = 1, 2, 4, 5, 10, 11, 12, 13, 14
+T_FACIAL_LOWER, T_FACIAL_UPPER = 7, 8
 
 LAYOUT = {
     'Materials': [{'TextureType': 1, 'Width': 512, 'Height': 512, 'Flags': 0, 'Unk_34615_1': -1},
@@ -63,6 +64,16 @@ def read_dbc(data):
     return rows, string_at
 
 
+# The eight original races already have library data (read into library_ids.json). Saved and shared outfits hold its option and choice ids, so this
+# build keeps its option names and ids, position by position (skin, face, hair or horn style, hair or horn colour, facial feature), and gives new
+# ids only to choices the client has beyond the library's. Keys are character model ids (race * 2 - 1 + sex).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library_ids.json'), encoding='utf-8') as _handle:
+    LIBRARY = json.load(_handle)
+# Races whose hair and facial textures are chosen by style and colour together. Goblins and Blood Elves have one hair texture per colour.
+HAIR_PER_STYLE = set(range(1, 9))
+EYE_GLOW_RACES = (4, 10)      # their models carry the glow as geoset 1702, which the viewer leaves off unless a choice names it
+
+
 def facial_option_name(race, sex):
     """What the facial hair table means for each body: Goblins pick head features, Blood Elf women pick earrings, everyone else facial hair."""
     return 'Features' if race == 9 else 'Earrings' if race == 10 and sex == 1 else 'Facial Hair'
@@ -78,6 +89,7 @@ class Builder:
         self.textures = textures if textures is not None else {}      # client path -> file id; pass one dict to several builders to share ids
         self.texture_files = {}
         self._next = {'choice': 9300000, 'element': 9400000, 'resource': 9200000}
+        self._library = []
 
     def _new(self, kind):
         self._next[kind] += 1
@@ -101,13 +113,24 @@ class Builder:
         return {'Id': self._new('element'), 'VariationIndex': variation, 'VariationChoiceID': variation_choice,
                 'Geoset': geoset, 'SkinnedModel': None, 'Material': material, 'BoneSet': None, 'CondModelFileDataId': 0, 'ChrCustItemGeoModifyID': 0}
 
-    def _choice(self, order, elements):
-        return {'Id': self._new('choice'), 'Name': '', 'OrderIndex': order, 'CustReqId': 0, 'Elements': elements}
+    def _choice_id(self, position, order):
+        """The library's id for this choice of the option at this position, or a new one."""
+        known = self._library[position][2] if self._library else []
+        return known[order] if order < len(known) else self._new('choice')
+
+    def _choice(self, position, order, elements):
+        return {'Id': self._choice_id(position, order), 'Name': '', 'OrderIndex': order, 'CustReqId': 0, 'Elements': elements}
+
+    def _materials(self, pairs, variation, variation_choice):
+        """Elements for (target, texture offset) pairs that apply only while another option's choice is selected."""
+        found = (self._material(target, self.string(offset)) if offset else None for target, offset in pairs)
+        return [self._element(m, variation=variation, variation_choice=variation_choice) for m in found if m]
 
     def rows(self, race, sex, kind):
         return [r for r in self.sections if r[1] == race and r[2] == sex and r[3] == kind]
 
     def build(self, race, sex):
+        self._library = LIBRARY.get(str(race * 2 - 1 + sex), {}).get('options', [])
         skin_rows = sorted(self.rows(race, sex, 0), key=lambda r: (r[4], r[5]))
         # Rows flagged 1 are NPC-only skins (Dark Ranger and the like). They come with no matching underwear, which left blotches on the body.
         skin_rows = [r for r in skin_rows if r[4] == 0 and not r[9] & 1]
@@ -120,11 +143,11 @@ class Builder:
             if u:
                 elements += [e for e in (self._element(self._material(T_PELVIS, self.string(u[6]))),
                                          self._element(self._material(T_TORSO, self.string(u[7]))) if u[7] else None) if e and e['Material']]
-            if race == 10:
-                # The Blood Elf eye glow is geoset 1702 (group 17, id 2). The viewer leaves group 17 off unless a choice names it, so without this
+            if race in EYE_GLOW_RACES:
+                # The Night Elf and Blood Elf eye glow is geoset 1702 (group 17, id 2). The viewer leaves group 17 off unless a choice names it, so without this
                 # the eyes show only the flat iris. The glow colour comes from the skin row's second texture (blue, red, green or purple).
                 elements.append(self._element(geoset={'GeosetType': 17, 'GeosetID': 2, 'Modifier': -1}))
-            skin_choices.append(self._choice(order, elements))
+            skin_choices.append(self._choice(0, order, elements))
         colour_index = {}
         for i, r in enumerate(skin_rows):
             colour_index.setdefault(r[5], []).append(i)
@@ -139,16 +162,36 @@ class Builder:
                         m = self._material(target, self.string(r[offset])) if r[offset] else None
                         if m:
                             elements.append(self._element(m, variation=i, variation_choice=skin_choices[i]['Id']))
-            face_choices.append(self._choice(order, elements))
-        hair_style = [self._choice(order, [self._element(geoset={'GeosetType': 0, 'GeosetID': g[4], 'Modifier': -1})])
-                      for order, g in enumerate(sorted((g for g in self.hair_geosets if g[1] == race and g[2] == sex), key=lambda g: g[3]))]
-        hair_rows = [r for r in self.rows(race, sex, 3) if r[4] == 0]
+            face_choices.append(self._choice(1, order, elements))
+        per_style = race in HAIR_PER_STYLE
+        hair = {(r[4], r[5]): r for r in self.rows(race, sex, 3) if not r[9] & 1}
+        colours = sorted({colour for _, colour in hair})
+        # Styles that depend on the colour need its ids first. Elsewhere ids are handed out after the styles, so those bodies keep the ids they have.
+        colour_ids = [self._choice_id(3, order) for order in range(len(colours))] if per_style else []
+        # A style with no hair texture of its own (the bald one) still needs the colour's: beards and brows are drawn with it.
+        plain = {}
+        for (_, colour), r in sorted(hair.items()):
+            if self.string(r[6]):
+                plain.setdefault(colour, r[6])
+        hair_style = []
+        for order, g in enumerate(sorted((g for g in self.hair_geosets if g[1] == race and g[2] == sex), key=lambda g: g[3])):
+            elements = [self._element(geoset={'GeosetType': 0, 'GeosetID': g[4], 'Modifier': -1})]
+            if per_style:
+                for i, colour in enumerate(colours):
+                    r = hair.get((g[3], colour))
+                    own, lower, upper = r[6:9] if r else (0, 0, 0)
+                    # the hair itself, then the scalp under it (lower and upper face)
+                    texture = own if self.string(own) else plain.get(colour, 0)
+                    elements += self._materials(((T_HAIR, texture), (T_SCALP_LOWER, lower), (T_SCALP_UPPER, upper)), i, colour_ids[i])
+            hair_style.append(self._choice(2, order, elements))
         hair_color = []
-        for order, r in enumerate(sorted(hair_rows, key=lambda r: r[5])):
-            # The scalp textures (second and third file of a hair row) are not used: drawn over the face region they cover the face with
-            # an ornate pattern on the Blood Elf female. The client only applies them under certain hair styles; that rule is not understood yet.
-            elements = [self._element(m) for m in (self._material(T_HAIR, self.string(r[6])),) if m]
-            hair_color.append(self._choice(order, elements))
+        for order, colour in enumerate(colours):
+            # Where one texture serves every style, it hangs off the colour. The scalp textures are not used there: drawn over the face region
+            # they cover the Blood Elf female's face with an ornate pattern.
+            r = hair.get((0, colour))
+            elements = [] if per_style or not r else [self._element(m) for m in (self._material(T_HAIR, self.string(r[6])),) if m]
+            hair_color.append({'Id': colour_ids[order] if per_style else self._choice_id(3, order), 'Name': '', 'OrderIndex': order, 'CustReqId': 0, 'Elements': elements})
+        facial_textures = {(r[4], r[5]): r for r in self.rows(race, sex, 2)}
         # Facial hair styles pick the geosets 100 + a, 200 + b and 300 + c (a, b, c from the table; 0xCCCCCCCC means unused). On the Goblin the
         # head itself is one of the 1xx geosets, so a style must always be selected or no head is drawn.
         facial = []
@@ -156,13 +199,21 @@ class Builder:
             # The table's columns are the geosets for groups 100, 300 and 200, in that order (checked against the models' submesh ids).
             geosets = [self._element(geoset={'GeosetType': kind, 'GeosetID': value or 1, 'Modifier': -1})
                        for kind, value in ((1, r[6]), (3, r[7]), (2, r[8])) if value < 100]
-            facial.append(self._choice(order, geosets))
+            if per_style:
+                for i, colour in enumerate(colours):
+                    t = facial_textures.get((r[2], colour))
+                    if t:
+                        geosets += self._materials(((T_FACIAL_LOWER, t[6]), (T_FACIAL_UPPER, t[7])), i, colour_ids[i])
+            facial.append(self._choice(4, order, geosets))
         options = []
-        for name, choices in (('Skin Color', skin_choices), ('Face', face_choices), ('Hair Style', hair_style), ('Hair Color', hair_color),
-                              (facial_option_name(race, sex), facial)):
+        built = (('Skin Color', skin_choices), ('Face', face_choices), ('Hair Style', hair_style), ('Hair Color', hair_color),
+                 (facial_option_name(race, sex), facial))
+        for position, (name, choices) in enumerate(built):
             if choices:
-                options.append({'Id': OPTION_IDS['Skin Color' if name == 'Skin Color' else name if name in OPTION_IDS else 'Facial Hair'],
-                                'Name': name, 'OrderIndex': len(options) + 1, 'Choices': choices})
+                ident = OPTION_IDS.get(name, OPTION_IDS['Facial Hair'])
+                if self._library:
+                    name, ident = self._library[position][:2]
+                options.append({'Id': ident, 'Name': name, 'OrderIndex': len(options) + 1, 'Choices': choices})
         return {'Options': options, 'TextureFiles': self.texture_files, **json.loads(json.dumps(LAYOUT)), 'HairStyleOptionId': 0}
 
 

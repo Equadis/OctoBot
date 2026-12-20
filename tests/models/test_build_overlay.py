@@ -1,6 +1,7 @@
 """Overlay build script. The safety test needs nothing; the build test needs the client Data folder (set OCTO_DATA_DIR) and is otherwise skipped."""
 import json
 import os
+import struct
 import sys
 import tempfile
 import unittest
@@ -68,6 +69,22 @@ class Build(unittest.TestCase):
             body = manifest['bodies']['9:0']
             self.assertEqual(body['character_id'], 17)
             self.assertTrue(all(body[k] >= 9000000 for k in ('model_file_id', 'skin_file_id', 'skel_file_id')))
+
+    def test_undead_alpha_blended_batches_use_the_shader_that_reads_alpha(self):
+        # With shader 0 the soft-edged eye glow is drawn as a black box over the face.
+        with tempfile.TemporaryDirectory() as out:
+            manifest = build_overlay.build(DATA, out, only={(5, 0)}, with_helms=False, log=lambda *x: None)
+            body = manifest['bodies']['5:0']
+            with open(os.path.join(out, 'm2', '%d.m2' % body['model_file_id']), 'rb') as handle:
+                model = handle.read()[8:]
+            with open(os.path.join(out, 'skin', '%d.skin' % body['skin_file_id']), 'rb') as handle:
+                skin = handle.read()
+            materials = struct.unpack_from('<I', model, 0x74)[0]
+            count, offset = struct.unpack_from('<2I', skin, 36)
+            shaders = [struct.unpack_from('<H', skin, offset + 24 * i + 2)[0] for i in range(count)
+                       if struct.unpack_from('<H', model, materials + 4 * struct.unpack_from('<H', skin, offset + 24 * i + 10)[0] + 2)[0] == 2]
+            self.assertTrue(shaders)
+            self.assertEqual(set(shaders), {16})
 
     def test_build_writes_a_version_that_matches_its_files(self):
         with tempfile.TemporaryDirectory() as out:

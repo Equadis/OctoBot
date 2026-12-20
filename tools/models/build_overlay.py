@@ -1,4 +1,4 @@
-"""Builds the whole overlay of converted Goblin and Blood Elf files in one command (README step 9).
+"""Builds the whole overlay of converted Goblin, Blood Elf and Undead male files in one command (README step 9).
 
     python tools/models/build_overlay.py <Data folder> <out folder> [--no-helms] [--only 9:0,10:1] [--limit-helms N]
                                          [--custom-helms ids.json] [--custom-gear missing.json] [--custom-only]
@@ -6,7 +6,7 @@
 Writes, under the out folder:
     m2/ skin/ skel/ textures/            converted files, named by invented file ids (bodies from 9,000,000, customisation textures from
                                          9,100,000, helm models from 9,500,000)
-    meta/character/<id>.json             Goblin 17 (male) and 18 (female), Blood Elf 19 and 20, in the shape Zam's viewer reads
+    meta/character/<id>.json             Goblin 17 (male) and 18 (female), Blood Elf 19 and 20, Undead male 9, in the shape Zam's viewer reads
     meta/charactercustomization/<id>.json
     helms.json                           Classic helm display id -> {"race:gender": model file id}; for the Worker to merge into Zam's own
                                          helm item data (Zam has helm models for races 1 to 8 only)
@@ -45,7 +45,14 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 BODIES = {   # (race, gender): (client model path, viewer character id)
     (9, 0): ('Character/Goblin/Male/GoblinMale.m2', 17), (9, 1): ('Character/Goblin/Female/GoblinFemale.m2', 18),
     (10, 0): ('Character/BloodElf/Male/BloodElfMale.m2', 19), (10, 1): ('Character/BloodElf/Female/BloodElfFemale.m2', 20),
+    # Zam has these bodies, but without the hair OctoWoW added. New bodies go at the end: file ids are handed out in this order.
+    (5, 0): ('Character/Scourge/Male/ScourgeMale.m2', 9),
 }
+# The other bodies of the eight original races, all of which OctoWoW has replaced.
+_FOLDERS = {1: 'Human', 2: 'Orc', 3: 'Dwarf', 4: 'NightElf', 5: 'Scourge', 6: 'Tauren', 7: 'Gnome', 8: 'Troll'}
+for _race, _name in _FOLDERS.items():
+    for _gender, _sex in enumerate(('Male', 'Female')):
+        BODIES.setdefault((_race, _gender), (f'Character/{_name}/{_sex}/{_name}{_sex}.m2', _race * 2 - 1 + _gender))
 BODY_FIRST_ID = 9000000
 BODY_STRIDE = 100
 # Zam's own Goblin character record, which the viewer accepts as a template (RaceFlags and ChrModelFlags copied from it).
@@ -93,7 +100,8 @@ def compute_version(files):
 
 def character_record(model_id, race, gender, chr_model_id):
     return dict(CHARACTER_TEMPLATE, Model=model_id,
-                Character={'RaceFlags': 1, 'ChrModelFlags': 0, 'Race': race, 'Gender': gender, 'ChrModelId': chr_model_id})
+                Character=dict(zip(('RaceFlags', 'ChrModelFlags'), customisation.LIBRARY.get(str(chr_model_id), {}).get('flags', (1, 0))),
+                               Race=race, Gender=gender, ChrModelId=chr_model_id))
 
 
 def build(data_folder, out, only=None, with_helms=True, helm_limit=None, log=print, custom_ids=None, bodies=True, custom_gear_missing=None):
@@ -102,7 +110,8 @@ def build(data_folder, out, only=None, with_helms=True, helm_limit=None, log=pri
     manifest = {'files': {}, 'bodies': {}, 'missing_textures': [], 'verification': {}, 'helms': {}}
     textures = {}                      # client texture path (upper case) -> file id, shared by every body
     started = time.time()
-    for k, ((race, gender), (path, chr_id)) in enumerate(sorted(BODIES.items())):
+    # Insertion order, not sorted: file ids follow it, and Goblin and High Elf come first so their published ids stay where they are.
+    for k, ((race, gender), (path, chr_id)) in enumerate(BODIES.items()):
         if not bodies or (only and (race, gender) not in only):
             continue
         data = client.read(path)

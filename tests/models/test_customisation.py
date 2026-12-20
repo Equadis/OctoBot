@@ -52,6 +52,45 @@ class FromClientTables(unittest.TestCase):
         for path in builder.missing:
             self.assertFalse(client.has(path))
 
+    def test_undead_male_has_the_clients_full_hair_and_keeps_library_ids(self):
+        _, data = self.build(5, 0)
+        options = {o['Name']: o for o in data['Options']}
+        self.assertEqual({n: len(o['Choices']) for n, o in options.items()},
+                         {'Skin Color': 6, 'Face': 10, 'Hair Style': 16, 'Hair Color': 11, 'Features': 17})
+        # Saved and shared outfits hold the ids of the library's own data, so the choices it already had keep them.
+        self.assertEqual([options[n]['Id'] for n in ('Skin Color', 'Face', 'Hair Style', 'Hair Color', 'Features')], [58, 59, 60, 61, 62])
+        self.assertEqual([c['Id'] for c in options['Hair Style']['Choices'][:10]], list(range(17581, 17591)))
+        self.assertEqual([c['Id'] for c in options['Hair Color']['Choices'][:10]], list(range(17591, 17601)))
+        ids = [c['Id'] for o in data['Options'] for c in o['Choices']]
+        self.assertEqual(len(ids), len(set(ids)))
+        # Every hair style but the bald one has a hair texture for every colour.
+        colours = {c['Id'] for c in options['Hair Color']['Choices']}
+        for style in options['Hair Style']['Choices'][1:]:
+            self.assertEqual({e['VariationChoiceID'] for e in style['Elements'] if e['Material'] and e['Material']['TextureTarget'] == 10}, colours)
+
+    def test_every_original_body_has_the_clients_options_under_the_library_names_and_ids(self):
+        import octo_mpq
+        client = octo_mpq.Client(DATA)
+        for race in range(1, 9):
+            for sex in (0, 1):
+                with self.subTest(race=race, sex=sex):
+                    builder = customisation.Builder(client)
+                    data = builder.build(race, sex)
+                    library = customisation.LIBRARY[str(race * 2 - 1 + sex)]['options']
+                    self.assertEqual([(o['Name'], o['Id']) for o in data['Options']], [(name, ident) for name, ident, _ in library])
+                    for option, (_, _, known) in zip(data['Options'], library):
+                        ids = [c['Id'] for c in option['Choices']]
+                        self.assertEqual(ids[:len(known)], known[:len(ids)], option['Name'])
+                    styles = sum(1 for g in builder.hair_geosets if g[1] == race and g[2] == sex)
+                    self.assertEqual(len(data['Options'][2]['Choices']), styles)
+                    ids = [c['Id'] for o in data['Options'] for c in o['Choices']]
+                    self.assertEqual(len(ids), len(set(ids)))
+                    # A hair texture for every colour on every style, bald included: beards and brows use it too.
+                    hair = {(c['Id'], e['VariationChoiceID']) for c in data['Options'][2]['Choices'] for e in c['Elements']
+                            if e['Material'] and e['Material']['TextureTarget'] == customisation.T_HAIR}
+                    if race != 6:      # Tauren models have no hair texture slot
+                        self.assertEqual(len(hair), styles * len(data['Options'][3]['Choices']))
+
     def test_blood_elf_skins_switch_the_eye_glow_geoset_on(self):
         _, data = self.build(10, 1)
         for choice in data['Options'][0]['Choices']:

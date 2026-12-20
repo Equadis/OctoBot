@@ -42,12 +42,15 @@ export function assetPath(path) {
 // as env.MODELS (see README.md), these paths come from it instead; with no bucket every request behaves exactly as before. The bucket
 // is only ever read by exact key built from a validated path: it is never listed, never public and never accepts uploads from here.
 const OVERLAY_FIRST_ID=9000000,OVERLAY_CHARACTER_IDS=new Set(['17','18','19','20']);
+// The eight original races, both sexes. Zam has them, but OctoWoW replaced their models and added hair, skins and more: the converted record when
+// the bucket holds one, otherwise Zam's.
+const OPTIONAL_CHARACTER_IDS=new Set(Array.from({length:16},(_,i)=>String(i+1)));
 export function overlayKind(path) {
  if(path==='meta/octobot/appearance-states.json')return 'states';
  const file=path.match(/^(?:m2\/(\d+)\.m2|skin\/(\d+)\.skin|skel\/(\d+)\.skel|textures\/(\d+)\.webp)$/);
  if(file)return Number(file[1]||file[2]||file[3]||file[4])>=OVERLAY_FIRST_ID?'file':null;
  const meta=path.match(/^meta\/(?:character|charactercustomization)\/(\d+)\.json$/);
- if(meta)return OVERLAY_CHARACTER_IDS.has(meta[1])?'meta':null;
+ if(meta)return OVERLAY_CHARACTER_IDS.has(meta[1])?'meta':OPTIONAL_CHARACTER_IDS.has(meta[1])?'optional':null;
  return /^meta\/armor\/1\/\d+\.json$/.test(path)?'helm':null;
 }
 const ITEM_RECORD=/^meta\/(?:armor\/\d+|item)\/\d+\.json$/;
@@ -181,7 +184,7 @@ export async function outfitter(request,fetcher=fetch,env={}) {
   const {path,version}=asset,bucket=env&&env.MODELS,kind=overlayKind(path);
   const current=bucket?await currentVersion(bucket):null;
   // Only a versioned URL naming the build being served is cached for good; any other version is served but not cached.
-  const cache=version?(current&&version===current?IMMUTABLE:'no-store'):kind?SHORT:ZAM_LONG;
+  const cache=version?(current&&version===current?IMMUTABLE:'no-store'):kind&&(kind!=='optional'||bucket)?SHORT:ZAM_LONG;
   // The recovery build's table of items with no model, no visible appearance or an incomplete one: read from the bucket only (Zam has nothing like it).
   // A build without it answers 404 and the site judges every item as before.
   if(kind==='states') {
@@ -195,8 +198,9 @@ export async function outfitter(request,fetcher=fetch,env={}) {
     const fragment=await bucketJson(bucket,`skins/choices/${customPath[1]}.json`);
     if(fragment) {
      let base=null;
-     if(kind==='meta') {const own=await bucket.get(path);base=own?await new Response(own.body).json():null;}
-     else {const response=await fetcher(ASSET_BASE+path,{redirect:'manual',signal:AbortSignal.timeout(20000),cf:{cacheTtl:604800,cacheEverything:true}});base=response.ok?await response.json():null;}
+     const own=kind==='meta'||kind==='optional'?await bucket.get(path):null;
+     if(own)base=await new Response(own.body).json();
+     else if(kind!=='meta') {const response=await fetcher(ASSET_BASE+path,{redirect:'manual',signal:AbortSignal.timeout(20000),cf:{cacheTtl:604800,cacheEverything:true}});base=response.ok?await response.json():null;}
      if(base&&mergeSkinChoices(base,fragment)) return new Response(JSON.stringify(base),{headers:{...HEADERS,'content-type':'application/json','cache-control':version?cache:SHORT}});
     }
    } catch {}
@@ -207,6 +211,9 @@ export async function outfitter(request,fetcher=fetch,env={}) {
    const own=await fromBucket(bucket,path,cache);
    if(own)return own;
    return kind==='file'?json({error:'model_file_missing',message:'This file is not in the OctoWoW model set.'},404):json({error:'models_unavailable',message:UNAVAILABLE},503);
+  }
+  if(kind==='optional'&&bucket) {
+   try {const own=await fromBucket(bucket,path,cache);if(own)return own;} catch {}
   }
   const response=await fetcher(ASSET_BASE+path,{redirect:'manual',signal:AbortSignal.timeout(20000),cf:{cacheTtl:604800,cacheEverything:true}});
   if(!response.ok) {
