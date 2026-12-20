@@ -97,7 +97,18 @@ export class RaidTelemetry {
   #seq = 0;
   #warnedAt = 0;
 
-  constructor(options: { send: TelemetrySend; realm: string; account: string; logger: Logger; now?: () => number }) {
+  readonly #holdUnnumberedEndedMs: number;
+
+  constructor(options: {
+    send: TelemetrySend;
+    realm: string;
+    account: string;
+    logger: Logger;
+    now?: () => number;
+    /** Wait this long for a raid that ended without a number to be numbered before sending its end. */
+    holdUnnumberedEndedMs?: number;
+  }) {
+    this.#holdUnnumberedEndedMs = options.holdUnnumberedEndedMs ?? 0;
     this.#send = options.send;
     this.#realm = options.realm;
     this.#account = options.account;
@@ -159,6 +170,7 @@ export class RaidTelemetry {
   async #reportEnded(zone: RaidZoneId, lair: LairSessions, now: number): Promise<void> {
     for (const s of lair.sessions) {
       if (s.status !== "ended" || s.endedAt === undefined) continue;
+      if (s.id === null && now - s.endedAt < this.#holdUnnumberedEndedMs) continue;
       const id = `${this.#realm}|${zone}|${s.key}|${s.endedAt}`;
       if (this.#sentEnded.has(id)) continue;
       this.#sentEnded.add(id); // claim first so overlapping reports never double-send

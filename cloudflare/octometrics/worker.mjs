@@ -3,6 +3,7 @@
  *  existing field and adds per-head (Onyxia / Nefarian) raid intelligence: see raid-intel.mjs. */
 import {RAIDS,headFromYell,pairSessions,learnDurations,summariseDrops,buildHead,newestConfirmed,isConfirmedDrop,unconfirmedReason,headOf,isSameAnnouncement,RALLY_BUFF,WARCHIEF_BUFF,KNOWN_BUFFS} from "./raid-intel.mjs";
 import {listenerStatus} from "./listener-status.mjs";
+import {handleRaidRoute,pruneRaidState} from "./raid-state.mjs";
 import {ZONE_HEAD,RT_ROLE,RT_ACCOUNT,validateRaidSessions,validateRaidSessionEnded,latestSnapshots,endedEvents,learnAuthoritative,buildAuthoritative,authoritativeClear} from "./raid-sessions.mjs";
 const ALLOWED_REALMS=new Set(["N'Zoth","Y'Shaarj","C'Thun"]);
 const ALLOWED_TYPES=new Set(["session_online","session_offline","session_error","raid_who","server_info","world_buff_drop","zg_buff_candidate","dmf_status","dmf_sighting","listener_health","raid_sessions","raid_session_ended"]);
@@ -25,7 +26,9 @@ function validateRecord(x){
   if(!ALLOWED_REALMS.has(x.realm))return no("unknown_realm");
   if(typeof x.time!=="string"||!Number.isFinite(Date.parse(x.time)))return no("invalid_time");
   const skew=Date.now()-Date.parse(x.time);
-  if(Math.abs(skew)>=30*60*1000)return no(skew>0?"event_too_old":"event_in_future",{skewMs:skew});
+  // An ended raid is sent until acknowledged, so after an outage it may arrive late: allow a day for it. Everything else keeps the 30-minute window.
+  const maxAge=x.type==="raid_session_ended"?24*3_600_000:30*60*1000;
+  if(skew>=maxAge||skew<=-30*60*1000)return no(skew>0?"event_too_old":"event_in_future",{skewMs:skew});
   if(x.type==="raid_sessions"||x.type==="raid_session_ended")return x.role===RT_ROLE&&x.account===RT_ACCOUNT?{ok:true}:no("account_role_mismatch");
   if(x.type==="dmf_status"||x.type==="dmf_sighting"){
     const expected=DMF_ROLES[x.role];
@@ -69,11 +72,11 @@ function isFresh(iso,seconds=180){return typeof iso==="string"&&Date.now()-Date.
 function decode(r){try{return {...r,payload:JSON.parse(r.payload_json)}}catch{return {...r,payload:{}};}}
 const LEARN_TTL_MS=5*60*1000,learnedCache=new Map();
 /** Trusted tracker-ended sessions (authoritative boundaries only) teach the estimate; recomputed at most every few minutes. */
-async function learnedAuthFor(env,realm,zone,raid){
+async function learnedAuthFor(env,realm,zone,raid,liveKeys=new Set()){
   const key=`${realm}:auth:${zone}`,hit=learnedCache.get(key);
   if(!env.NO_LEARN_CACHE&&hit&&Date.now()-hit.at<LEARN_TTL_MS)return hit.value;
   const rows=await env.DB.prepare("SELECT observed_at,payload_json FROM metric_events WHERE realm=? AND type='raid_session_ended' ORDER BY id DESC LIMIT 300").bind(realm).all();
-  const value=learnAuthoritative(endedEvents(rows.results,zone),raid);
+  const value=learnAuthoritative(endedEvents(rows.results,zone).filter(p=>!liveKeys.has(p.session.key)),raid);
   learnedCache.set(key,{at:Date.now(),value});
   return value;
 }
@@ -167,7 +170,7 @@ async function summary(env,realm){
     const snapshot=latestSnapshots(snapshotRows.results,now)[zone]||null;
     if(snapshot){
       // The tracker's own lifecycle is authoritative. Never fall back to the merged headcount estimate once it has reported.
-      const authLearned=await learnedAuthFor(env,realm,zone,raid);
+      const authLearned=await learnedAuthFor(env,realm,zone,raid,new Set(snapshot.payload.sessions.filter(s=>s.status!=="ended").map(s=>s.key)));
       const auth=buildAuthoritative({snapshot,endedRows:endedEvents(endedRows.results,zone),learned:authLearned,raid,now});
       head.authoritative=auth;head.sessions=auth.sessions;
       head.learned=authLearned?{samples:authLearned.samples,medianMs:authLearned.medianMs===null?null:Math.round(authLearned.medianMs),p25Ms:authLearned.p25Ms===null?null:Math.round(authLearned.p25Ms),p75Ms:authLearned.p75Ms===null?null:Math.round(authLearned.p75Ms),confidence:authLearned.confidence,source:"authoritative"}:null;
@@ -194,6 +197,11 @@ export default {
     if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors(request)});
     if(!env.DB)return json({error:"D1 not configured"},503,request);
     if(url.pathname==="/health")return json({ok:true},200,request);
+    if(url.pathname.startsWith("/api/raid/")){
+      if(!env.METRICS_PUSH_TOKEN)return json({error:"ingest secret not configured"},503,request);
+      if((request.headers.get("authorization")||"")!==`Bearer ${env.METRICS_PUSH_TOKEN}`)return json({error:"unauthorised"},401,request);
+      return handleRaidRoute(request,url,env,(body,status)=>json(body,status,request));
+    }
     if(request.method==="POST" && url.pathname==="/api/ingest"){
       if(!env.METRICS_PUSH_TOKEN)return json({error:"ingest secret not configured"},503,request);
       const auth=request.headers.get("authorization")||"";
@@ -253,5 +261,6 @@ export default {
     // Listener health is one row per listener per minute and only the latest matters: keep two days.
     await env.DB.prepare("DELETE FROM metric_events WHERE type='listener_health' AND observed_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-2 days')").run();
     await env.DB.prepare("DELETE FROM metric_events WHERE observed_at < strftime('%Y-%m-%dT%H:%M:%fZ','now','-30 days')").run();
+    await pruneRaidState(env.DB);
   }
 };

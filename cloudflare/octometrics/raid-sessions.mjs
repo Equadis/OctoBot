@@ -157,7 +157,9 @@ export function buildAuthoritative({snapshot,endedRows,learned,raid,now}){
   const fresh=ageMs<=FRESH_MS,expired=ageMs>EXPIRE_MS;
   const p=snapshot.payload;
   const live=expired?[]:p.sessions.filter(s=>s.status!=='ended').map(s=>liveView(s,{now,fresh,learned,raid}));
-  const lastEnded=endedRows[0]||null;
+  // A raid read as ended whose members came back (a long wipe) is live again under the same key: its earlier end is not "last finished".
+  const liveKeys=new Set(p.sessions.filter(s=>s.status!=='ended').map(s=>s.key));
+  const lastEnded=endedRows.find(r=>!liveKeys.has(r.session.key))||null;
   return {
     source:'bufftracker',schema:SCHEMA,observedAt:snapshot.observedAt,ageMs,fresh,stale:!fresh,expired,
     thresholds:p.thresholds,

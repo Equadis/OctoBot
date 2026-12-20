@@ -219,6 +219,25 @@ export class ClearTracker {
     return this.#isLocked(name, now);
   }
 
+  /**
+   * Give the raid formed at `formedAt` its reference number after the fact. For numbering that is
+   * granted asynchronously (a remote counter): the raid forms unnumbered, keeps its clock, and takes
+   * the number when it arrives. Also applies to the raid kept aside as cleared (it may resume).
+   * Returns false when no raid formed at that instant is waiting for a number.
+   */
+  assignNumber(formedAt: number, number: number): boolean {
+    if (this.#formedAt === formedAt && this.#number === null) {
+      this.#number = number;
+      return true;
+    }
+    const cleared = this.#cleared;
+    if (cleared !== null && cleared.formedAt === formedAt && cleared.number === null) {
+      this.#cleared = { ...cleared, number };
+      return true;
+    }
+    return false;
+  }
+
   /** Lock names to a raid tracked ELSEWHERE (another concurrent slot) so they cannot found a phantom
    *  raid here after that raid ends. */
   lockExternal(names: Iterable<string>, now: number): void {

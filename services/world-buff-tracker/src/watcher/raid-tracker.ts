@@ -82,6 +82,8 @@ export type RaidLifecycleEvent =
       readonly durationMs: number;
       /** Proven by a Chronicle Onyxia kill (early-confirm), not just inferred from the /who departure. */
       readonly killConfirmed: boolean;
+      /** When the raid that cleared had formed (its identity when it has no number yet). */
+      readonly formedAt?: number;
       readonly slot?: number;
     }
   | {
@@ -111,8 +113,8 @@ interface Slot {
 }
 
 interface LiveSession {
-  readonly key: string;
-  readonly id: number | null;
+  key: string;
+  id: number | null;
   readonly formedAt: number;
   peak: number;
   lastConfirmedAt: number;
@@ -221,6 +223,7 @@ export class RaidTracker {
           peak: obs.clear.peak,
           durationMs: obs.clear.durationMs,
           killConfirmed: false,
+          ...(slot.live ? { formedAt: slot.live.formedAt } : {}),
           ...tag,
         });
       }
@@ -479,10 +482,40 @@ export class RaidTracker {
     return null;
   }
 
-  /** The pipeline judged a just-ended raid a disband (left too soon to have killed the boss). */
-  annotateEnd(number: number | null, reason: SessionEndReason): void {
-    const ended = this.#ended.find((e) => e.id === number);
+  /** The pipeline judged a just-ended raid a disband (left too soon to have killed the boss).
+   *  `formedAt` disambiguates raids that have no number yet. */
+  annotateEnd(number: number | null, reason: SessionEndReason, formedAt?: number): void {
+    const ended = this.#ended.find((e) => e.id === number && (formedAt === undefined || e.formedAt === formedAt));
     if (ended) ended.endReason = reason;
+  }
+
+  /** Raids (in progress or recently ended) that have no reference number yet, oldest first. */
+  unnumberedRaids(): { formedAt: number; ended: boolean }[] {
+    const out: { formedAt: number; ended: boolean }[] = [];
+    for (const slot of this.#slots) if (slot.live !== null && slot.live.id === null) out.push({ formedAt: slot.live.formedAt, ended: false });
+    for (const e of this.#ended) if (e.id === null) out.push({ formedAt: e.formedAt, ended: true });
+    return out.sort((a, b) => a.formedAt - b.formedAt);
+  }
+
+  /** Number the raid that formed at `formedAt` (see ClearTracker.assignNumber). Idempotent. */
+  assignRaidNumber(formedAt: number, number: number): boolean {
+    let applied = false;
+    for (const slot of this.#slots) {
+      if (slot.clears.assignNumber(formedAt, number)) applied = true;
+      if (slot.live !== null && slot.live.formedAt === formedAt && slot.live.id === null) {
+        slot.live.id = number;
+        slot.live.key = `n${number}`;
+        applied = true;
+      }
+    }
+    for (const e of this.#ended) {
+      if (e.formedAt === formedAt && e.id === null) {
+        e.id = number;
+        e.key = `n${number}`;
+        applied = true;
+      }
+    }
+    return applied;
   }
 
   /**
