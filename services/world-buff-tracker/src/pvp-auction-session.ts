@@ -23,9 +23,10 @@ const positiveInt=(raw:string|undefined,fallback:number,min:number,max:number)=>
 const gzipPayload=promisify(gzip);
 type Target={token:string;url:URL};
 /** Settings come from the owning collector's environment, never from the process at import time. */
-function auctionSettings(env:NodeJS.ProcessEnv,realm:string){
+function auctionSettings(env:NodeJS.ProcessEnv,realm:string,horde:boolean){
  const url=new URL(env.AUCTION_PUSH_URL?.trim()||"https://octometrics.eqvoice.workers.dev/api/auction/scan");
  url.searchParams.set("realm",realm);
+ if(horde)url.searchParams.set("faction","horde");else url.searchParams.delete("faction");
  if(url.protocol!=="https:"||!url.pathname.endsWith("/api/auction/scan")||url.username||url.password)
   throw new Error("AUCTION_PUSH_URL must be an HTTPS /api/auction/scan endpoint");
  return {
@@ -122,18 +123,22 @@ async function cachedMetadata(log:Logger):Promise<ReadonlyMap<number,AuctionItem
  }
 }
 
+export type AuctionJobResult={ok:boolean;reason?:string};
+export type AuctionJob={slot:number;mode:"daily"|"manual";onClaim?:()=>void;onResult:(result:AuctionJobResult)=>void};
 type Pending<T>={resolve:(value:T)=>void;reject:(error:Error)=>void;timer:ReturnType<typeof setTimeout>};
 // Survives reconnects: one claim per account per UTC slot.
 const lastAttemptedSlot=new Map<string,number>();
 export function pvpAuctionEligible(account:{account:string;realmName:string}, env:NodeJS.ProcessEnv=process.env):boolean {
- return account.account==="OBPVPSW"&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
+ return ["OBPVPSW","PBPVPAHH"].includes(account.account)&&account.realmName==="Y'Shaarj"&&env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(env.AUCTION_PUSH_TOKEN?.trim());
 }
-export function createAuctionSession({account,log,getWorld,env=process.env}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv}):{start:()=>void;stop:()=>void;handlers:WorldClientHandlers}{
+export function createAuctionSession({account,log,getWorld,env=process.env,job:fixedJob,nextJob}:{account:{account:string;realmName:string};log:Logger;getWorld:()=>WorldClient|null;env?:NodeJS.ProcessEnv;job?:AuctionJob;nextJob?:()=>AuctionJob|null}):{start:()=>void;stop:()=>void;abort:(reason:string)=>Promise<void>;handlers:WorldClientHandlers}{
+ let job=fixedJob;
  const token=env.AUCTION_PUSH_TOKEN?.trim();
  const approved=env.AUCTION_COLLECTOR_ENABLED==="true"&&env.AUCTION_RULES_APPROVED==="true"&&Boolean(token);
  const allowed=(account.account==="OBPVEAH"&&account.realmName==="N\u0027Zoth")||pvpAuctionEligible(account,env);
- if(!approved||!allowed||!token)return {start(){},stop(){},handlers:{}};
- const settings=auctionSettings(env,account.realmName);
+ if(!approved||!allowed||!token)return {start(){job?.onResult({ok:false,reason:"Auction collection not permitted"});},stop(){},async abort(reason){job?.onResult({ok:false,reason});},handlers:{}};
+ const horde=account.account==="PBPVPAHH";
+ const settings=auctionSettings(env,account.realmName,horde);
  const {liveItemQueries,intervalMs,queryTimeoutMs,maxPages}=settings;
  const target:Target={token,url:settings.url};
  const current=()=>{const w=getWorld();if(!w?.isReady)throw new Error("PvP world unavailable");return w;};
@@ -143,16 +148,22 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
  let pendingQuery:Pending<AuctionResult>|null=null;
  let pendingItem:{id:number;resolve:(reply:ItemTemplateReply|null)=>void;timer:ReturnType<typeof setTimeout>}|null=null;
  let pendingHello:ReturnType<typeof setTimeout>|null=null;
- let finished=false,lastQuery=0,busy=false;
+ let finished=false,lastQuery=0,busy=false,jobStarted=false,jobSettled=false,published=false;
+ let jobClaimedId:string|null=null,claimTask:Promise<void>|null=null,failureTask:Promise<void>|null=null;
+ const jobDone=(ok:boolean,reason?:string)=>{if(job&&!jobSettled){jobSettled=true;job.onResult({ok,reason});}};
  let claim:{id:string;slot:number;startedAt:string}|null=null;
  let auctioneerGuid:bigint|null=null;
  // NpcWatch names each entry once per session, so a returning auctioneer is recognised by this.
  let auctioneerEntry:number|null=null;
  let missedSlot:number|null=null;
+ let jobReadyAt=0;
  let ticker:ReturnType<typeof setInterval>|null=null;
  const watchers=new NpcWatch(120);
  const knownGuids=new Map<number,bigint>();
- const auctioneer="Auctioneer Fitch";
+ const alliance=account.account==="OBPVPSW";
+ const auctioneer=horde?"Auctioneer Stampi":alliance?"Auctioneer Cazarez":"Auctioneer Fitch";
+ // Refuse a mismatched PvP NPC rather than pointing a faction collector at an arbitrary house.
+ if((alliance||horde)&&env.AUCTIONEER_NAME&&env.AUCTIONEER_NAME!==auctioneer)throw new Error("Invalid PvP auctioneer");
  const stop=()=>{
   finished=true;
   if(ticker)clearInterval(ticker);ticker=null;
@@ -180,11 +191,24 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
    try{world.queryItemTemplate(id);}catch{clearTimeout(timer);pendingItem=null;resolve(null);}
   });
  };
- const recordFailure=async(scanId:string,error:unknown)=>{
+ const recordFailure=(scanId:string,error:unknown):Promise<void>=>{
+  if(job&&failureTask)return failureTask;
   const reason=(error instanceof Error?error.message:String(error)).slice(0,170);
-  try{await publish(target,"fail",{scan_id:scanId,reason});}
-  catch{log.warn("Could not record failed auction scan "+scanId);}
-  log.warn("Auction scan failed: "+reason);
+  const fail=async()=>{
+   try{await publish(target,"fail",{scan_id:scanId,reason});}
+   catch{log.warn("Could not record failed auction scan "+scanId);}
+   log.warn("Auction scan failed: "+reason);jobDone(false,reason);
+  };
+  const task=fail();if(job)failureTask=task;return task;
+ };
+ const abort=async(reason:string)=>{
+  stop();
+  if(!job||jobSettled)return;
+  if(published){jobDone(true);return;}
+  await claimTask?.catch(()=>{});
+  if(jobSettled)return;
+  if(jobClaimedId)await recordFailure(jobClaimedId,new Error(reason));
+  else jobDone(false,reason);
  };
  const run=async(guid:bigint,slot:number,scanId:string,startedAt:string):Promise<void>=>{
    const cataloguePromise=cachedMetadata(log);
@@ -222,40 +246,61 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
     await publish(target,"complete",{scan_id:scanId,started_at:startedAt,completed_at:completedAt,expected_pages:cursor.page,
      reported_total:cursor.total,final_total:cursor.latestTotal,traversed:cursor.retrieved,final_page_count:finalPageCount,
      items:[...listings.values()].map(({enchant_id,random_property_id,suffix_factor,...row})=>({...row,owner_guid:row.owner_guid==="0"?null:row.owner_guid})),metadata});
+    published=true;
+    // The completed snapshot is already durable; enrichment must not trigger another traversal.
+    try{
     await resolveMissingMetadata(target,scanId,missingIds,log,liveItemQueries?queryItem:undefined);
     await resolveAuctionSellers({url:auctionUrl(target,"/missing-sellers"),token,scanId,
      resolve:guid=>current().resolveName(guid,3000),publish:payload=>publish(target,"seller-names",payload),log,
      active:()=>!finished&&Boolean(getWorld()?.isReady)});
-    log.info("Auction live traversal completed: "+cursor.retrieved+" rows, "+listings.size+" unique IDs, "+cursor.page+" pages");
+    }catch(error){log.warn("Auction enrichment deferred: "+String(error));}
+    log.info("Auction live traversal completed: "+cursor.retrieved+" rows, "+listings.size+" unique IDs, "+cursor.page+" pages");jobDone(true);
    }catch(error){await recordFailure(scanId,error);}
  };
  const attempt=()=>{
-  const now=Date.now(), slot=utcScanSlot(now);
-  if(finished||busy||slot===null||slot<=(lastAttemptedSlot.get(account.account)??-1)||!getWorld()?.isReady)return;
+  const now=Date.now();
+  // A continuous PvP session maintains its NPC watch even outside the daily job.
+  if(nextJob){
+   if(!job||jobSettled&&now>=job.slot+AUCTION_SCAN_DURATION_MS){
+    if(busy||finished)return;
+    job=nextJob()??undefined;
+    if(!job)return;
+    jobStarted=false;jobSettled=false;published=false;jobClaimedId=null;claimTask=null;failureTask=null;jobReadyAt=now;
+   }
+   if(jobSettled)return;
+   if(!jobStarted&&now>=job.slot+AUCTION_SCAN_DURATION_MS){jobDone(false,"Daily scan window expired");return;}
+  }
+  const slot=job?job.slot:utcScanSlot(now);
+  if(finished||busy||slot===null||(job?jobStarted||now>=slot+AUCTION_SCAN_DURATION_MS:slot<=(lastAttemptedSlot.get(account.account)??-1))||!getWorld()?.isReady)return;
   if(!auctioneerGuid){
+   if(nextJob&&now-jobReadyAt>=90000){jobDone(false,"Auctioneer not in view after 90 seconds");return;}
    if(missedSlot!==slot){missedSlot=slot;log.warn("Auction slot waiting: "+auctioneer+" is not in view");}
    return;
   }
-  busy=true;lastAttemptedSlot.set(account.account,slot);
+  busy=true;if(job)jobStarted=true;else lastAttemptedSlot.set(account.account,slot);
   const guid=auctioneerGuid;
   const scan={id:"ahl_"+slot.toString(36)+"_"+randomBytes(8).toString("hex"),slot,startedAt:new Date(now).toISOString()};
-  void publish(target,"claim",{scan_id:scan.id,slot}).then(()=>{
-   if(finished||auctioneerGuid!==guid||utcScanSlot(Date.now())!==slot)throw new Error("UTC scan window closed before auction query");
+  const task=publish(target,"claim",{scan_id:scan.id,slot,...(job?{run_mode:job.mode}:{})}).then(()=>{
+   if(job){jobClaimedId=scan.id;job.onClaim?.();}
+   if(finished||auctioneerGuid!==guid||(job?Date.now()>=slot+AUCTION_SCAN_DURATION_MS:utcScanSlot(Date.now())!==slot))throw new Error("UTC scan window closed before auction query");
    claim=scan;
    pendingHello=setTimeout(()=>{
     pendingHello=null;claim=null;
     void recordFailure(scan.id,new Error("Auctioneer hello timed out")).finally(()=>{busy=false;});
    },queryTimeoutMs);
    current().auctionHello(guid);
-  }).catch(error=>{
+  }).catch(async error=>{
    if(pendingHello)clearTimeout(pendingHello);
    pendingHello=null;claim=null;busy=false;
    log.warn("Auction slot skipped: "+String(error));
+   if(job){if(jobClaimedId)await recordFailure(jobClaimedId,error);else jobDone(false,String(error));}
   });
+  if(job)claimTask=task;
  };
+
  return {
-  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for Auctioneer Fitch");ticker=setInterval(attempt,1000);ticker.unref?.();},
-  stop,
+  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for "+auctioneer);ticker=setInterval(attempt,1000);ticker.unref?.();},
+  stop,abort,
   handlers:{
    onWorldObjects(raw){if(finished||!getWorld()?.isReady)return;const w=current();const objects=parseUpdateObject(raw,w.selfGuid??undefined);
     for(const unit of objects.units)knownGuids.set(unit.entry,unit.guid);
@@ -264,7 +309,7 @@ export function createAuctionSession({account,log,getWorld,env=process.env}:{acc
     if(returned){auctioneerGuid=returned.guid;log.info(auctioneer+" is back in view");}
     for(const entry of watchers.take(objects.units.map(u=>u.entry),15)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
    },
-   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info("PvP Auctioneer Fitch discovered");attempt();},
+   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info(auctioneer+" discovered");attempt();},
    onObjectDestroyed(guid){if(auctioneerGuid===guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===guid)knownGuids.delete(entry);},
    onAuctionHello(hello){if(!pendingHello||!claim||finished)return;clearTimeout(pendingHello);pendingHello=null;
     const scan=claim;claim=null;

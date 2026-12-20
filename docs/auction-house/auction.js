@@ -14,15 +14,17 @@ import {auctionSearchFromURL} from '../world-chat/chat-interactions.mjs?v=3';
 const override=new URLSearchParams(location.search).get('api');
 const API=override&&['localhost','127.0.0.1'].includes(location.hostname)?override.replace(/\/$/,''):'https://octometrics.eqvoice.workers.dev';
 const $=id=>document.getElementById(id);
-const REALM=new URLSearchParams(location.search).get('realm')==="Y'Shaarj"?"Y'Shaarj":"N'Zoth";
+const routeParams=new URLSearchParams(location.search);
+const REALM=routeParams.get('realm')==="Y'Shaarj"?"Y'Shaarj":"N'Zoth";
+const HORDE=REALM==="Y'Shaarj"&&routeParams.get('faction')==='horde';
 const realmSelect=$('ah-realm');
 if(realmSelect){
- realmSelect.value=REALM;
- realmSelect.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('realm',realmSelect.value);location.assign(url.toString());});
+ realmSelect.value=HORDE?"Y'Shaarj:Horde":REALM;
+ realmSelect.addEventListener('change',()=>{const url=new URL(location.href),horde=realmSelect.value==="Y'Shaarj:Horde";url.searchParams.set('realm',horde?"Y'Shaarj":realmSelect.value);if(horde)url.searchParams.set('faction','horde');else url.searchParams.delete('faction');location.assign(url.toString());});
 }
 document.title='OctoBot · Auction House';
 const realmHeading=$('ah-realm-heading');if(realmHeading)realmHeading.textContent='Auction House';
-const storage=(()=>{try{const s=window.localStorage;if(REALM==="N'Zoth")return s;return {getItem:key=>s.getItem('pvp:'+key),setItem:(key,value)=>s.setItem('pvp:'+key,value),removeItem:key=>s.removeItem('pvp:'+key)};}catch{return null;}})();
+const storage=(()=>{try{const s=window.localStorage;if(REALM==="N'Zoth")return s;const prefix=HORDE?'pvp-horde:':'pvp:';return {getItem:key=>s.getItem(prefix+key),setItem:(key,value)=>s.setItem(prefix+key,value),removeItem:key=>s.removeItem(prefix+key)};}catch{return null;}})();
 const COLS=11;
 const state={filters:{...DEFAULTS},favSort:{sort:DEFAULTS.sort,dir:DEFAULTS.dir},page:0,limit:50,queryId:0,favId:0,fav:loadFavourites(storage),saved:loadSaved(storage),listingFiltered:false,scan:{completedAt:null,scanning:false,startedAt:null,pages:'',collectorStatus:null},sortTouched:false,busy:0,favFailed:false,itemsFailed:false};
 
@@ -55,7 +57,7 @@ function timeNode(ms,capturedAt){const node=el('span',null,'ah-auction-time');no
 function tickAuctionTimes(){const now=Date.now();for(const node of document.querySelectorAll('.ah-auction-time[data-duration]'))updateTimeNode(node,now);}
 const moneyTd=(row,n)=>{const c=el('td');c.append(moneyNode(n));row.append(c);return c;};
 async function request(path,signal){
-  const url=new URL(API+path);url.searchParams.set('realm',REALM);
+  const url=new URL(API+path);url.searchParams.set('realm',REALM);if(HORDE)url.searchParams.set('faction','horde');
   const r=await fetch(url,{signal,headers:{Accept:'application/json'}});
   if(!r.ok)throw new Error('API HTTP '+r.status);
   return r.json();
@@ -470,9 +472,10 @@ async function refreshSummary(){
     const s=await request('/api/auction/summary');
     const st=Object.hasOwn(s,'has_catalogue')?s:await request('/api/auction/scan-status').catch(()=>s);
     state.scan={id:s.scan_id??s.completed_at,catalogue:s.has_catalogue===true,completedAt:s.completed_at,
-      scanning:Boolean(st.scanning),startedAt:st.started_at??null,collectorStatus:st.collector_status??null,
+      scanning:Boolean(st.scanning),startedAt:st.started_at??null,collectorStatus:st.collector_status??null,recentFailed:Boolean(st.recent_scan_failed),
       pages:(st.pages_done??0)+' / '+(st.pages_expected??'?')+' pages'};
-    $('last-scan').textContent=s.completed_at?'Last scan: '+dateTime(s.completed_at):'No completed scan';
+    const utc=s.completed_at?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'UTC'}).format(new Date(s.completed_at))+' UTC':'No completed scan';
+    $('last-scan').textContent=st.recent_scan_failed?'Recent scan failed – Last scan: '+utc:s.completed_at?'Last scan: '+dateTime(s.completed_at):'No completed scan';
     renderScan();
     $('auction-count').textContent=count(s.auction_count);
     $('historical-auction-count').textContent=count(s.total_historical_auctions);
@@ -490,7 +493,7 @@ function renderScan(){
   const now=Date.now(),sc=state.scan;
   const status=$('scan-progress'),next=scanStatus(sc,now);
   status.textContent=next.text;status.className=next.className;
-  const last=$('last-scan');if(last)last.className=lastScanClass(sc.completedAt,now)||'ah-time-yellow';
+  const last=$('last-scan');if(last)last.className=sc.recentFailed?'ah-time-red':lastScanClass(sc.completedAt,now)||'ah-time-yellow';
   status.title=sc.collectorStatus==='STALE'?'Scan upload has not reported progress recently':sc.scanning?sc.pages:'';
 }
 async function refreshAll(){

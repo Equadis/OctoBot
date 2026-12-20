@@ -3,7 +3,13 @@ export const SLOT_GRACE=15000;
 export const MAX_SCAN_MS=AUCTION_HOUR-60000;
 export const MAX_BODY_BYTES=24*1024*1024;
 export const MAX_OBJECT_BYTES=12*1024*1024;
-export const prefix=realm=>'auction/v1/'+(realm==="N'Zoth"?'nzoth':'yshaarj')+'/';
+export const HORDE_MARKET="Y'Shaarj:Horde";
+// Preserve both existing prefixes, and fail closed on any unsupported market.
+export const prefix=market=>{
+ const slug=market==="N'Zoth"?'nzoth':market==="Y'Shaarj"?'yshaarj':market===HORDE_MARKET?'yshaarj-horde':null;
+ if(!slug)throw new Error('Unsupported auction market');
+ return 'auction/v1/'+slug+'/';
+};
 
 export class AuctionError extends Error {
  constructor(message,status=400){super(message);this.status=status;}

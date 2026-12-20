@@ -37,6 +37,8 @@ console.log("Existing deployment:",before.deployments?.[0]?.id??"unknown");
 const query=async sql=>api(db+"/query",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sql})});
 const variable=name=>settings.bindings.find(binding=>binding.name===name&&binding.type==='plain_text')?.text;
 const snapshotMode=variable('AUCTION_SNAPSHOT_MODE')==='true';
+const dailyRollout=process.env.OCTOMETRICS_DAILY_AUCTION_ROLLOUT==='true'&&variable('AUCTION_DAILY_ONLY')!=='true';
+if(dailyRollout&&(!snapshotMode||variable('AUCTION_COLLECTION_PAUSED')==='true'||variable('AUCTION_BUDGET_REQUIRED')==='false'))throw Error('Daily rollout requires active snapshot mode and account budget guard');
 if(snapshotMode){
  if(!settings.bindings.some(binding=>binding.name==='AUCTION_SNAPSHOTS'&&binding.type==='r2_bucket'))throw Error('Snapshot mode requires the existing AUCTION_SNAPSHOTS R2 binding');
  if(!settings.bindings.some(binding=>binding.name==='AUCTION_ADMIN_TOKEN'))throw Error('Snapshot mode requires an existing AUCTION_ADMIN_TOKEN secret');
@@ -51,6 +53,18 @@ if(snapshotMode){
 }
 // Inherit every existing binding by name. Strict mode rejects missing inheritance.
 const metadata={main_module:"cloudflare/octometrics/worker.mjs",compatibility_date:settings.compatibility_date,compatibility_flags:settings.compatibility_flags??[],bindings:settings.bindings.map(b=>({type:"inherit",name:b.name})),annotations:{"workers/message":"OctoBot "+(process.env.GITHUB_SHA??"manual").slice(0,12)}};
+// Explicit first rollout: preserve the existing realm list, add only the two requested PvP markets,
+// and make the manual test window expire without a second production config change.
+const rolloutBindings=dailyRollout?{
+ AUCTION_DAILY_ONLY:'true',
+ AUCTION_COLLECTION_REALMS:[...new Set([...(variable('AUCTION_COLLECTION_REALMS')??"N'Zoth").split(',').filter(Boolean),"Y'Shaarj","Y'Shaarj:Horde"])].join(','),
+ AUCTION_MANUAL_SCAN_UNTIL:String(Date.now()+2*3600000)
+}:{};
+for(const [name,text] of Object.entries(rolloutBindings)){
+ metadata.bindings=metadata.bindings.filter(binding=>binding.name!==name);
+ metadata.bindings.push({type:'plain_text',name,text});if(!keepNames.includes(name))keepNames.push(name);
+}
+keepNames.sort();
 // Per-client ceiling on server-side auction queries. Rate Limiting bindings carry no charge.
 if(snapshotMode&&!keepNames.includes('AUCTION_QUERY_LIMITER')){
  metadata.bindings.push({type:'ratelimit',name:'AUCTION_QUERY_LIMITER',namespace_id:'1001',simple:{limit:20,period:60}});
@@ -81,15 +95,18 @@ await api(path+"?bindings_inherit=strict",{method:"PUT",body:parts});
 const after=await api(path+"/settings");
 if(JSON.stringify(after.bindings.map(b=>b.name).sort())!==JSON.stringify(keepNames))throw Error("Post-deploy binding check failed");
 console.log("Existing bindings preserved.");
-await query(await readFile(new URL("migrations/0008_world_chat_staff_repair.sql",folder),"utf8"));
-await query(await readFile(new URL("migrations/0014_world_chat_privacy_cleanup.sql",folder),"utf8"));
-console.log("Reported private chat archive records removed (idempotent cleanup).");
+for(const [key,value] of Object.entries(rolloutBindings))if(after.bindings.find(b=>b.name===key)?.text!==value)throw Error("Auction rollout binding not verified: "+key);
+if(!dailyRollout){
+ await query(await readFile(new URL("migrations/0008_world_chat_staff_repair.sql",folder),"utf8"));
+ await query(await readFile(new URL("migrations/0014_world_chat_privacy_cleanup.sql",folder),"utf8"));
+ console.log("Reported private chat archive records removed (idempotent cleanup).");
+}
 const health=await fetch('https://octometrics.eqvoice.workers.dev/health',{signal:AbortSignal.timeout(20000)});
 if(!health.ok||!(await health.json()).ok)throw Error('OctoMetrics health check failed');
 const auctionPaused=variable('AUCTION_API_PAUSED')==='true'||variable('AUCTION_PUBLIC_PAUSED')==='true';
-for(const realm of auctionPaused?[]:["N'Zoth","Y'Shaarj"]){
+for(const realm of auctionPaused?[]:snapshotMode?["N'Zoth","Y'Shaarj","Y'Shaarj:Horde"]:["N'Zoth","Y'Shaarj"]){
  const baseUrl="https://octometrics.eqvoice.workers.dev/api/auction/";
- const suffix="?realm="+encodeURIComponent(realm);
+ const suffix=realm==="Y'Shaarj:Horde"?"?realm="+encodeURIComponent("Y'Shaarj")+"&faction=horde":"?realm="+encodeURIComponent(realm);
  const get=async resource=>{
   const r=await fetch(baseUrl+resource+suffix+(resource==="items"?"&limit=10&sort=quantity&dir=desc":""),{signal:AbortSignal.timeout(20000)});
   if(!r.ok)throw Error("Production "+realm+" "+resource+" HTTP "+r.status);

@@ -10,7 +10,7 @@ const staffRoleFor=row=>Object.hasOwn(STAFF_LABELS,row.staffRole)?row.staffRole:
 const API="https://octometrics.eqvoice.workers.dev/api/world-chat";
 const byId=id=>document.getElementById(id);
 const realms=["N'Zoth","Y'Shaarj","C'Thun"], select=byId("realm");
-const initial=new URL(location.href).searchParams.get("realm");if(realms.includes(initial))select.value=initial;
+const initial=new URL(location.href).searchParams.get("realm");if([...realms,"Y'Shaarj:Horde"].includes(initial))select.value=initial;
 let generation=0,controller=null,current=null,requesting=false;
 let showGuilds=true;try{showGuilds=localStorage.getItem("octobot-chat-guilds")!=="hide";}catch{}
 const guildToggle=byId("chat-show-guilds");guildToggle.checked=showGuilds;document.body.classList.toggle("hide-chat-guilds",!showGuilds);

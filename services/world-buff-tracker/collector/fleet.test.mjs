@@ -31,7 +31,7 @@ test("shared variables never carry one account's identity or auction permission 
  assert.throws(()=>fleetKeys({FLEET_PROFILES:"NOBODY"}),/Unknown/);
 });
 
-test("seven real collectors share a process with one session each and reconnect independently",async t=>{
+test("eight real collectors share a process with one session each and reconnect independently",async t=>{
  const realm=await startFakeRealm({password:shared.WOW_PASSWORD});
  const posted=[];
  const realFetch=globalThis.fetch;

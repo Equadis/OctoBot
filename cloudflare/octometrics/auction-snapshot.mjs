@@ -1,6 +1,6 @@
 import {auctionKey, parseSnapshotQuery, querySnapshot} from '../../docs/auction-house/snapshot-query.mjs';
 import {PARTITIONS, MAX_LISTINGS, partitionListings, recordSeen, buildPartition, closeAuctionDay, projectListings, expandProjection} from './auction-snapshot-data.mjs';
-import {AuctionError, AUCTION_HOUR, MAX_SCAN_MS, SLOT_GRACE, MAX_BODY_BYTES, MAX_OBJECT_BYTES, prefix, getJson, requireJson, readJson, putGzip, compareAndPut} from './auction-r2.mjs';
+import {HORDE_MARKET, AuctionError, AUCTION_HOUR, MAX_SCAN_MS, SLOT_GRACE, MAX_BODY_BYTES, MAX_OBJECT_BYTES, prefix, getJson, requireJson, readJson, putGzip, compareAndPut} from './auction-r2.mjs';
 import {verifyAuctionBudget, setAuctionBudget, publicBudgetExceeded} from './auction-budget.mjs';
 
 const META=['item_name','quality','icon_url','item_level','req_level','class_id','subclass_id','slot_id'];
@@ -33,7 +33,7 @@ function metadata(raw){
 
 function scanListings(body,claim,now){
  const completed=Date.parse(body.completed_at), started=Date.parse(body.started_at);
- assert(Number.isFinite(completed)&&Number.isFinite(started)&&started>=claim.slot&&started<claim.slot+SLOT_GRACE&&
+ assert(Number.isFinite(completed)&&Number.isFinite(started)&&started>=claim.slot&&started<claim.slot+(claim.run_mode?MAX_SCAN_MS:SLOT_GRACE)&&
   completed>=started&&completed<=now+60000&&completed<=claim.slot+MAX_SCAN_MS,'invalid scan times');
  assert(integer(body.expected_pages,1,20000)&&integer(body.reported_total,0,1000000)&&
   integer(body.final_total,0,1000000)&&integer(body.traversed,0,1000000)&&integer(body.final_page_count,0,50)&&
@@ -62,24 +62,56 @@ function status(control,now){
  const recent=live&&now-(claim.progress?.at??claim.claimed_at)<120000;
  return {scanning:Boolean(live),collector_status:recent?'ONLINE':live?'STALE':'OFFLINE',
   pages_done:live?claim.progress?.pages_done??0:0,pages_expected:live?claim.progress?.pages_expected??null:null,
-  started_at:live?iso(claim.claimed_at):null,scan_id:control?.latest?.scan_id??null};
+  started_at:live?iso(claim.claimed_at):null,scan_id:control?.latest?.scan_id??null,
+  recent_scan_failed:Boolean(control?.job_failure&&!live),last_failed_at:control?.job_failure?.at??null,failed_attempts:control?.job_failure?.attempts??null,last_failure_reason:control?.job_failure?.reason??null};
 }
 
+function validateJobSlot(env,market,body,now,{failure=false}={}){
+ const slot=Math.floor(now/AUCTION_HOUR)*AUCTION_HOUR, mode=body.run_mode;
+ if(mode===undefined){
+  assert(env.AUCTION_DAILY_ONLY!=='true','hourly scan claims are disabled',403);
+  assert(body.slot===slot&&now-slot<SLOT_GRACE,'outside UTC scan window',409);
+  return {slot,mode:null};
+ }
+ assert(['daily','manual'].includes(mode),'invalid auction run mode');
+ // Final failure reporting may occur just past the deadline, but cannot create a new scan.
+ assert(Number.isSafeInteger(body.slot)&&body.slot%AUCTION_HOUR===0&&body.slot<=now&&
+  now-body.slot<(failure?AUCTION_HOUR+300000:MAX_SCAN_MS),'outside scheduled scan window',409);
+ if(mode==='daily')assert(new Date(body.slot).getUTCHours()===21,'daily auction scan must start at 21:00 UTC',409);
+ if(mode==='manual')assert(market!=="N'Zoth"&&(failure||now<Number(env.AUCTION_MANUAL_SCAN_UNTIL||0)),'manual PvP scan window closed',403);
+ return {slot:body.slot,mode};
+}
 async function claimScan(bucket,key,env,realm,body,control,now){
- const slot=Math.floor(now/AUCTION_HOUR)*AUCTION_HOUR;
- assert(body.slot===slot&&now-slot<SLOT_GRACE,'outside UTC scan window',409);
- const state=control?.value??{};
- const previous=state.claim;
+ const {slot,mode}=validateJobSlot(env,realm,body,now);
+ const state=control?.value??{}, previous=state.claim;
  if(previous?.slot===slot&&previous.id===body.scan_id&&previous.phase==='scanning')return {ok:true,duplicate:true};
- assert(!previous||previous.slot<slot,'UTC scan slot already claimed',409);
+ const retry=Boolean(mode&&previous?.slot===slot&&previous.run_mode===mode&&previous.phase==='failed');
+ assert(!previous||previous.slot<slot||retry,'UTC scan slot already claimed',409);
+ assert(!retry||(previous.run_attempt??1)<3,'auction traversal retry limit reached',409);
  assert(previous?.phase!=='finalising'||now-previous.finalising_at>=FINALISE_LEASE,'previous auction scan is still finalising',409);
- assert(state.latest||state.seed||env.AUCTION_ALLOW_EMPTY_HISTORY==='true','auction history import required',503);
+ const manualDay=mode==='manual'?iso(slot).slice(0,10):null;
+ if(manualDay&&!retry)assert(state.manual_day!==manualDay,'manual PvP scan already attempted today',409);
+ // A new, explicitly allowlisted Horde market has no pre-existing history to import.
+ assert(state.latest||state.seed||realm===HORDE_MARKET||env.AUCTION_ALLOW_EMPTY_HISTORY==='true','auction history import required',503);
  assert(!paused(env,'AUCTION_COLLECTION_PAUSED'),'auction collection paused',503);
- // Server-side allowlist: an enabled or misconfigured collector cannot add a realm.
  assert((env.AUCTION_COLLECTION_REALMS??"N'Zoth").split(',').includes(realm),'auction collection disabled for this realm',403);
  await verifyAuctionBudget(bucket,env,now);
- const claim={id:body.scan_id,slot,phase:'scanning',claimed_at:now};
- assert(await compareAndPut(bucket,key,control?.etag,{...state,claim}),'UTC scan slot already claimed',409);
+ const claim={id:body.scan_id,slot,phase:'scanning',claimed_at:now,...(mode?{run_mode:mode,run_attempt:retry?(previous.run_attempt??1)+1:1}:{})};
+ assert(await compareAndPut(bucket,key,control?.etag,{...state,claim,...(manualDay?{manual_day:manualDay}:{})}),'UTC scan slot already claimed',409);
+ return {ok:true};
+}
+async function reportJobFailure(bucket,key,env,realm,body,control,now){
+ const {slot,mode}=validateJobSlot(env,realm,body,now,{failure:true});
+ assert(mode&&integer(body.attempts,1,3),'invalid failed auction job');
+ assert((env.AUCTION_COLLECTION_REALMS??"N'Zoth").split(',').includes(realm),'auction collection disabled for this realm',403);
+ const state=control?.value??{};
+ if(state.claim?.slot>slot||Date.parse(state.latest?.completed_at??'')>=slot)return {ok:true,ignored:true};
+ if(state.claim?.phase==='finalising'&&now-state.claim.finalising_at<FINALISE_LEASE)return {ok:true,ignored:true};
+ const previous=state.job_failure;
+ if(previous?.slot===slot&&previous?.attempts>=body.attempts)return {ok:true,duplicate:true};
+ const claim=state.claim?.slot===slot?{...state.claim,phase:'failed'}:state.claim;
+ const job_failure={slot,run_mode:mode,at:iso(now),attempts:body.attempts,reason:String(body.reason??'scan failed').slice(0,200)};
+ assert(await compareAndPut(bucket,key,control?.etag,{...state,claim,job_failure}),'auction scan state changed',409);
  return {ok:true};
 }
 
@@ -178,7 +210,7 @@ async function publishScan(bucket,key,env,body,control,now){
   };
   const old=state.retained??[];
   const retained=[latest,...old].slice(0,3);
-  const published=await compareAndPut(bucket,key,lock.etag,{...state,latest,claim:{id:claim.id,slot:claim.slot,phase:'complete'},retained});
+  const published=await compareAndPut(bucket,key,lock.etag,{...state,latest,job_failure:null,claim:{id:claim.id,slot:claim.slot,phase:'complete',...(claim.run_mode?{run_mode:claim.run_mode,run_attempt:claim.run_attempt}:{})},retained});
   assert(published,'auction publication superseded',409);
   // Current and previous versions can serve in-flight requests. Delete only known superseded versions.
   if(!paused(env,'AUCTION_MAINTENANCE_PAUSED')){
@@ -339,10 +371,11 @@ export async function auctionSnapshotRoute(request,url,env,realm){
   let latest=state?.latest;
   if(isPost){
    const action=route.startsWith('scan/')?route.slice(5):'';
-   assert(['claim','progress','complete','fail','metadata','seller-names'].includes(action),'not found',404);
+   assert(['claim','progress','complete','fail','metadata','seller-names','job-failure'].includes(action),'not found',404);
    const body=await readJson(request.body,request.headers.get('content-encoding'),action==='complete'?MAX_BODY_BYTES:64000);
    assert(idValid(body?.scan_id),'invalid scan_id');
    if(action==='claim')return json(await claimScan(bucket,key,env,realm,body,control,now),201);
+   if(action==='job-failure')return json(await reportJobFailure(bucket,key,env,realm,body,control,now));
    if(action==='complete'){
     assert(control,'no active auction claim',409);
     return json(await publishScan(bucket,key,env,body,control,now),201);
@@ -575,7 +608,7 @@ export async function auctionSnapshotCleanup(env){
  if(!env.AUCTION_SNAPSHOTS||env.AUCTION_MAINTENANCE_PAUSED==='true'||env.AUCTION_GC_ENABLED!=='true')return;
  const bucket=env.AUCTION_SNAPSHOTS, now=Date.now();
  await verifyAuctionBudget(bucket,env,now);
- for(const realm of ["N'Zoth","Y'Shaarj"]){
+ for(const realm of ["N'Zoth","Y'Shaarj",HORDE_MARKET]){
   const base=prefix(realm), scanKey=base+'control', cursorKey=base+'gc-cursor';
   const state=(await getJson(bucket,scanKey))?.value;
   if(!state?.latest)continue;

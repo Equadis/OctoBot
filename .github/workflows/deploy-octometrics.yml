@@ -29,6 +29,7 @@ jobs:
         run: node --test cloudflare/octometrics/tests/world-chat-receipts.test.mjs
       - name: Apply additive seller schema and deploy existing Worker
         env:
+          OCTOMETRICS_DAILY_AUCTION_ROLLOUT: "true"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: node cloudflare/octometrics/deploy-worker.mjs

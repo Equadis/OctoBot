@@ -1,7 +1,7 @@
 import {PROFILES} from "./profiles.mjs";
 // Identity and auction permission are never inherited from the shared service
 // variables: each belongs to exactly one collector.
-const PRIVATE=["COLLECTOR_PROFILE","RAILWAY_SERVICE_NAME","WOW_ACCOUNT","WOW_CHARACTER","WOW_REALM","AUCTION_COLLECTOR_ENABLED","AUCTION_RULES_APPROVED"];
+const PRIVATE=["COLLECTOR_PROFILE","RAILWAY_SERVICE_NAME","WOW_ACCOUNT","WOW_CHARACTER","WOW_REALM","AUCTION_COLLECTOR_ENABLED","AUCTION_RULES_APPROVED","AUCTIONEER_NAME"];
 
 /** FLEET_PROFILES names the collectors this service owns. There is no default: an unlisted account is never logged in. */
 export function fleetKeys(env){

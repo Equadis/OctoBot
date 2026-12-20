@@ -86,6 +86,12 @@ test("real SQL lifecycle: auth, dedupe, realms, refresh, independent listings, e
   assert.equal(data.world.find(x=>x.author==="Player2").guild,null);
   await send([line(7,"1","LFG WC")],"Y'Shaarj","OBPVPSW");assert.equal((await read("Y'Shaarj")).world[0].guild,null);
   assert.equal((await read("Y'Shaarj")).world.length,1);
+  assert.equal((await send([line(7,"1","LFG WC")],"Y'Shaarj","PBPVPAHH")).status,202);
+  assert.equal((await read("Y'Shaarj:Horde")).world.length,1);
+  assert.equal((await read("Y'Shaarj")).world.length,1);
+  assert.equal((await send([],"Y'Shaarj:Horde","OBPVPSW")).status,400);
+  const hordeHistory=await (await worldChatRoute(new Request(base+"/history?realm="+encodeURIComponent("Y'Shaarj:Horde")),env)).json();
+  assert.equal(hordeHistory.items.length,1);
   now+=180000;await send([line(6,"1","LF2M WC")]);data=await read();assert.equal(data.lfg.length,2);
   assert.equal(data.lfg.find(x=>x.author==="Player1").expiresAt,now+300000);
   now+=120000;data=await read();assert.equal(data.lfg.length,1);assert.equal(data.wtb.length,0);assert.equal(data.status,"disconnected");
