@@ -368,3 +368,36 @@ test("item menu AH links seed the existing search field with a numeric item ID",
  assert.equal(itemAuctionHref(-1),null);
  assert.equal(auctionSearchFromURL("https://equadis.github.io/OctoBot/auction-house/?q=16712"),"16712");
 });
+
+test("redundant N'Zoth collectors report healthy realm coverage without hiding real failures",async()=>{
+ const DB=dbAdapter(),env={DB},base="https://worker.example/api/world-chat";
+ const now=Date.now(),actual=Date.now;Date.now=()=>now;
+ const realm="N'Zoth";
+ const set=(source,{joined=1,joinFailed=0,failed=0,packet=now,upload=now,reported=now}={})=>
+   DB.sql.prepare("INSERT OR REPLACE INTO world_chat_health(realm,source,reported_ms,channel_joined,join_failed,last_packet_ms,last_message_upload_ms,upload_failed) VALUES(?,?,?,?,?,?,?,?)").run(realm,source,reported,joined,joinFailed,packet,upload,failed);
+ const read=async()=>(await worldChatRoute(new Request(base+"?realm="+encodeURIComponent(realm)),env)).json();
+ try{
+  set("OBPVESW");set("OBPVEDMFA",{joined:0,joinFailed:1,packet:null,upload:null});
+  set("OBPVEDMFH",{failed:1});
+  let data=await read();
+  assert.equal(data.status,"live");
+  assert.equal(data.health.activeCollectors,3);
+  assert.equal(data.health.healthyCollectors,1);
+  assert.equal(data.health.ingestionOperational,true);
+  // An unjoined heartbeat and a joined, failed upload cannot be combined into green.
+  set("OBPVESW",{failed:1});
+  data=await read();assert.equal(data.status,"degraded");assert.equal(data.health.ingestionOperational,false);
+  // A stale successful uploader is not proof the healthy collector is uploading.
+  set("OBPVESW",{reported:now-91_000});
+  set("OBPVEDMFA",{joined:1,packet:now,upload:null});
+  data=await read();assert.equal(data.status,"receiving");assert.equal(data.health.healthyCollectors,1);
+  // A failed listener receiving traffic while the healthy listener receives none is not quiet.
+  set("OBPVEDMFA",{packet:null,upload:null});
+  data=await read();assert.equal(data.status,"degraded");
+  set("OBPVEDMFH",{failed:1,packet:null,upload:null});
+  data=await read();assert.equal(data.status,"quiet");
+  // If all active listeners stop, the old successful report cannot keep the realm live.
+  set("OBPVEDMFA",{reported:now-91_000});set("OBPVEDMFH",{reported:now-91_000});
+  data=await read();assert.equal(data.status,"disconnected");assert.equal(data.health.healthyCollectors,0);
+ }finally{Date.now=actual;DB.sql.close();}
+});

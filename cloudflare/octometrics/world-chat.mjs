@@ -85,20 +85,25 @@ async function readCollectorHealth(db,realm,legacyHeartbeat,now){
   const lastCollectorAt=latest("reported_ms");
   const active=reports.filter(row=>now-row.reported_ms<=HEALTH_STALE_MS);
   const joined=active.filter(row=>row.channel_joined);
-  const receiving=joined.some(row=>row.last_packet_ms!==null&&now-row.last_packet_ms<=RECENT_CHAT_MS);
+  const recent=time=>time!=null&&now-time<=RECENT_CHAT_MS;
+  const receiving=joined.some(row=>recent(row.last_packet_ms));
   const lastMessageUploadAt=latest("last_message_upload_ms");
-  const operational=active.some(row=>!row.upload_failed);
+  // A redundant listener failing must not mark the whole realm feed down.
+  // Require membership and successful ingestion on the SAME active listener.
+  const healthy=joined.filter(row=>!row.upload_failed);
+  const operational=healthy.length>0;
+  const live=healthy.some(row=>recent(row.last_packet_ms)&&recent(row.last_message_upload_ms));
   let status="disconnected";
   if(active.length){
     if(!joined.length)status=active.some(row=>row.join_failed||row.upload_failed)?"degraded":"joining";
-    else if(!operational||active.some(row=>row.upload_failed||!row.channel_joined))status="degraded";
-    else if(receiving&&lastMessageUploadAt!==null&&now-lastMessageUploadAt<=RECENT_CHAT_MS)status="live";
-    else if(receiving)status="receiving";
+    else if(!operational)status="degraded";
+    else if(live)status="live";
+    else if(receiving)status=healthy.some(row=>recent(row.last_packet_ms))?"receiving":"degraded";
     else status="quiet";
   }else if(legacyHeartbeat!==null&&now-legacyHeartbeat<=HEALTH_STALE_MS)status="unverified";
   else if(lastCollectorAt===null&&legacyHeartbeat===null)status="waiting";
   return {status,collectorConnected:active.length>0,channelJoined:joined.length>0,
-    receivingMessages:receiving,ingestionOperational:operational,lastCollectorAt,
+    receivingMessages:receiving,ingestionOperational:operational,activeCollectors:active.length,healthyCollectors:healthy.length,lastCollectorAt,
     lastMessageReceivedAt:latest("last_packet_ms"),lastMessageUploadAt};
 }
 
