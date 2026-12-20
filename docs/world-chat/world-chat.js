@@ -17,16 +17,16 @@ const guildToggle=byId("chat-show-guilds");guildToggle.checked=showGuilds;docume
 guildToggle.addEventListener("change",()=>{showGuilds=guildToggle.checked;document.body.classList.toggle("hide-chat-guilds",!showGuilds);try{localStorage.setItem("octobot-chat-guilds",showGuilds?"show":"hide");}catch{}});
 function node(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
 const feedStatus={
-  live:"Live · receiving and storing World chat",
+  live:"Collector is live",
   receiving:"Receiving World chat · awaiting message upload",
-  quiet:"World channel joined · no recent activity",
+  quiet:"Collector is live",
   joining:"Collector connected · waiting for World channel",
   degraded:"Degraded · check channel membership or upload",
   unverified:"Heartbeat received · chat delivery unverified",
   disconnected:"World Chat collector disconnected",
   waiting:"Waiting for World Chat collector"
 };
-function status(state,text){const e=byId("feed-state");e.dataset.state=state;e.textContent=text;}
+function status(state,text){const e=byId("feed-state");e.dataset.state=state;e.textContent=text;e.title=state==="quiet"?"World channel joined · no recent activity":state==="live"?"Receiving and storing World chat":text;}
 function empty(parent,message){parent.replaceChildren(node("div","chat-empty",message));}
 let focusedPlayer="",knownPlayers=new Set();
 const knownClasses=new Map();

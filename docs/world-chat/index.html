@@ -1,10 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OctoBot · World Chat</title><meta name="description" content="Public world chat, staff announcements, dungeon recruitment and player trade listings.">
-<meta property="og:title" content="OctoBot — World Chat (Alpha)"><meta property="og:description" content="Live World chat, staff messages, LFG and player trade.">
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../themes.css?v=20261201-eq1"><script src="../theme.js?v=20261201-eq1"></script><script src="../storage-migrate.js?v=20261201-eq1" defer></script><link rel="stylesheet" href="../site-theme.css?v=20261201-ui3"><link rel="stylesheet" href="world-chat.css?v=20261219-pvp-faction-chat">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OctoBot">
+<meta property="og:title" content="OctoBot — World Chat">
+<meta property="og:description" content="Public World Chat, staff announcements, recruitment and player trade across PvE, PvP factions and Hardcore.">
+<meta property="og:url" content="https://equadis.dev/octobot/world-chat/">
+<meta property="og:image" content="https://wow.zamimg.com/images/wow/icons/large/ui_chat.jpg">
+<meta property="og:image:secure_url" content="https://wow.zamimg.com/images/wow/icons/large/ui_chat.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="World Chat icon">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wow.zamimg.com/images/wow/icons/large/ui_chat.jpg">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../themes.css?v=20261201-eq1"><script src="../theme.js?v=20261201-eq1"></script><script src="../storage-migrate.js?v=20261201-eq1" defer></script><link rel="stylesheet" href="../site-theme.css?v=20261201-ui3"><link rel="stylesheet" href="world-chat.css?v=20261220-live-status">
 <script src="../icon-fallback.js?v=1"></script><script src="../site-tooltips.js?v=20261116-tips1" defer></script><script src="../viewer-presence.js?v=20261113-live" defer></script>
-<script src="world-chat.js?v=20261204-chat-health" type="module"></script></head><body><main>
+<script src="world-chat.js?v=20261220-live-status" type="module"></script></head><body><main>
 <header class="site-header"><div class="site-identity"><a class="site-home" href="../" aria-label="OctoBot home"><img class="site-logo" src="../favicon.png" width="48" height="48" alt=""></a><div><div class="brand">OCTOBOT</div><h1>World Chat</h1></div></div>
 <div class="header-status"><a class="header-link" href="https://discord.gg/QtdNpKnU72" target="_blank" rel="noopener noreferrer" aria-label="Join the OctoWoW Discord" data-tip="Join the Discord"><span class="header-icon" style="-webkit-mask:url(../img/discord.png?v=1) center/contain no-repeat;mask:url(../img/discord.png?v=1) center/contain no-repeat" aria-hidden="true"></span></a><a class="header-link" href="https://ko-fi.com/equadis" target="_blank" rel="noopener noreferrer" aria-label="Support OctoBot with a donation" data-tip="Buy me a coffee"><span class="header-icon" style="-webkit-mask:url(../img/coffee.png?v=1) center/contain no-repeat;mask:url(../img/coffee.png?v=1) center/contain no-repeat" aria-hidden="true"></span></a><span class="viewers" id="viewer-status" role="status"><i class="viewer-dot" aria-hidden="true"></i><span id="viewer-count">–</span><span class="sr-only"> active viewers across the dashboard</span></span></div></header>
 <nav class="page-nav" aria-label="Dashboard pages" data-current="world-chat"></nav><script src="../site-nav.js?v=20261120-tabs"></script>
@@ -71,5 +81,5 @@
   for(const group of new Set(panels.map(p=>p.group)))apply(group,saved[group]!==false);
 })();
 </script>
-<p class="chat-muted">Public World chat and server death announcements. Chat history is retained for seven days. Search matches messages, player and guild names. Listings expire five minutes after their last message; repeated recruitment for the same dungeon refreshes the listing. Trade listings are player advertisements, not verified auctions. staff messages are identified by the server chat flag. Alpha: coverage and classification may be incomplete.</p>
+<p class="chat-muted">Public World chat and server death announcements. Chat history is retained for seven days. Search matches messages, player and guild names. Listings expire five minutes after their last message; repeated recruitment for the same dungeon refreshes the listing. Trade listings are player advertisements, not verified auctions. Staff messages are identified by the server chat flag. Coverage and classification may be incomplete.</p>
 <footer><span>Times shown in UTC</span><span>Community tools for OctoWoW</span></footer></main></body></html>
