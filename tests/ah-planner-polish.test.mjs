@@ -133,7 +133,7 @@ test('character names are optional, trimmed, cleaned and limited to 24 character
 /* ---------- scan status, last scan, collector ---------- */
 test('the scan status shows elapsed scanning time or the latest completed scan',()=>{
   const done='2026-11-01T10:00:00.000Z',t=Date.parse(done),sec=n=>t+n*1000;
-  assert.deepEqual(scanStatus({completedAt:done},sec(0)),{text:'Last scan · just now',className:'ah-time-yellow'});
+  assert.deepEqual(scanStatus({completedAt:done},sec(0)),{text:'Last scan · just now',className:'ah-time-green'});
   assert.equal(scanStatus({completedAt:done},sec(60)).text,'Last scan · 1m ago');
   const start='2026-11-01T10:05:00.000Z',s0=Date.parse(start);
   assert.deepEqual(scanStatus({completedAt:done,scanning:true,startedAt:start},s0+192000),{text:'Scanning · 3m 12s',className:'ah-time-green'});
@@ -141,12 +141,12 @@ test('the scan status shows elapsed scanning time or the latest completed scan',
   assert.equal(scanStatus({},t).text,'No completed scan');
 });
 
-test('the last complete scan is green under 1 hour, yellow under 24 hours, red thereafter',()=>{
+test('the last complete scan is green under 24 hours, yellow under 72 hours, red thereafter',()=>{
   const done='2026-11-01T00:00:00.000Z',t=Date.parse(done),H=3600000;
-  assert.equal(lastScanClass(done,t+H-1),'ah-time-green');
-  assert.equal(lastScanClass(done,t+H),'ah-time-yellow');
-  assert.equal(lastScanClass(done,t+24*H-1),'ah-time-yellow');
-  assert.equal(lastScanClass(done,t+24*H),'ah-time-red');
+  assert.equal(lastScanClass(done,t+24*H-1),'ah-time-green');
+  assert.equal(lastScanClass(done,t+24*H),'ah-time-yellow');
+  assert.equal(lastScanClass(done,t+72*H-1),'ah-time-yellow');
+  assert.equal(lastScanClass(done,t+72*H),'ah-time-red');
   assert.equal(lastScanClass(null),null);
   assert.equal(lastScanClass('garbage'),null);
   assert.equal(lastScanClass(done,t-5000),'ah-time-green');
