@@ -5,7 +5,7 @@ import {BACKGROUNDS,findBackground} from './backgrounds.mjs';
 import {scheduleScrollingNames} from '../scrolling-names.mjs?v=20261130-ui2';
 import {wireDialogs} from '../dialogs.mjs?v=1';
 import {sanitiseShared,addShared,removeShared,sharedAgo} from './shared.mjs?v=1';
-import {visibleOptions,relabelOptions,lookPairs,stepLook,selectedChoice,choiceLabel} from './customization.mjs?v=20261122-states1';
+import {visibleOptions,relabelOptions,lookPairs,stepLook,selectedChoice,choiceLabel} from './customization.mjs?v=20261220-dyes1';
 import {parseCatalogue,resolveSkin,skinsForBody,variantFor} from './skins.mjs?v=20261130-ui2';
 import {stateKey,parseStates,stateNote,infoKind,NOTES} from './appearance.mjs?v=20261122-states1';
 import {SLOTS,RACES,emptyOutfit,normalise,equip,exportTmog,importTmog,encode,decode,viewerSlot,filterItems,buildNameIndex,sameNameItems,buildIconIndex,sameIconItems} from './state.mjs?v=20261116-races1';
@@ -500,7 +500,7 @@ function openChoiceMenu(option,row,pill){
  const current=selectedChoice(option,outfit.look);
  option.choices.forEach((choice,index)=>{
   const item=document.createElement('button');item.type='button';item.className='look-choice'+(choice.id===current.id?' selected':'');item.setAttribute('role','option');item.setAttribute('aria-selected',String(choice.id===current.id));
-  item.textContent=String(index+1);if(choice.name)item.title=choice.name;
+  item.textContent=choice.name?`${index+1} · ${choice.name}`:String(index+1);if(choice.name){item.title=choice.name;menu.classList.add('look-skin-menu');}
   const preview=()=>pushAppearance({...outfit.look,[option.id]:choice.id}); // only while hovered or focused
   item.addEventListener('pointerenter',preview);item.addEventListener('focus',preview);
   item.onclick=()=>{closeLookMenu({revert:false});changeLook({...outfit.look,[option.id]:choice.id});};
@@ -521,8 +521,8 @@ function renderLook(){
   row.className='look-option';pill.className='look-pill';
   name.className='look-name';name.textContent=option.name;
   const index=option.choices.indexOf(selectedChoice(option,outfit.look));
-  value.className='look-value';value.textContent=String(index+1);
-  main.type='button';main.className='look-main';main.setAttribute('aria-haspopup','listbox');main.setAttribute('aria-label',`${option.name}, option ${index+1}. Open the list`);main.append(name,value);
+  value.className='look-value';value.textContent=String(index+1);const chosen=option.choices[index].name;if(chosen)main.title=chosen;
+  main.type='button';main.className='look-main';main.setAttribute('aria-haspopup','listbox');main.setAttribute('aria-label',`${option.name}, option ${index+1}${chosen?`, ${chosen}`:''}. Open the list`);main.append(name,value);
   main.onclick=()=>{if(openLookMenu&&openLookMenu.pill===pill)closeLookMenu();else openChoiceMenu(option,row,pill);};
   const arrow=(label,delta,text)=>{const button=document.createElement('button');button.type='button';button.className='look-arrow';button.textContent=text;button.setAttribute('aria-label',`${label} ${option.name}`);button.onclick=()=>{closeLookMenu({revert:false});changeLook(stepLook(lookOptions,outfit.look,option.id,delta));};return button;};
   pill.append(arrow('Previous',-1,'‹'),main,arrow('Next',1,'›'));row.append(pill);box.append(row);

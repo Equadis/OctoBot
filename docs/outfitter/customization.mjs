@@ -67,9 +67,23 @@ export function stepLook(options, look, optionId, delta) {
  * Character model ids are race * 2 - 1 + gender (Goblin 17 male and 18 female, High Elf 19 male and 20 female).
  */
 const FACIAL_HAIR_LABELS = { 17: 'Features', 18: 'Features', 20: 'Earrings' };
+// The hair dyes the game sells, in hair colour order. The client names no colour, so this follows the dye vendor's list, checked by eye against the
+// hair textures; it has not been confirmed by dyeing a character. Only the Undead names (male 9, female 10) are known.
+const UNDEAD_DYES = ['Grave Moss', 'Funereal Rose', 'Plagueland Mud Brown', 'Maggotetic Attraction', 'Ashes to Ashes', 'Banshee Blue',
+  'Putrefaction', 'Cyanosis', 'Livor Mortis', 'Shroud Black', 'Ash Black'];
+const HAIR_COLOR_NAMES = { 9: UNDEAD_DYES, 10: UNDEAD_DYES };
+
 export function relabelOptions(options, chrModelId) {
   const label = FACIAL_HAIR_LABELS[chrModelId];
-  return label ? options.map(option => (option.name === 'Facial Hair' ? { ...option, name: label } : option)) : options;
+  const colours = HAIR_COLOR_NAMES[chrModelId];
+  return options.map(option => {
+    if (label && option.name === 'Facial Hair') return { ...option, name: label };
+    // Named only when the count matches, so a model set with other colours (the library's ten) is left as numbers.
+    if (colours && option.name === 'Hair Color' && option.choices.length === colours.length) {
+      return { ...option, choices: option.choices.map((choice, index) => ({ ...choice, name: colours[index] })) };
+    }
+    return option;
+  });
 }
 
 /** Position text such as "3 / 12", or the choice name when the library provides one. */

@@ -1,3 +1,4 @@
+import {relabelOptions as dyeLabels} from '../docs/outfitter/customization.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {sanitiseLook,visibleOptions,selectedChoice,lookPairs,stepLook,choiceLabel} from '../docs/outfitter/customization.mjs';
@@ -48,4 +49,11 @@ test('appearance travels with saved and shared outfits; older outfits and Tmog c
   assert.deepEqual(normalise({race:2,gender:0,gear:{}}).look,{}); // an outfit saved before appearance existed
   assert.equal(exportTmog(outfit),'T.O.L.1:16908;');              // Tmog codes only carry equipment
   assert.deepEqual(importTmog('T.O.L.1:16908;').look,{});
+});
+
+test('Undead hair colours carry the dye names, and only when all eleven are there',()=>{
+ const hair=count=>[{id:1,name:'Hair Color',choices:Array.from({length:count},(_,i)=>({id:i+1,name:'',order:i}))}];
+ for(const id of [9,10])assert.deepEqual(dyeLabels(hair(11),id)[0].choices.map(c=>c.name).filter((_,i)=>i===0||i===10),['Grave Moss','Ash Black']);
+ assert.equal(dyeLabels(hair(10),9)[0].choices[0].name,'');
+ assert.equal(dyeLabels(hair(11),1)[0].choices[0].name,'');
 });
