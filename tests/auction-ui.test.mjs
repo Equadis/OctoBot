@@ -172,25 +172,25 @@ test('remaining time is an estimate and says so when unknown',()=>{
   assert.equal(left(null,seen,t0),'Uncertain');assert.equal(left(1000,'garbage',t0),'Uncertain');
 });
 
-test('Auction House scan colours follow the one-hour and 24-hour thresholds',()=>{
+test('Auction House scan colours follow the 24-hour and three-day thresholds',()=>{
   const now=Date.parse('2026-11-16T20:00:00Z'),before=hours=>new Date(now-hours*3600000).toISOString();
-  assert.equal(lastScanClass(before(0.99),now),'ah-time-green');
-  assert.equal(lastScanClass(before(1),now),'ah-time-yellow');
-  assert.equal(lastScanClass(before(23.99),now),'ah-time-yellow');
-  assert.equal(lastScanClass(before(24),now),'ah-time-red');
+  assert.equal(lastScanClass(before(23.99),now),'ah-time-green');
+  assert.equal(lastScanClass(before(24),now),'ah-time-yellow');
+  assert.equal(lastScanClass(before(71.99),now),'ah-time-yellow');
+  assert.equal(lastScanClass(before(72),now),'ah-time-red');
   assert.equal(lastScanClass(null,now),null);
   assert.deepEqual(scanStatus({scanning:true,startedAt:before(0.5),completedAt:before(30)},now),
     {text:'Scanning · 30m 00s',className:'ah-time-green'});
   assert.deepEqual(scanStatus({scanning:true,completedAt:before(30)},now),
     {text:'Scanning',className:'ah-time-green'});
   assert.deepEqual(scanStatus({scanning:false,completedAt:before(25)},now),
-    {text:'Last scan · 1d 1h ago',className:'ah-time-red'});
+    {text:'Last scan · 1d 1h ago',className:'ah-time-yellow'});
   assert.deepEqual(scanStatus({scanning:false,completedAt:before(2)},now),
-    {text:'Last scan · 2h ago',className:'ah-time-yellow'});
+    {text:'Last scan · 2h ago',className:'ah-time-green'});
   assert.deepEqual(scanStatus({scanning:false,completedAt:null},now),
     {text:'No completed scan',className:'ah-time-yellow'});
   assert.deepEqual(scanStatus({scanning:true,collectorStatus:'STALE',completedAt:before(2)},now),
-    {text:'Last scan · 2h ago',className:'ah-time-yellow'},'stale upload must not be shown as scanning');
+    {text:'Last scan · 2h ago',className:'ah-time-green'},'stale upload must not be shown as scanning');
   assert.equal(scanAge(before(0.001),now),'just now');
   assert.equal(scanAge(before(0.5),now),'30m ago');
   assert.equal(scanAge(before(1.5),now),'1h 30m ago');
