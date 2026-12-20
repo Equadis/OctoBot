@@ -66,6 +66,16 @@ describe("auction session", () => {
     expect(world.auctionHello).toHaveBeenCalledWith(FITCH.guid);
     session.stop();
   });
+  it("drains NPCs from crowded pre-ready create packets without more world updates",async()=>{
+    vi.useFakeTimers({now:Math.ceil(Date.now()/HOUR)*HOUR+60_000});
+    const world={isReady:false,selfGuid:1n,queryCreature:vi.fn(),auctionHello:vi.fn()};
+    const env={AUCTION_COLLECTOR_ENABLED:"true",AUCTION_RULES_APPROVED:"true",AUCTION_PUSH_TOKEN:"token"};
+    const session=createAuctionSession({account:{account:"PBPVPAHH",realmName:"Y\'Shaarj"},env,getWorld:()=>world as never,log:{debug:vi.fn(),info:vi.fn(),warn:vi.fn(),error:vi.fn()} as never});
+    const units=Array.from({length:26},(_,i)=>({entry:i+1,guid:BigInt(i+1)}));
+    session.handlers.onWorldObjects?.({units,ownerChanges:[]} as never);
+    expect(world.queryCreature).not.toHaveBeenCalled();world.isReady=true;session.start();
+    await vi.advanceTimersByTimeAsync(6000);expect(world.queryCreature).toHaveBeenCalledTimes(26);expect(world.queryCreature).toHaveBeenCalledWith(26,26n);session.stop();
+  });
   it("uses explicit late slots for one-shot jobs and permits another fresh session after failure",async()=>{
     const slot=Math.ceil(Date.now()/HOUR)*HOUR+30*HOUR;
     vi.useFakeTimers({now:slot+60000});

@@ -257,6 +257,12 @@ export function createAuctionSession({account,log,getWorld,env=process.env,job:f
     log.info("Auction live traversal completed: "+cursor.retrieved+" rows, "+listings.size+" unique IDs, "+cursor.page+" pages");jobDone(true);
    }catch(error){await recordFailure(scanId,error);}
  };
+ // A single login update may contain more NPCs than the per-packet query cap.
+ // Drain the known visible entries gradually, including pre-ready create packets.
+ const discover=()=>{
+  const w=getWorld();if(finished||!w?.isReady||auctioneerGuid!==null)return;
+  for(const entry of watchers.take(knownGuids.keys(),5)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
+ };
  const attempt=()=>{
   const now=Date.now();
   // A continuous PvP session maintains its NPC watch even outside the daily job.
@@ -273,7 +279,7 @@ export function createAuctionSession({account,log,getWorld,env=process.env,job:f
   const slot=job?job.slot:utcScanSlot(now);
   if(finished||busy||slot===null||(job?jobStarted||now>=slot+AUCTION_SCAN_DURATION_MS:slot<=(lastAttemptedSlot.get(account.account)??-1))||!getWorld()?.isReady)return;
   if(!auctioneerGuid){
-   if(nextJob&&now-jobReadyAt>=90000){jobDone(false,"Auctioneer not in view after 90 seconds");return;}
+   if(nextJob&&now-jobReadyAt>=90000){jobDone(false,"Auctioneer not in view after 90 seconds ("+knownGuids.size+" visible entries, "+watchers.asked+" queried)");return;}
    if(missedSlot!==slot){missedSlot=slot;log.warn("Auction slot waiting: "+auctioneer+" is not in view");}
    return;
   }
@@ -299,17 +305,16 @@ export function createAuctionSession({account,log,getWorld,env=process.env,job:f
  };
 
  return {
-  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for "+auctioneer);ticker=setInterval(attempt,1000);ticker.unref?.();},
+  start(){if(finished||ticker)return;log.info("AH enabled on "+account.account+" connection; waiting for "+auctioneer);ticker=setInterval(()=>{discover();attempt();},1000);ticker.unref?.();},
   stop,abort,
   handlers:{
-   onWorldObjects(raw){if(finished||!getWorld()?.isReady)return;const w=current();const objects=parseUpdateObject(raw,w.selfGuid??undefined);
+   onWorldObjects(raw){const w=getWorld();if(finished||!w)return;const objects=parseUpdateObject(raw,w.selfGuid??undefined);
     for(const unit of objects.units)knownGuids.set(unit.entry,unit.guid);
     for(const change of objects.ownerChanges)if(change.kind==="out-of-range"){if(auctioneerGuid===change.guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===change.guid)knownGuids.delete(entry);}
     const returned=auctioneerGuid===null?objects.units.find(unit=>unit.entry===auctioneerEntry):undefined;
     if(returned){auctioneerGuid=returned.guid;log.info(auctioneer+" is back in view");}
-    for(const entry of watchers.take(objects.units.map(u=>u.entry),15)){const guid=knownGuids.get(entry);if(guid!==undefined)w.queryCreature(entry,guid);}
    },
-   onCreatureName(entry,name){if(finished||name!==auctioneer)return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info(auctioneer+" discovered");attempt();},
+   onCreatureName(entry,name){if(finished||!name)return;if(/^auctioneer\b/i.test(name))log.info("Nearby auctioneer: "+name+" (entry "+entry+")");if(name.trim().toLowerCase()!==auctioneer.toLowerCase())return;const guid=knownGuids.get(entry);if(guid===undefined)return;auctioneerGuid=guid;auctioneerEntry=entry;log.info(auctioneer+" discovered");attempt();},
    onObjectDestroyed(guid){if(auctioneerGuid===guid)auctioneerGuid=null;for(const [entry,value] of knownGuids)if(value===guid)knownGuids.delete(entry);},
    onAuctionHello(hello){if(!pendingHello||!claim||finished)return;clearTimeout(pendingHello);pendingHello=null;
     const scan=claim;claim=null;
