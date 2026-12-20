@@ -108,12 +108,12 @@ export function scanStatus({completedAt=null,scanning=false,startedAt=null,colle
   if(age===null)return {text:'No completed scan',className:'ah-time-yellow'};
   return {text:'Last scan · '+age,className:lastScanClass(completedAt,now)};
 }
-/** Last complete scan: green under 1 hour, yellow from 1 to under 24 hours, red thereafter. */
+/** Last complete scan: green under 24 hours, yellow from 24 to under 72 hours, red thereafter. */
 export function lastScanClass(completedAt,now=Date.now()){
   const done=Date.parse(completedAt||'');
   if(!Number.isFinite(done))return null;
   const hours=Math.max(0,now-done)/3600000;
-  return hours<1?'ah-time-green':hours<24?'ah-time-yellow':'ah-time-red';
+  return hours<24?'ah-time-green':hours<72?'ah-time-yellow':'ah-time-red';
 }
 
 /** Share of auction item variants with verified catalogue metadata (not share of all WoW items). */
