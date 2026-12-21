@@ -51,6 +51,8 @@ if(snapshotMode){
  if(verified[0]?.results?.length!==2)throw Error("Seller schema not verified");
  console.log("Both realm seller caches exist.");
 }
+// PegTracker tables: additive and idempotent.
+await query(await readFile(new URL("migrations/0016_peg_tracker.sql",folder),"utf8"));
 // Inherit every existing binding by name. Strict mode rejects missing inheritance.
 const metadata={main_module:"cloudflare/octometrics/worker.mjs",compatibility_date:settings.compatibility_date,compatibility_flags:settings.compatibility_flags??[],bindings:settings.bindings.map(b=>({type:"inherit",name:b.name})),annotations:{"workers/message":"OctoBot "+(process.env.GITHUB_SHA??"manual").slice(0,12)}};
 // Explicit first rollout: preserve the existing realm list, add only the two requested PvP markets,

@@ -1,5 +1,5 @@
 import { PacketReader, PacketWriter } from "../net/byte-buffer.js";
-import { ChatType, LANG_UNIVERSAL } from "./opcodes.js";
+import { ChatType, FriendsResult, LANG_UNIVERSAL } from "./opcodes.js";
 
 /**
  * Chat wire codecs for the whisper command interface.
@@ -148,6 +148,10 @@ export interface FriendStatus {
   /** The resolved player guid; needed to remove this friend (CMSG_DEL_FRIEND takes a guid). 0n if
    *  the body was too short to carry one (the result was an error with no guid, or a malformed body). */
   readonly guid: bigint;
+  /** Zone, level and class — present only when the server reports the player online. */
+  readonly areaId?: number;
+  readonly level?: number;
+  readonly classId?: number;
 }
 
 /**
@@ -159,7 +163,10 @@ export function parseFriendStatus(body: Buffer): FriendStatus {
   const reader = new PacketReader(body);
   const result = reader.remaining >= 1 ? reader.u8() : -1;
   const guid = reader.remaining >= 8 ? reader.u64LE() : 0n;
-  return { result, guid };
+  const online = result === FriendsResult.Online || result === FriendsResult.AddedOnline;
+  if (!online || reader.remaining < 13) return { result, guid };
+  reader.u8(); // online / AFK / DND
+  return { result, guid, areaId: reader.u32LE(), level: reader.u32LE(), classId: reader.u32LE() };
 }
 
 /** The number of friends in an SMSG_FRIEND_LIST — the count is its first byte. */
@@ -170,6 +177,9 @@ export function parseFriendListCount(body: Buffer): number {
 export interface FriendListEntry {
   readonly guid: bigint;
   readonly online: boolean;
+  readonly areaId?: number;
+  readonly level?: number;
+  readonly classId?: number;
 }
 
 /**
@@ -193,9 +203,8 @@ export function parseFriendList(body: Buffer): { count: number; friends: FriendL
         friends.push({ guid, online });
         break;
       }
-      reader.u32LE(); // area
-      reader.u32LE(); // level
-      reader.u32LE(); // class
+      friends.push({ guid, online, areaId: reader.u32LE(), level: reader.u32LE(), classId: reader.u32LE() });
+      continue;
     }
     friends.push({ guid, online });
   }
