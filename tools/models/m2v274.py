@@ -93,6 +93,12 @@ def write_track(blob, track, seqs, kind):
     return struct.pack('<HhIIII', track['interpolation'], track['global_sequence'], len(t_entries), t_off, len(v_entries), v_off)
 
 
+def batch_shader(blend, textures):
+    """The shader id of a batch. The viewer reads the texture's alpha only with 16, so every material that is not opaque needs it, alpha-key (hair)
+    included. Two-texture batches are left at 0: their ids vary (0x8001 and others) and the right one is not established."""
+    return 16 if blend >= 1 and textures <= 1 else 0
+
+
 def write_skin(m):
     view, verts = m.view(), m.vertices()
     if len(view['triangles']) >= 65536:
@@ -117,12 +123,9 @@ def write_skin(m):
     for t in view['texture_units']:
         # old fields: flags, shading, submesh, submesh2, colour, render flags, unit, mode, texture, unit2, transparency, uv animation
         # new fields: flags, priority, shader, submesh, geoset, colour, material, layer, texture count, texture, coord, weight, transform
-        # The shader id picks how the batch is drawn. Blizzard's own files give a single-texture batch whose material is blended (alpha, additive, modulate)
-        # shader 16 and an opaque or alpha-key one shader 0 (measured over 700 Zam item models: blend 2, 4, 5 and 6 are all 16, blend 0 is 0). With 0 for everything, glows,
-        # flames and glass drew as opaque black squares (the Archaeologist's Lantern). Two-texture batches (mode 2) are left at 0: their ids vary (0x8001 and others)
-        # and the right one is not established.
+        # With 0 for blended materials, glows, flames and glass drew as opaque black squares (the Archaeologist's Lantern).
         blend = blends[t['render_flags']] if t['render_flags'] < len(blends) else 0
-        shader = 16 if blend >= 2 and t['mode'] <= 1 else 0
+        shader = batch_shader(blend, t['mode'])
         batches.append((t['flags'] & 0xFF, 0, shader, t['submesh'], t['submesh2'], 65535 if t['color'] < 0 else t['color'], t['render_flags'], t['texture_unit'],
                         max(1, t['mode']), t['texture'], t['texture_unit2'], t['transparency'], 0))
     bat_n, bat_o = pair(blob, batches, '<BbHHHHHHHHHHH')

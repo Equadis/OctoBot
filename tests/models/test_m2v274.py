@@ -59,7 +59,7 @@ class BlendedBatchesGetAShader(unittest.TestCase):
         skin = files['skin/9841301.skin']
         count, offset = struct.unpack_from('<II', skin, 0x24)
         shaders = [struct.unpack_from('<BbHHHHHHHHHHH', skin, offset + 24 * k)[2] for k in range(count)]
-        self.assertEqual(sorted(shaders), [0, 0, 16, 16])   # two opaque or alpha-key batches, two additive ones
+        self.assertEqual(sorted(shaders), [0, 16, 16, 16])   # one opaque batch; one alpha-key and two additive ones
 
 
 if __name__ == '__main__':
