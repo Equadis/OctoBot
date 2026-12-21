@@ -1,9 +1,9 @@
 /** Watches one consenting character on this collector's friend list and reports changes to OctoMetrics. */
 const CONFIRM_MS=5*60_000;
-const RESULT={online:2,offline:3,removed:5,addedOnline:6,addedOffline:7,already:8,enemy:10};
+const RESULT={online:2,offline:3,removed:5,addedOnline:6,addedOffline:7,already:8};
 
 export function createPegTracker({character,account,url,token,log,fetchImpl=fetch,now=Date.now}){
- let world=null,guid=null,sent=null,sentAt=0,flushing=false,refused=false;
+ let world=null,guid=null,sent=null,sentAt=0,flushing=false,answered=null;
  const queue=[];
  async function flush(){
   if(flushing)return;
@@ -40,7 +40,8 @@ export function createPegTracker({character,account,url,token,log,fetchImpl=fetc
   },
   status(status){
    const {result}=status;
-   if(result===RESULT.enemy&&!refused){refused=true;log.warn("PegTracker: "+character+" is not on this bot's faction");}
+   // Until the name resolves, say once what the server answers: 4 not found, 10 other faction.
+   if(guid===null&&result!==answered){answered=result;log.info("PegTracker: "+character+" add answered "+result);}
    // These only follow our own add of the one name we track, or name its guid.
    if(result===RESULT.addedOnline||result===RESULT.addedOffline||result===RESULT.already){
     guid=status.guid;
