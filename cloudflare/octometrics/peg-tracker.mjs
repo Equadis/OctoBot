@@ -1,5 +1,5 @@
 /** PegTracker: location history of two characters who agreed to be tracked, as reported by the PvP collectors' friend lists. */
-const TRACKED={Orkpegger:{account:"OBPVPSW",faction:"alliance"},Elfpegger:{account:"PBPVPAHH",faction:"horde"}};
+const TRACKED={Orkpeger:{account:"OBPVPSW",faction:"alliance"},Elfpegger:{account:"PBPVPAHH",faction:"horde"}};
 /** The collectors confirm an unchanged state every 5 minutes; a longer silence means nobody was watching. */
 const GAP_MS=11*60_000;
 const ROW_LIMIT=2000;
