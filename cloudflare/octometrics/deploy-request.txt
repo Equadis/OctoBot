@@ -3,3 +3,5 @@ Production deployment retry: verify updated Cloudflare API token permissions and
 2026-12-20: deploy redundant World Chat collector health fix (no schema or configuration changes).
 
 2026-12-20: deploy the World Chat duplicate-window fix (no schema or configuration changes).
+
+2026-12-21: deploy PegTracker routes and additive tables (migration 0016).

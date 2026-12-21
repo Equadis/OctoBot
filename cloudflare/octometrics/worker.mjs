@@ -2,6 +2,7 @@ import {hardcoreDeathAnnouncement} from "../../services/world-buff-tracker/colle
 import {handleRaidRoute,pruneRaidState} from "./raid-state.mjs";
 import {auctionRoute,auctionCleanup} from "./auction.mjs";
 import {worldChatRoute,worldChatCleanup} from "./world-chat.mjs";
+import {pegRoute} from "./peg-tracker.mjs";
 /** Standalone Cloudflare Worker for OctoMetrics, not a replacement for the existing OctoBot Worker.
  *  Ingest, validation, CORS and retention are unchanged from the deployed version. /api/summary keeps every
  *  existing field and adds per-head (Onyxia / Nefarian) raid intelligence: see raid-intel.mjs. */
@@ -210,6 +211,8 @@ const handler={
       if(request.headers.get("authorization")!==`Bearer ${env.METRICS_PUSH_TOKEN}`)return json({error:"unauthorised"},401,request);
       return handleRaidRoute(request,url,env,(body,status)=>json(body,status,request));
     }
+    const peg=await pegRoute(request,url,env,(body,status)=>json(body,status,request));
+    if(peg)return peg;
     const chat=await worldChatRoute(request,{...env,DB:env.WORLD_CHAT_DB??env.DB});
     if(chat)return chat;
     const auction=await auctionRoute(request,{...env,DB:env.AUCTION_DB??env.DB});
