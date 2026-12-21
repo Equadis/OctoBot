@@ -15,7 +15,7 @@ async function harness(){
   return pegRoute(request,url,env,(b,status=200)=>({status,body:b}));
  };
  const start=Date.now()-3000_000;
- const see=(minutes,online,area)=>call("/api/peg/observe",{character:"Elfpegger",account:"OBPVPSW",at:new Date(start+minutes*60_000).toISOString(),online,area,level:10,classId:4});
+ const see=(minutes,online,area)=>call("/api/peg/observe",{character:"Elfpegger",account:"PBPVPAHH",at:new Date(start+minutes*60_000).toISOString(),online,area,level:10,classId:4});
  return {call,see,start,rows:async(query="")=>(await call("/api/peg/history"+query)).body.history.reverse()};
 }
 const minutes=(h,iso)=>iso&&(Date.parse(iso)-h.start)/60_000;
@@ -37,6 +37,6 @@ test("unobserved time is never counted, and late reports are ignored",async()=>{
 test("rejects bad writers and unknown names",async()=>{
  const h=await harness();
  assert.equal((await h.call("/api/peg/observe",{},"wrong")).status,401);
- assert.equal((await h.call("/api/peg/observe",{character:"Someone",account:"OBPVPSW",at:new Date().toISOString(),online:true,area:1,level:1,classId:1})).status,400);
+ assert.equal((await h.call("/api/peg/observe",{character:"Someone",account:"PBPVPAHH",at:new Date().toISOString(),online:true,area:1,level:1,classId:1})).status,400);
  assert.equal((await h.call("/api/peg/history?character=Someone")).status,400);
 });

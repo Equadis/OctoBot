@@ -5,8 +5,8 @@ export const PROFILES=Object.freeze({
  OBPVEDMFA:{account:"OBPVEDMFA",realmName:"N'Zoth",role:"dmfa",dmf:"elwynn",info:{period:20,offset:0},chat:{period:5,offset:1,guildOffset:17}},
  OBPVEDMFH:{account:"OBPVEDMFH",realmName:"N'Zoth",role:"dmfh",dmf:"mulgore",info:{period:20,offset:10},chat:{period:5,offset:3,guildOffset:47}},
  OBPVEAH:{account:"OBPVEAH",realmName:"N'Zoth",role:"ah",auction:true,info:{period:10,offset:2}},
- OBPVPSW:{account:"OBPVPSW",realmName:"Y'Shaarj",role:"sw",peg:"Elfpegger",auction:true,info:{period:10,offset:4},optionalChat:{period:20,offset:5,guildOffset:27}},
- OBPVPAHH:{account:"PBPVPAHH",realmName:"Y'Shaarj",role:"ah",peg:"Orkpegger",auction:true,optionalChat:{period:20,offset:15,guildOffset:7}},
+ OBPVPSW:{account:"OBPVPSW",realmName:"Y'Shaarj",role:"sw",peg:"Orkpegger",auction:true,info:{period:10,offset:4},optionalChat:{period:20,offset:5,guildOffset:27}},
+ OBPVPAHH:{account:"PBPVPAHH",realmName:"Y'Shaarj",role:"ah",peg:"Elfpegger",auction:true,optionalChat:{period:20,offset:15,guildOffset:7}},
  OVHCSW:{account:"OBHCSW",realmName:"C'Thun",role:"sw",info:{period:10,offset:9},optionalChat:{period:10,offset:7,guildOffset:37}}
 });
 export function getProfile(env=process.env){
