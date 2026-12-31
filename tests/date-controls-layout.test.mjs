@@ -30,6 +30,4 @@ test('date fields align with Apply; Jump and Apply have independent compact widt
   assert.match(theme,/\.date-actions button\{width:auto;white-space:nowrap\}/);
   assert.doesNotMatch(theme,/\.date-actions button\{width:100%/);
   assert.match(theme,/\.date-actions \.jump-to-present\{font-size:11px;line-height:15px;padding:5px 9px\}/);
-  assert.match(theme,/\.dates input\[type="date"\]\{border-radius:4px\}/);
-  assert.match(theme,/\.controls button\{border-radius:4px\}/);
 });

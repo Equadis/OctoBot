@@ -16,15 +16,29 @@ test('themes.css defines Bubbles (default), Dark and Light from the EqUpdater sk
   const css=read('themes.css');
   assert.match(css,/:root,\s*\r?\n:root\[data-theme="bubbles"\]/,'Bubbles is the default');
   for(const t of ['dark','light'])assert.match(css,new RegExp(`:root\\[data-theme="${t}"\\]`));
-  // skins/bubbles/theme.json: bg, dialog, panelBorder, text, textDim, accent, accentLight, danger, ok
-  for(const v of ['#06132d','#0a1f3d','#18385f','#eee9dc','#91a3bd','#c99a3d','#e4bd67','#d17a7a','#79bf73'])assert.ok(css.includes(v),v);
+  // skins/bubbles/theme.json (3.1): bg, dialog, panelBorder, text, textDim, accent, accentLight, danger, ok, buttonFace
+  for(const v of ['#06132d','#10478c','#3f6ea8','#f6f3ea','#b7cae6','#eec626','#f6db6a','#ff9d92','#7ce69a','#1f66bd'])assert.ok(css.includes(v),v);
   // skins/minimal-dark and minimal-light
-  for(const v of ['#121316','#1a1c20','#2c2f36','#7aa2f7','#eef0f3','#cfd3da','#2563c9','#1f2329'])assert.ok(css.includes(v),v);
+  for(const v of ['#121316','#1a1c20','#3a3f49','#7aa2f7','#eef0f3','#c3c9d3','#2563c9','#1f2329'])assert.ok(css.includes(v),v);
   // every theme defines the same set of tokens
   const blocks=[...css.matchAll(/(:root[^{]*)\{([^}]*)\}/g)].filter(m=>/data-theme/.test(m[1]));
   const names=b=>[...b[2].matchAll(/(--eq-[a-z-]+):/g)].map(m=>m[1]).sort().join();
   assert.equal(blocks.length,3);
   assert.equal(names(blocks[0]),names(blocks[1]));assert.equal(names(blocks[0]),names(blocks[2]));
+});
+
+test('Bubbles has the launcher ocean behind it, still for visitors who asked for less motion',()=>{
+  const css=read('themes.css');
+  assert.match(css,/html\[data-theme="bubbles"\] body::before\{[^}]*url\(theme\/ocean\.webp\)/);
+  assert.match(css,/prefers-reduced-motion:reduce\)\{html\[data-theme="bubbles"\] body::before\{(?![^}]*ocean\.webp)[^}]*ocean-still\.jpg/);
+  for(const f of ['theme/ocean.webp','theme/ocean-still.jpg'])assert.ok(existsSync(fileURLToPath(new URL(f,docs))),f);
+});
+
+test('every icon named in the pages and the navigation is defined in themes.css',()=>{
+  const css=read('themes.css'),used=new Set([...read('site-nav.js').matchAll(/glyph: '([a-z-]+)'/g)].map(m=>m[1]));
+  for(const p of pages)for(const m of read(p).matchAll(/data-glyph="([a-z-]+)"/g))used.add(m[1]);
+  assert.ok(used.size>=15,String(used.size));
+  for(const g of used)assert.ok(css.includes(`[data-glyph="${g}"]{--g:url("data:image/svg+xml,`),g);
 });
 
 test('every OctoBot page loads the shared tokens and the blocking theme script before site-theme.css',()=>{

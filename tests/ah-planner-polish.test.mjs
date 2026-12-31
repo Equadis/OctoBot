@@ -165,7 +165,7 @@ test('the Collector card is gone and the scan card is wired to the timers',()=>{
 
 test('Auction House yellow text is the site yellow (--gold), not its own shade',()=>{
   const css=read('auction-house/auction.css'),theme=read('site-theme.css');
-  assert.match(theme,/--gold:var\(--eq-accent-light\)/);
+  assert.match(theme,/--gold:var\(--eq-accent\)/);
   for(const rule of [/\.ah-kpi strong\{[^}]*color:var\(--gold\)/,/\.ah-stats dd\{[^}]*color:var\(--gold\)/,/\.ah-status\{color:var\(--gold\)/,/\.ah-expand\{color:var\(--gold\)/])
     assert.match(css,rule);
   for(const old of ['#e9d175','#d4c485'])assert.ok(!css.includes(old),'retired one-off yellow '+old);

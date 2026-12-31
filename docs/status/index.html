@@ -18,7 +18,7 @@
 <title>OctoBot · Server Status</title>
 <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
 <style>
-.reveal-lifespan{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:20px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:transparent;color:#71839a;z-index:2}.reveal-lifespan[hidden]{display:none}.reveal-lifespan:hover{color:#c3d4e6;background:transparent}.reveal-lifespan:focus-visible{outline:2px solid #74c6ef;outline-offset:1px}.reveal-lifespan span{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid currentColor}.reveal-lifespan[aria-expanded=true] span{transform:rotate(180deg)}
+.reveal-lifespan{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:20px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:var(--eq-r-tile);background:transparent;color:var(--eq-text-dim);z-index:2}.reveal-lifespan[hidden]{display:none}.reveal-lifespan:hover{color:#c3d4e6;background:transparent}.reveal-lifespan:focus-visible{outline:2px solid var(--eq-accent-light);outline-offset:1px}.reveal-lifespan span{width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid currentColor}.reveal-lifespan[aria-expanded=true] span{transform:rotate(180deg)}
 #timeline-lifespan-tooltip,#latency-lifespan-tooltip{top:50%;left:8px;transform:translateY(-50%);max-width:calc(100% - 8px);white-space:normal;z-index:3}
 .dates .date-fields{gap:7px}
 :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:var(--bg-page);color:var(--eq-text)}
@@ -26,59 +26,58 @@
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--eq-border);padding-bottom:24px}
 .brand{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--eq-text-dim)}
 h1{font-size:32px;font-weight:500;margin:9px 0 0}h2{font-size:24px;font-weight:500;margin:0}
-h3{font-size:20px;font-weight:500;margin:0}.badge{font-size:11px;letter-spacing:.07em;color:var(--eq-accent-light);background:color-mix(in srgb,var(--eq-accent) 18%,var(--eq-panel));padding:8px 11px;border-radius:4px}
+h3{font-size:20px;font-weight:500;margin:0}.badge{font-size:11px;letter-spacing:.07em;color:var(--eq-accent-light);background:color-mix(in srgb,var(--eq-accent) 18%,var(--eq-panel));padding:8px 11px;border-radius:var(--eq-r-pill)}
 .muted,.intro{font-size:13px;color:var(--eq-text-dim);line-height:1.6}
 .page-nav{display:flex;gap:5px;margin:22px 0 20px;flex-wrap:wrap}
-.page-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:145px;padding:11px 18px;background:var(--bg-control);border:1px solid var(--eq-border);color:var(--eq-text-dim);text-decoration:none;font-size:13px;border-radius:4px}
-.page-nav a:hover,.page-nav a:focus-visible{border-color:#709ab5;color:#fff}
-.page-nav a[aria-current=page]{background:#34566d;color:var(--eq-text);border-color:#6585a0}
+.page-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:145px;padding:11px 18px;background:var(--bg-control);border:1px solid var(--eq-border);color:var(--eq-text-dim);text-decoration:none;font-size:13px;border-radius:var(--eq-r-pill)}
+.page-nav a:hover,.page-nav a:focus-visible{border-color:var(--eq-accent);color:var(--eq-text)}
+.page-nav a[aria-current=page]{background:var(--eq-primary);color:var(--eq-text);border-color:var(--eq-primary)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--eq-border);margin:24px 0 28px;background:var(--bg-panel)}
 .stat{padding:25px 21px;border-right:1px solid var(--eq-border)}.stat:last-child{border:0}
 .stat strong{display:block;font-size:31px;color:#74c6ef;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat:first-child strong{color:#78dfa6;font-size:29px}.stat span{display:block;color:#a1adba;font-size:12px;margin-top:11px}
+.stat:first-child strong{color:var(--eq-ok);font-size:29px}.stat span{display:block;color:var(--eq-text-dim);font-size:12px;margin-top:11px}
 .stat small{display:block;color:var(--eq-text-dim);font-size:11px;line-height:1.5;margin-top:8px}
 .stat strong.is-down{color:#f08f8f}.stat strong.is-unknown{color:#e3bd57}
 .panel{background:var(--bg-panel);border:1px solid var(--eq-border);padding:23px 22px;margin-top:22px;min-width:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.panel-head p{margin:0;color:#8997a8;font-size:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.panel-head p{margin:0;color:var(--eq-text-dim);font-size:12px}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
 .split>.panel{margin-top:0}
-.kv{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #333c49;font-size:13px}
-.kv:last-child{border:0}.kv .name{color:#bac6d3}.kv .value{font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--eq-border);font-size:13px}
+.kv:last-child{border:0}.kv .name{color:var(--eq-text-dim)}.kv .value{font-variant-numeric:tabular-nums;text-align:right;font-size:12px}
 .pill{display:inline-flex;gap:7px;align-items:center;font-size:12px;white-space:nowrap}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#788597;flex:none}
 .dot.online,.dot.reachable,.dot.responsive{background:#63df9a;box-shadow:0 0 7px #63df9a44}
 .dot.offline,.dot.unreachable,.dot.unresponsive,.dot.malformed_response{background:#ee777f}
-.dot.unknown{background:#e3bd57}.ok{color:#78dfa6}.bad{color:#ef929b}.unknown-text{color:#e3bd57}
+.dot.unknown{background:#e3bd57}.ok{color:var(--eq-ok)}.bad{color:#ef929b}.unknown-text{color:#e3bd57}
 .details{font-size:11px;line-height:1.65;color:var(--eq-text-dim);margin-top:12px}
 .chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ranges{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .ranges:before{content:'Zoom';font-size:12px;color:var(--eq-text-dim);margin-right:7px}
-button{font:inherit;font-size:12px;color:var(--eq-text-dim);cursor:pointer;border:1px solid var(--eq-border);background:var(--bg-control);padding:7px 12px;border-radius:3px}
-button[aria-pressed=true]{background:#376680;color:white;border-color:#5284a2}
-button:hover{color:#fff;border-color:#709ab5}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #74c6ef;outline-offset:3px}
+button{font-size:12px;cursor:pointer;padding:7px 12px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--eq-accent-light);outline-offset:3px}
 .dates{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--eq-text-dim)}
-.dates input{background:var(--bg-control);color:#bdc8d5;border:1px solid var(--eq-border);padding:6px;font:inherit;max-width:140px}
+.dates input{padding:6px;font-size:inherit;max-width:140px}
 .controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--eq-border)}
-.readout{color:#79dfa7;min-height:24px;font-size:12px;margin:16px 0 4px;font-variant-numeric:tabular-nums}
-.graph{position:relative}.graph:not(.archive-graph){border:1px solid var(--eq-border);border-radius:4px;background:var(--eq-input);padding:8px 8px 0 26px}svg{width:100%;height:auto;display:block}
+.readout{color:var(--eq-ok);min-height:24px;font-size:12px;margin:16px 0 4px;font-variant-numeric:tabular-nums}
+.graph{position:relative}.graph:not(.archive-graph){border:1px solid var(--eq-border);border-radius:var(--eq-r-panel);background:var(--eq-input);padding:8px 8px 0 26px}svg{width:100%;height:auto;display:block}
 svg text{fill:var(--eq-text-dim);font-size:12px;font-family:Arial,Helvetica,sans-serif}
 #timeline-hit,#latency-hit,#archive-hit{touch-action:pan-y;cursor:grab}#timeline-hit.is-panning,#latency-hit.is-panning,#archive-hit.is-panning{cursor:grabbing}
-.tip{position:absolute;top:22px;left:0;padding:9px 12px;background:#10151cef;border:1px solid #50627a;pointer-events:none;color:var(--eq-text);font-size:12px;line-height:1.7;box-shadow:0 3px 14px #0005;z-index:2;white-space:nowrap}
-.tip[hidden]{display:none}.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:#a6b1be;margin:14px 0 6px}
-.key{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:#63df9a}
+.tip{position:absolute;top:22px;left:0;padding:9px 12px;background:var(--eq-tip);border:1px solid var(--eq-border-strong);pointer-events:none;color:var(--eq-text);font-size:12px;line-height:1.7;box-shadow:0 3px 14px #0005;z-index:2;white-space:nowrap}
+.tip[hidden]{display:none}.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:var(--eq-text-dim);margin:14px 0 6px}
+.key{display:inline-block;width:9px;height:9px;border-radius:var(--eq-r-tile);margin-right:6px;background:#63df9a}
 .key.down{background:#ed777f}.key.missing{background:#455363}.key.latency{background:#74c6ef}
 
 
 .calendar{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:5px;margin:18px 0}
-.calendar button{padding:0;min-width:0;aspect-ratio:1;background:#394452;border:1px solid #485465;border-radius:2px}
+.calendar button{padding:0;min-width:0;aspect-ratio:1;background:#394452;border:1px solid #485465;border-radius:var(--eq-r-tile)}
 .calendar button.good{background:#387957;border-color:#49906a}
 .calendar button.partial{background:#947a36;border-color:#b39c52}
 .calendar button.bad{background:#98535b;border-color:#b26972}
 .calendar button:hover{outline:2px solid #fff;outline-offset:1px}
 .calendar button:focus-visible{outline:2px solid #74c6ef}
 .incident{display:grid;grid-template-columns:150px 1fr auto;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid var(--eq-border);font-size:12px}
-.incident:last-child{border:0}.incident time{color:var(--eq-text-dim)}.incident strong{font-weight:500;color:#e4eaf0}.incident small{color:var(--eq-text-dim);font-size:11px}
-footer{display:flex;justify-content:space-between;gap:15px;margin:26px 0;color:#7e8b9c;font-size:11px;line-height:1.6}
+.incident:last-child{border:0}.incident time{color:var(--eq-text-dim)}.incident strong{font-weight:500;color:var(--eq-text)}.incident small{color:var(--eq-text-dim);font-size:11px}
+footer{display:flex;justify-content:space-between;gap:15px;margin:26px 0;color:var(--eq-text-dim);font-size:11px;line-height:1.6}
 a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:780px){body{padding:22px 12px}h1{font-size:29px}header,footer{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:18px 15px;border-bottom:1px solid var(--eq-border)}.stat:nth-child(2){border-right:0}.stat:nth-child(3),.stat:nth-child(4){border-bottom:0}.stat strong,.stat:first-child strong{font-size:25px}.split{grid-template-columns:1fr;gap:14px}.panel{padding:17px 11px;margin-top:14px}.calendar{grid-template-columns:repeat(15,minmax(0,1fr))}.incident{grid-template-columns:1fr auto;gap:5px}.incident time{grid-column:1/-1}.dates input{max-width:128px}}
 
@@ -92,28 +91,28 @@ a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;paddi
 .archive-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--eq-border);border:1px solid var(--eq-border);margin:19px 0}
 .archive-stat{background:var(--bg-panel);padding:17px 20px}
 .archive-stat strong{font-size:27px;font-weight:400;display:block;color:#74c6ef;font-variant-numeric:tabular-nums}
-.archive-stat span{font-size:12px;color:#a1adba;display:block;margin:8px 0}
+.archive-stat span{font-size:12px;color:var(--eq-text-dim);display:block;margin:8px 0}
 .archive-stat small{font-size:11px;color:var(--eq-text-dim)}
 .archive-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
-.archive-controls select{background:var(--bg-control);color:var(--eq-text);border:1px solid #68778c;border-radius:5px;padding:7px}
-#archive-readout{color:#79dfa7;font-size:12px;font-variant-numeric:tabular-nums;min-height:20px;margin:17px 0 0}
+.archive-controls select{padding:7px}
+#archive-readout{color:var(--eq-ok);font-size:12px;font-variant-numeric:tabular-nums;min-height:20px;margin:17px 0 0}
 .archive-graph svg{width:100%;height:auto;display:block}
 #archive-hit{cursor:grab}
 @media(max-width:780px){.archive-stat{padding:15px 10px}.archive-stat strong{font-size:20px}}
 
 .chart-title{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .server-label{color:var(--eq-text-dim);font-size:12px;display:inline-flex;align-items:center;gap:7px}
-.server-label select{font:inherit;font-size:12px;color:#dde7f1;background:var(--bg-control);border:1px solid var(--eq-border);padding:7px 9px;border-radius:3px}
+.server-label select{font-size:inherit;font-size:12px;padding:7px 9px}
 #archive-date-error{min-height:17px}
 #archive-view-label{font-size:12px}
 .archive-graph .tip,.latency-graph .tip{top:5px}
 </style>
-<link rel="stylesheet" href="../themes.css?v=20261201-eq1"><script src="../theme.js?v=20261201-eq1"></script><script src="../storage-migrate.js?v=20261201-eq1" defer></script><link rel="stylesheet" href="../site-theme.css?v=20261220-noarrows">
+<link rel="stylesheet" href="../themes.css?v=20261231-launcher1"><script src="../theme.js?v=20261201-eq1"></script><script src="../storage-migrate.js?v=20261201-eq1" defer></script><link rel="stylesheet" href="../site-theme.css?v=20261231-launcher1">
 <script src="../site-tooltips.js?v=20261116-tips1" defer></script>
 </head>
 <body><main>
 <header class="site-header"><div class="site-identity"><a class="site-home" href="../" aria-label="OctoBot home" title="OctoBot home"><img class="site-logo" src="../favicon.png" width="48" height="48" alt=""></a><div><div class="brand">OCTOBOT</div><h1>OctoWoW Server Status</h1></div></div><div class="header-status"><a class="header-link" href="https://discord.gg/QtdNpKnU72" target="_blank" rel="noopener noreferrer" aria-label="Join the OctoWoW Discord" data-tip="Join the Discord"><span class="header-icon" style="-webkit-mask:url(../img/discord.png?v=1) center/contain no-repeat;mask:url(../img/discord.png?v=1) center/contain no-repeat" aria-hidden="true"></span></a><a class="header-link" href="https://ko-fi.com/equadis" target="_blank" rel="noopener noreferrer" aria-label="Support OctoBot with a donation" data-tip="Buy me a coffee"><span class="header-icon" style="-webkit-mask:url(../img/coffee.png?v=1) center/contain no-repeat;mask:url(../img/coffee.png?v=1) center/contain no-repeat" aria-hidden="true"></span></a><span class="viewers" id="viewer-status" role="status"><i class="viewer-dot" aria-hidden="true"></i><span id="viewer-count">—</span><span class="sr-only"> active viewers across the dashboard</span></span></div></header>
-<nav class="page-nav" aria-label="Dashboard pages" data-current="status"></nav><script src="../site-nav.js?v=20261220-noarrows"></script>
+<nav class="page-nav" aria-label="Dashboard pages" data-current="status"></nav><script src="../site-nav.js?v=20261231-launcher1"></script>
 
 <section class="stats" aria-label="Availability overview">
 <div class="stat"><strong class="is-unknown" id="overall">NO DATA</strong><span>Overall service</span><small id="overall-note">Awaiting a fresh observation</small></div>
@@ -123,14 +122,14 @@ a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;paddi
 </section>
 <div class="split">
 <section class="panel" aria-label="Official realm status">
-<div class="panel-head"><h2>Official Realm Status</h2><p><a href="https://octowow.st/" target="_blank" rel="noopener noreferrer">OctoWoW source ↗</a></p></div>
+<div class="panel-head"><h2 data-glyph="globe">Official Realm Status</h2><p><a href="https://octowow.st/" target="_blank" rel="noopener noreferrer">OctoWoW source ↗</a></p></div>
 <div class="kv"><span class="name">N'Zoth (Normal)</span><span class="value" id="realm-nzoth">NO DATA</span></div>
 <div class="kv"><span class="name">Y'Shaarj (PvP)</span><span class="value" id="realm-yshaarj">NO DATA</span></div>
 <div class="kv"><span class="name">C'Thun (Hardcore)</span><span class="value" id="realm-cthun">NO DATA</span></div>
 
 </section>
 <section class="panel" aria-label="Login and authentication">
-<div class="panel-head"><h2>Login &amp; Authentication</h2><p>play.octowow.st:3724</p></div>
+<div class="panel-head"><h2 data-glyph="shield-check">Login &amp; Authentication</h2><p>play.octowow.st:3724</p></div>
 <div class="kv"><span class="name">Website source</span><span class="value" id="website-state">NO DATA</span></div>
 <div class="kv"><span class="name">Login endpoint (TCP)</span><span class="value" id="tcp-state">NO DATA</span></div>
 <div class="kv"><span class="name">Authentication challenge</span><span class="value" id="auth-state">NO DATA</span></div>
@@ -140,7 +139,7 @@ a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;paddi
 </section>
 </div>
 <section class="panel" aria-label="Interactive monitoring history">
-<div class="chart-head"><h2>Independent Probe History</h2><span class="muted" id="range-label">No history loaded</span></div>
+<div class="chart-head"><h2 data-glyph="activity">Independent Probe History</h2><span class="muted" id="range-label">No history loaded</span></div>
 <p class="readout" id="readout" aria-live="polite"></p>
 <div class="graph">
 <svg viewBox="0 0 1050 340" role="img" aria-label="Observed status history for three realms, TCP and authentication">
@@ -159,7 +158,7 @@ a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;paddi
 
 </section>
 <section class="panel" id="bot-archive" aria-label="Historical OctoBot monitoring archive">
-<div class="panel-head"><h2>Monitor History</h2></div>
+<div class="panel-head"><h2 data-glyph="clock">Monitor History</h2></div>
 <p class="muted" id="archive-note">Checking for archived status records…</p>
 <div id="archive-empty"><p class="muted">No archived readings.</p></div>
 <div id="archive-content" hidden>
@@ -181,13 +180,13 @@ a{color:var(--eq-text-dim)}.sr-only{position:absolute;width:1px;height:1px;paddi
 </div>
 </section>
 <section class="panel" aria-label="Availability calendar">
-<div class="panel-head"><h2>Availability Calendar</h2><p>Last 90 days</p></div>
+<div class="panel-head"><h2 data-glyph="monitor">Availability Calendar</h2><p>Last 90 days</p></div>
 <div class="calendar" id="calendar"></div>
 <div class="legend"><span><i class="key"></i>Observed online</span><span><i class="key down"></i>Detected issues</span><span><i class="key missing"></i>Insufficient data</span></div>
 
 </section>
 <section class="panel" aria-label="Recent monitoring incidents">
-<div class="panel-head"><h2>Independent Probe Interruptions</h2></div>
+<div class="panel-head"><h2 data-glyph="megaphone">Independent Probe Interruptions</h2></div>
 <div id="incidents"><p class="muted">No monitoring history yet.</p></div>
 
 </section>

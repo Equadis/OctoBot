@@ -32,7 +32,7 @@ test('item links use the item ID: Auction House in the same tab with the realm, 
  assert.match(popup,/a\.addEventListener\("click",e=>e\.stopPropagation\(\)\)/);
 });
 test('Hardcore Death Log no longer says All realms',()=>{
- assert.match(read('world-chat/index.html'),/<h2>Hardcore Death Log<\/h2>/);
+ assert.match(read('world-chat/index.html'),/<h2[^>]*>Hardcore Death Log<\/h2>/);
 });
 test('Gear Planner and Dressing Room share one blue "DB ↗" link, and Dressing Room rows are fully clickable',()=>{
  assert.match(theme,/\.ext-db-link\{[^}]*color:#7ebbf0;font-size:10px/);

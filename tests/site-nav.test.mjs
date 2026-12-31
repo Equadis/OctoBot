@@ -79,7 +79,7 @@ test('the home page keeps direct access to the available tools',()=>{
 
 test('tab size is pinned in the shared theme so pages that restyle .page-nav a cannot make tabs taller or thinner',()=>{
   const css=readFileSync(new URL('site-theme.css',docs),'utf8');
-  assert.match(css,/\.page-nav \.nav-group a\{[^}]*height:38px[^}]*padding:0 13px[^}]*font-size:12px/);
+  assert.match(css,/\.page-nav \.nav-group a\{[^}]*height:34px[^}]*padding:0 11px[^}]*font-size:12px/);
 });
 
 test('the header box model is fixed in the shared theme, so every tab has the same header height',()=>{

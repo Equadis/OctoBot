@@ -37,7 +37,7 @@ test('times read as short relative phrases',()=>{
 });
 test('Share opens a named dialog like Save, and Recently Shared sits directly below Saved',()=>{
  const html=read('index.html'),code=read('outfitter.mjs');
- assert.match(html,/<dialog id="share-dialog"><form id="share-form"><h2>Share outfit<\/h2><label for="share-name">Outfit name<\/label><input id="share-name" maxlength="80" required>[\s\S]*?id="cancel-share">Cancel<\/button><button type="submit">Share<\/button>/);
+ assert.match(html,/<dialog id="share-dialog"><form id="share-form"><h2[^>]*>Share outfit<\/h2><label for="share-name">Outfit name<\/label><input id="share-name" maxlength="80" required>[\s\S]*?id="cancel-share">Cancel<\/button><button type="submit">Share<\/button>/);
  assert.ok(html.indexOf('saved-outfits')<html.indexOf('shared-outfits'),'Recently Shared follows Saved');
  assert.match(html,/<\/section>\s*<section class="saved-panel panel shared-panel"/,'directly below the Saved section');
  assert.match(html,/Recently Shared/);

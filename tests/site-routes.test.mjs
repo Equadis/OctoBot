@@ -50,13 +50,14 @@ test('every page has Discord and donate buttons with tooltips beside the viewer 
  for(const icon of ['img/discord.png','img/coffee.png'])assert.ok(existsSync(fileURLToPath(new URL(icon,docs))),icon);
 });
 
-test('titles use the Friz Quadrata stack on every page, with sub-headings left alone',()=>{
+test('titles use the launcher rounded face on every page, with sub-headings left alone',()=>{
  const css=readFileSync(new URL('site-theme.css',docs),'utf8');
- assert.match(css,/--title-font:"OctoBot Title","Friz Quadrata TT","Friz Quadrata"/);
- assert.match(css,/local\("Friz Quadrata TT"\)/);
- assert.ok(!/url\([^)]*\.(?:ttf|otf|woff2?)/i.test(css.slice(css.indexOf('@font-face'))),'the commercial font file is not bundled');
+ const tokens=readFileSync(new URL('themes.css',docs),'utf8');
+ assert.match(css,/--title-font:var\(--eq-font-title\)/);
+ assert.match(tokens,/--eq-font-title:"Arial Rounded",/);
+ assert.match(tokens,/font-weight:700;src:local\("Arial Rounded MT Bold"\)/);
+ assert.ok(!/url\([^)]*\.(?:ttf|otf|woff2?)/i.test(css+tokens),'the commercial font file is not bundled');
  assert.match(css,/body h1,body h2,body \.site-header h1,body\.planner-view \.site-header h1,\r?\nbody \.section-title h2,body \.panel-head h3,body \.world-panel h2,body \.world-panel h3,body \.look-heading h3\{font-family:var\(--title-font\);font-weight:700\}/);
- assert.match(css,/font-weight:700;src:local\("Friz Quadrata TT Bold"\)/); // bold face
  for(const route of PAGES)assert.match(markup(route),/site-theme\.css\?v=\d{8}-[a-z0-9-]+/,`/${route}`);
 });
 

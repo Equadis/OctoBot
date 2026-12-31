@@ -23,13 +23,15 @@ test('pages no longer hard-code competing page, panel or control backgrounds',()
  }
  for(const page of ['population/index.html','status/index.html','sim/planner.css','outfitter/outfitter.css'])assert.match(read(page),/background:var\(--bg-page\)/,page);
  assert.match(read('population/index.html'),/\.chart-card\{background:var\(--bg-panel\)/);
- assert.match(read('world-chat/world-chat.css'),/\.chat-controls select\{background:var\(--bg-control\)/);
- assert.match(read('auction-house/auction.css'),/\.ah-filters input:not\(\[type=checkbox\]\),\.ah-filters select,\.ah-btn\{[^}]*background:var\(--bg-control\)/);
+ // Buttons, drop-downs and fields take their look from the shared sheet, and pages do not repeat it.
+ assert.match(theme,/body button,body select\{background:var\(--eq-button\);border:1px solid var\(--eq-button-border\);border-radius:var\(--eq-r-pill\)/);
+ assert.doesNotMatch(read('world-chat/world-chat.css'),/\.chat-controls select\{[^}]*background/);
+ assert.doesNotMatch(read('auction-house/auction.css'),/\.ah-btn\{[^}]*background/);
  assert.match(read('home.css'),/\.home-card\{[^}]*background:var\(--bg-panel\)/);
 });
 test('intentional state colours are untouched',()=>{
- assert.match(read('auction-house/auction.css'),/\.ah-btn\[aria-pressed=true\],\.ah-btn\[aria-expanded=true\]\{background:color-mix\(in srgb,var\(--eq-accent\) 18%,var\(--eq-panel\)\)/);
- assert.match(read('home.css'),/\.home-card:hover,\.home-card:focus-visible\{border-color:var\(--eq-accent\);background:var\(--eq-raised\)/);
+ assert.match(read('auction-house/auction.css'),/\.ah-btn\[aria-pressed=true\],\.ah-btn\[aria-expanded=true\]\{background:var\(--eq-primary\);color:var\(--eq-on-primary\)/);
+ assert.match(read('home.css'),/\.home-card:hover,\.home-card:focus-visible\{border-color:var\(--eq-button-hover-border\);background:var\(--eq-raised\)/);
  assert.match(read('world-info.css'),/\.state-tag\.online\{background:#1e3b33/);
 });
 test('the animated ellipsis is one shared 80 BPM animation: 4 frames of 750 ms, zero to three dots, no fading',()=>{

@@ -29,8 +29,8 @@ test('the Dressing Room uses the same toolbar with Save, Share, Export, Import, 
 });
 test('both pages share one toolbar stylesheet with the global button colour and destructive Reset all',()=>{
  assert.match(theme,/\.app-toolbar\{display:flex;flex-wrap:wrap;[^}]*justify-content:space-between/);
- assert.match(theme,/\.app-toolbar button,\.app-toolbar a\.app-btn\{[^}]*min-height:34px;[^}]*background:var\(--bg-control\)/);
- assert.match(theme,/\.app-toolbar \.reset-all\{[^}]*color:#ff746c;border-color:#88413b;background:#352326\}/);
+ assert.match(theme,/\.app-toolbar button,\.app-toolbar a\.app-btn\{[^}]*min-height:34px;[^}]*background:var\(--eq-button\)/);
+ assert.match(theme,/\.app-toolbar \.reset-all\{[^}]*color:#fff;border-color:var\(--eq-danger-button-border\);background:var\(--eq-danger-button\)\}/);
  assert.match(theme,/\.app-toolbar-status\{[^}]*margin-left:auto/);
  assert.match(theme,/@media\(max-width:560px\)\{\.app-toolbar-status\{flex-basis:100%/,'wraps on narrow screens');
 });

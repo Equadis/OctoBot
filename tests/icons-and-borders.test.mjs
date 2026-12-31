@@ -11,11 +11,11 @@ const css=read('sim/combat-layout.css'),room=read('outfitter/outfitter.css');
 const validIcon=name=>/^[a-z0-9_]+$/.test(name);
 
 test('item list and preview use the standard button border, the preview on #182333, and the sort arrow is unboxed',()=>{
- assert.match(css,/\.planner-view #item-selector \.item-results\{border:1px solid var\(--line\);border-radius:4px\}/);
- assert.match(css,/\.planner-view \.gear-preview\{border:1px solid var\(--line\);border-radius:4px;background:var\(--bg-control\);padding:12px\}/);
+ assert.match(css,/\.planner-view #item-selector \.item-results\{border:1px solid var\(--line\);border-radius:var\(--eq-r-item\)\}/);
+ assert.match(css,/\.planner-view \.gear-preview\{border:1px solid var\(--line\);border-radius:var\(--eq-r-panel\);background:var\(--bg-control\);padding:12px\}/);
  assert.match(css,/#item-selector #item-direction\{border:0;background:transparent;box-shadow:none/);
  assert.match(read('site-theme.css'),/--bg-control:var\(--eq-input\)/);
- assert.match(room,/\.browser \.results\{border:1px solid var\(--line\);border-radius:4px\}/);
+ assert.match(room,/\.browser \.results\{border:1px solid var\(--line\);border-radius:var\(--eq-r-item\)\}/);
  assert.match(read('sim/item-picker.mjs'),/\$\('item-direction'\)\.addEventListener\('click'/,'the toggle still works');
 });
 test('every raid buff, debuff and consumable entry has a valid icon or fails gracefully',()=>{

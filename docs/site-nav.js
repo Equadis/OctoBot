@@ -6,18 +6,18 @@
   'use strict';
   var GROUPS = [
     { label: 'Metrics', links: [
-      { id: 'population', href: 'population/#server=all', text: 'Population' },
-      { id: 'status', href: 'status/', text: 'Server Status' } ] },
+      { id: 'population', glyph: 'friends', href: 'population/#server=all', text: 'Population' },
+      { id: 'status', glyph: 'activity', href: 'status/', text: 'Server Status' } ] },
     { label: 'Gear and Items', links: [
-      { id: 'sim', href: 'sim/', text: 'Gear Planner' },
-      { id: 'outfitter', href: 'outfitter/', text: 'Dressing Room' },
-      { id: 'entity-viewer', href: 'entity-viewer/', text: 'Entity Viewer' } ] },
+      { id: 'sim', glyph: 'sliders', href: 'sim/', text: 'Gear Planner' },
+      { id: 'outfitter', glyph: 'user', href: 'outfitter/', text: 'Dressing Room' },
+      { id: 'entity-viewer', glyph: 'box', href: 'entity-viewer/', text: 'Entity Viewer' } ] },
     { label: 'World Data', links: [
-      { id: 'world-info', href: 'world-info/', text: 'World Info' },
-      { id: 'world-chat', href: 'world-chat/', text: 'World Chat' },
-      { id: 'auction-house', href: 'auction-house/', text: 'Auction House' } ] },
+      { id: 'world-info', glyph: 'globe', href: 'world-info/', text: 'World Info' },
+      { id: 'world-chat', glyph: 'chat', href: 'world-chat/', text: 'World Chat' },
+      { id: 'auction-house', glyph: 'archive', href: 'auction-house/', text: 'Auction House' } ] },
     { label: 'Other', links: [
-      { id: 'guides', href: 'guides/', text: 'Guides' } ] }
+      { id: 'guides', glyph: 'file-text', href: 'guides/', text: 'Guides' } ] }
   ];
   function siteRoot() {
     var script = root.document && root.document.currentScript;
@@ -41,6 +41,7 @@
       group.links.forEach(function (link) {
         var a = doc.createElement('a');
         a.textContent = link.text;
+        a.setAttribute('data-glyph', link.glyph);
         if (link.disabled) {
           a.setAttribute('role', 'link');
           a.setAttribute('aria-disabled', 'true');

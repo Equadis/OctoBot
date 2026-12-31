@@ -266,7 +266,7 @@ test('the page uses American English and the shared palette instead of one-off c
   for(const phrase of ['Add to favorites','Remove from favorites','No favorites yet','Catalog coverage unavailable'])assert.ok(script.includes(phrase),phrase);
   for(const phrase of ['to favourites','No favourites yet','Catalogue coverage'])assert.ok(!script.includes(phrase),phrase);
   for(const old of ['#172232','#46546a'])assert.ok(!css.includes(old),'retired one-off shade '+old);
-  assert.match(css,/\.ah-btn\[aria-pressed=true\][^{]*\{[^}]*--eq-accent-light/,'pressed buttons use the active navigation colours');
+  assert.match(css,/\.ah-btn\[aria-pressed=true\][^{]*\{background:var\(--eq-primary\);color:var\(--eq-on-primary\)/,'pressed buttons use the active navigation colours');
   assert.match(html,/lang="en-US"/);
 });
 

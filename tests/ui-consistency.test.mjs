@@ -12,7 +12,7 @@ test('one expand/collapse control: heading text is the button, triangle on its r
  assert.match(theme,/\.collapse-toggle::after,\.collapse-arrow\{content:'▾';flex:none;font-size:12px/);
  assert.match(theme,/\.collapse-toggle\[aria-expanded=false\]::after,details:not\(\[open\]\)>summary\.collapse-toggle::after\{content:'▸'\}/);
  assert.match(read('sim/combat-layout.css'),/\.panel-toggle::after\{content:'▾';font-size:12px;color:var\(--eq-text-dim\)\}/,'the Gear Planner arrow is the reference');
- assert.match(ahHtml,/<h2 id="fav-title"><button id="fav-collapse" type="button" class="collapse-toggle"[^>]*>Favorite items/);
+ assert.match(ahHtml,/<h2 id="fav-title"[^>]*><button id="fav-collapse" type="button" class="collapse-toggle"[^>]*>Favorite items/);
  assert.doesNotMatch(ah,/textContent=hide\?'Show':'Hide'/);
  assert.match(ah,/el\('summary',title,'collapse-toggle'\)/);
  const chat=read('world-chat/index.html');
