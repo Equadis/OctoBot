@@ -2,9 +2,11 @@
 import {runCollector} from "./collector.mjs";
 import {collectorEnv,fleetKeys} from "./fleet-config.mjs";
 import {createSupervisor} from "./supervisor.mjs";
+import {startResourceSummary} from "./resource-summary.mjs";
 
 try{process.loadEnvFile();}catch{}
 const keys=fleetKeys(process.env);
+startResourceSummary({service:"fleet"});
 const maxRssMb=Number(process.env.FLEET_MAX_RSS_MB||350);
 const supervisor=createSupervisor({
  keys,

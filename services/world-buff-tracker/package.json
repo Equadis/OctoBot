@@ -5,7 +5,7 @@
   "description": "Clientless WoW 1.12 bot that watches Onyxia's Lair via /who and pushes enter/leave alerts to Discord.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node --max-old-space-size=96 --max-semi-space-size=2 dist/index.js",
