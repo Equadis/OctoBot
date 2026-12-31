@@ -157,6 +157,7 @@ export function createWorldChat({account,config,log,getWorld,fetcher=fetch,now=D
       join();
     },
     flush,guildTick,observeWho,
+    sizes:()=>({chat_queue:queue.length,chat_names:names.size,chat_name_lookups:pending.size,guild_cache:guildCache.size,guild_requests:guildRequests.size,guild_outbox:guildOut.size}),
     notice(channel,kind){
       if(!active||channel.toLowerCase()!=="world")return;
       if(kind==="joined")setJoined(true);

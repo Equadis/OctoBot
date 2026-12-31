@@ -217,6 +217,11 @@ export class WorldClient {
     this.#build = options.build ?? CLIENT_BUILD;
   }
 
+  /** Names held for this session, for the memory summary. */
+  get nameCacheSize(): number {
+    return this.#nameCache.size;
+  }
+
   get isReady(): boolean {
     return this.#ready;
   }
